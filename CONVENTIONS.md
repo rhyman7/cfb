@@ -123,8 +123,9 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 
 Step 3 of the one-page-frame plan (CFB/NFL Model project doc `claude/plan-one-page-frame-2026-11-28.md`).
 The rules and the styles are rhyman7.github.io's `DESIGN.md` and `/site.css`; read `DESIGN.md`
-before changing a page's layout. **On the frame so far: This Week's Matchups (`index.html`) and
-the matchup page (`matchup.html`).** The other pages follow in a second pull request.
+before changing a page's layout. **Every page is on the frame** (Nov 28, 2026: This Week's
+Matchups and the matchup page first, then EPA, Weekly edges, Compare, How to read matchups, EPA
+explained and Ratings explained). `print.html` is not: it is only the PDFs' source.
 
 - **Markup of a page on the frame:** `<body data-frame="1">`; `<link rel="stylesheet"
   href="/site.css?v=…">` right after `style.css` (the site bar would add it anyway; the link stops
@@ -155,10 +156,25 @@ the matchup page (`matchup.html`).** The other pages follow in a second pull req
 - The frame's rules are the block "The shared page frame" at the end of `style.css`, identical
   on both sites. Buttons keep the `print-btn` class (the packets and print code look for it) and
   are sized to the design guide's 40px (44px on a phone) inside the row.
+- **What goes in each page's controls row.** EPA: week picker, search, the status text, Print all
+  and Download PDF (the row is also `.matchup-bar`). Weekly edges: its filters where it has them,
+  week picker, search. Compare (`dashboard.html`): the two team pickers, week picker, search, Print
+  matchup (the row is the `.matchup-picker` section, which `phonematchup.js` still looks for).
+  How to read matchups: the game list, Pick another game, Open this matchup, week picker, search.
+  EPA explained and Ratings explained have no row (they never had the week strip or the search).
+  A `<span class="week-slot"></span>` in the row says where the week picker goes; without one it
+  goes after the back link, or first.
+- **Titles on the other pages:** "College EPA, Week N" and "College weekly edges, Week N" (set by the page
+  script), "Compare any two college teams", "How to read matchups", "EPA explained", "Ratings
+  explained". The explainers' title block took the article's heading and opening paragraph, and
+  the article sits in the reading width (760px), left aligned.
+- **EPA page:** the old "EPA" heading and paragraph in `.ep-intro` are hidden on screen (the title
+  block says it) and **still print**, as does the top bar on Compare. The title blocks on EPA and
+  Compare are `no-print`, so Print all, the EPA PDF and Compare's Print matchup are unchanged.
 - **Checks for a frame change:** before and after screenshots at 1280px and 390px; the printed
   matchup, `print.html` and the EPA print compared page by page against `main` (they must be
   identical); the phone week strip and matchup tabs; the smoke test (`smoke.json` looks for the
-  title and the controls on This Week's Matchups and the matchup page).
+  title and the controls on every page).
 
 ## Look
 

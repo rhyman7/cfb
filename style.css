@@ -1642,15 +1642,23 @@ main.wgb-page { font-size: inherit; line-height: inherit; }   /* this site's own
 .wgb-title .live-note { margin-bottom: 0; }
 .wgb-title .wgb-h1 { text-wrap: balance; }
 .pe-none { font-size: 0.875rem; color: var(--text-dim); }
+.page-controls.matchup-picker { align-items: flex-end; margin-bottom: 24px; }   /* Compare: the pickers carry labels */
+.page-controls .picker select, .page-controls .learn-btn { height: 40px; }
+.page-controls .picker select, .page-controls.learn-controls select { font-size: 0.9375rem; }
+.page-controls .learn-btn { padding: 0 16px; font-size: 0.9375rem; }
+.page-controls .board-count { font-size: 0.9375rem; }
+.page-controls + .learn-jump { margin-top: 20px; }
+.wgb-title .learn-lede { max-width: 720px; }
 [data-page="week"] .page-controls { border-bottom: 0; padding-bottom: 8px; }   /* the board's column heads carry the line */
 @media screen {
   html.wgb-shell-on body[data-frame] .topbar { display: none; }
   body[data-frame] .mh-week:not(.has-note) { display: none; }   /* the week is in the page title; it still prints */
+  body[data-frame] .ep-intro > h2, body[data-frame] .ep-intro > p { display: none; }   /* EPA: the title block says it; the heading still prints */
 }
 @media screen and (max-width: 760px) {
   .page-controls { gap: 8px; }
   .page-controls .weekpick { display: none; }
-  .page-controls .weekbox { order: 0; flex: 1 0 100%; }
+  .page-controls .weekbox { order: -1; flex: 1 0 100%; }
   .page-controls .weeknav { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 12px; }
   .page-controls .weeknav a { position: relative; flex: none; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 3px; border-radius: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--text); text-decoration: none; }
   .page-controls .weeknav a.next { font-weight: 400; color: var(--text-dim); }
@@ -1671,7 +1679,14 @@ main.wgb-page { font-size: inherit; line-height: inherit; }   /* this site's own
   .page-controls .psearch-list { left: 0; right: auto; width: 100%; }
   .page-controls.has-phone-bar .phone-extra, .page-controls.has-phone-bar.menu-open .phone-extra:not(:empty) { order: 9; flex: 1 0 100%; gap: 8px; align-items: center; padding: 0; border-top: 0; }
   .page-controls.has-phone-bar.menu-open .phone-extra { display: flex; }
-  .page-controls .print-btn { height: 44px; }
+  .page-controls .print-btn, .page-controls .learn-btn, .page-controls .picker select { height: 44px; }
+  .page-controls .picker { order: 1; flex: 1 0 100%; }
+  .page-controls.matchup-picker > .print-btn { order: 3; margin-left: 0; }
+  .page-controls .learn-lbl { display: none; }
+  .page-controls.learn-controls > select { order: 1; flex: 1 0 100%; }
+  .page-controls.learn-controls > .print-btn, .page-controls .learn-btn { order: 3; padding: 0 12px; }
+  .page-controls .print-status { order: 3; }
+  .page-controls .board-count { order: 1; flex: 1 0 100%; }
   /* Print / Save packets start from the print button; the buttons come back while games are being picked */
   .page-controls.has-phone-bar > .packet-actions { display: none; order: 10; flex: 1 0 100%; }
   .page-controls.has-phone-bar > .packet-actions:has(.pk-active),

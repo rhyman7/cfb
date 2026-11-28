@@ -21,9 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=202611281630">
+<link rel="stylesheet" href="style.css?v=202611281730">
+<link rel="stylesheet" href="/site.css?v=20261128">
 </head>
-<body data-page="epa">
+<body data-page="epa" data-frame="1">
 <script src="/site-bar.js" data-shell="2"></script>
 <header class="topbar">
   <h1><a href="index.html" class="home-link">CFB Matchups</a></h1>
@@ -37,17 +38,25 @@
     <a href="ratings.html"><span class="nav-full">Ratings Explained</span><span class="nav-short">Ratings</span></a>
   </nav>
 </header>
-<script src="phonebar.js?v=202611281630"></script>
 
-<main id="app">
-  <div class="matchup-bar no-print">
+<main id="app" class="wgb-page">
+  <div class="wgb-title no-print">
+    <div>
+      <div class="wgb-eyebrow">Matchups · College</div>
+      <h1 id="epaTitle" class="wgb-h1">College EPA</h1>
+      <p class="wgb-lede">Expected points added per play for every team, adjusted for the opponents it has faced, with each game's EPA line beside the market's.</p>
+    </div>
+    <a class="wgb-how" href="epa-explained.html">New here? How to read this page</a>
+  </div>
+  <div id="pageControls" class="wgb-controls page-controls matchup-bar no-print">
+    <span class="wgb-spacer"></span>
     <span id="epaStatus" class="print-status">Loading…</span>
     <span class="bar-actions"><button id="epaPrintBtn" class="print-btn" type="button" disabled>Print all</button>
     <a id="epaPdfBtn" class="print-btn pdf-btn" hidden>Download PDF</a></span>
   </div>
   <div id="epaMain">
     <section class="ep-intro">
-      <div class="mh-week" id="epaWeek"></div>
+      <div class="mh-week has-note" id="epaWeek"></div>
       <h2>EPA</h2>
       <p>Expected points added per play, from ESPN play-by-play via cfbfastR. Garbage time is left out, and every team is adjusted for the offenses and defenses it has faced, so a soft schedule doesn't inflate a rating. New to EPA? <a href="epa-explained.html">EPA Explained</a> walks through every part of this page.</p>
       <div class="ep-facts" id="epaFacts"></div>
@@ -95,14 +104,15 @@
     </section>
   </div>
 </main>
+<script src="phonebar.js?v=202611281730"></script>
 
 <footer class="no-print">
   <p>All FBS teams, 2026 regular season. EPA ratings cover completed games, from cfbfastR play-by-play. Lines: ESPN when available, otherwise the cfbfastR matchup line.</p>
 </footer>
 
 <script src="teamcolors.js?v=202611281630"></script>
-<script src="app.js?v=202611281630"></script>
+<script src="app.js?v=202611281730"></script>
 <script src="live.js?v=202610041900"></script>
-<script src="epa.js?v=202611111615"></script>
+<script src="epa.js?v=202611281730"></script>
 </body>
 </html>
