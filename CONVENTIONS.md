@@ -612,3 +612,11 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   game page for that game (`#<board game id>`: how the spread is built and every book's price), not
   the board's copy of the matchup. The board's game page links back with "Full matchup on the
   dashboard".
+
+## Browser tab titles (Nov 28, 2026)
+
+One pattern on every page (one-page-frame step 7): "Page · League · Weekly Gridiron Board", in sentence
+case, with the league's own home page as "League matchups · Weekly Gridiron Board". The titles set in
+script (the week or day in view, a matchup's teams) follow it too. The printable pages
+(`print.html` and the print title set in script) and the PDF report keep their own titles, so
+nothing printed changes.
