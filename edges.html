@@ -21,9 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=202611281630">
+<link rel="stylesheet" href="style.css?v=202611281730">
+<link rel="stylesheet" href="/site.css?v=20261128">
 </head>
-<body data-page="edges">
+<body data-page="edges" data-frame="1">
 <script src="/site-bar.js" data-shell="2"></script>
 <header class="topbar">
   <h1><a href="index.html" class="home-link">CFB Matchups</a></h1>
@@ -37,20 +38,22 @@
     <a href="ratings.html"><span class="nav-full">Ratings Explained</span><span class="nav-short">Ratings</span></a>
   </nav>
 </header>
-<script src="phonebar.js?v=202611281630"></script>
 
-<main id="app">
-  <section class="week-head">
+<main id="app" class="wgb-page">
+  <div class="wgb-title">
     <div>
-      <h2 id="edgesTitle" class="week-title">Weekly Edges</h2>
-      <p id="edgesSub" class="week-sub"></p>
+      <div class="wgb-eyebrow">Matchups · College</div>
+      <h1 id="edgesTitle" class="wgb-h1">College weekly edges</h1>
+      <p id="edgesSub" class="wgb-lede"></p>
     </div>
-    <div class="week-filters edges-filters">
-      <span id="boardCount" class="board-count"></span>
-      <select id="confFilter" aria-label="Conference"></select>
-      <label class="ranked-toggle"><input id="rankedOnly" type="checkbox"> Top 25 only</label>
-    </div>
-  </section>
+  </div>
+  <div id="pageControls" class="wgb-controls page-controls no-print">
+    <span id="boardCount" class="board-count"></span>
+    <select id="confFilter" aria-label="Conference"></select>
+    <label class="ranked-toggle"><input id="rankedOnly" type="checkbox"> Top 25 only</label>
+    <span class="week-slot"></span>
+    <span class="wgb-spacer"></span>
+  </div>
 
   <h3 class="section-title">Game board</h3>
   <div id="gameBoard" class="table-block board-block"><div class="empty-note">Loading...</div></div>
@@ -60,13 +63,14 @@
   <p class="edge-key edge-intro">FBS-vs-FBS games only. Regulars (at least half their team's games) the <a href="/fb-value-board/docs/cfb/">value board</a> projects above their season average this week, biggest projection first; "new role" marks a projection 1.5 times his average or more (usually a new starter). <b>Board</b> is its projection for this game: his recent usage, the expected game script and the opponent, with the matchup counted at a size that has held up in testing. <b>Opp allows</b> is raw (not adjusted for schedule), so in college it says as much about who a defense has played as about the defense; it's context, not a multiplier. College props aren't priced yet, so there's no book line here. Click a name for his game log and prop check.</p>
   <div id="propBoards" class="prop-boards"></div>
 </main>
+<script src="phonebar.js?v=202611281730"></script>
 
 <footer class="no-print">
   <p>All FBS teams, 2026 regular season, updated weekly. <span id="sourceNote"></span></p>
 </footer>
 
 <script src="teamcolors.js?v=202611281630"></script>
-<script src="app.js?v=202611281630"></script>
+<script src="app.js?v=202611281730"></script>
 <script src="live.js?v=202610041900"></script>
 </body>
 </html>

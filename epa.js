@@ -50,6 +50,8 @@ async function initEpa() {
   const want = new URLSearchParams(location.search).get("game");
   CUR = Math.max(0, GAMES.findIndex(x => x.id === want));
 
+  const epaTitle = document.getElementById("epaTitle");
+  if (epaTitle) epaTitle.textContent = `College EPA, Week ${SITE.week()}`;
   document.getElementById("epaWeek").textContent =
     `Week ${SITE.week()} · ratings through Week ${EPA.throughWeek}` + (EPA.week !== SITE.week() ? ` (built for Week ${EPA.week})` : "");
   document.getElementById("epaFacts").innerHTML = [
