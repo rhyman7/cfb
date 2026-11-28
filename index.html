@@ -21,9 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=202611281500">
+<link rel="stylesheet" href="style.css?v=202611281630">
+<link rel="stylesheet" href="/site.css?v=20261128">
 </head>
-<body data-page="week">
+<body data-page="week" data-frame="1">
 <script src="/site-bar.js" data-shell="2"></script>
 <header class="topbar">
   <h1><a href="index.html" class="home-link">CFB Matchups</a></h1>
@@ -37,37 +38,40 @@
     <a href="ratings.html"><span class="nav-full">Ratings Explained</span><span class="nav-short">Ratings</span></a>
   </nav>
 </header>
-<script src="phonebar.js?v=202611260430"></script>
 
-<main id="app">
-  <section class="week-head">
+<main id="app" class="wgb-page">
+  <div class="wgb-title">
     <div>
-      <h2 id="weekTitle" class="week-title">This Week's Matchups</h2>
-      <p id="weekSub" class="week-sub"></p>
+      <div class="wgb-eyebrow">Matchups · College</div>
+      <h1 id="weekTitle" class="wgb-h1">College matchups</h1>
+      <p id="weekSub" class="wgb-lede"></p>
       <p id="liveNote" class="live-note" hidden></p>
     </div>
-    <div class="week-filters">
-      <input id="teamSearch" type="search" placeholder="Find a team" aria-label="Find a team">
-      <select id="confFilter" aria-label="Conference"></select>
-      <label class="ranked-toggle"><input id="rankedOnly" type="checkbox"> Top 25 only</label>
-      <span id="packetAll" class="packet-actions" hidden>
-        <button class="print-btn" type="button" data-pick="print" aria-pressed="false" title="Choose games, then which reports to print">Print Packets</button>
-        <button class="print-btn" type="button" data-pick="save" aria-pressed="false" title="Choose games, then which reports to save as one PDF">Save Packets</button>
-        <span class="packet-status" aria-live="polite"></span>
-      </span>
-    </div>
-  </section>
+    <a class="wgb-how no-print" href="how-to-read.html">New here? How to read this page</a>
+  </div>
+  <div id="pageControls" class="wgb-controls page-controls no-print">
+    <input id="teamSearch" type="search" placeholder="Find a team" aria-label="Find a team">
+    <select id="confFilter" aria-label="Conference"></select>
+    <label class="ranked-toggle"><input id="rankedOnly" type="checkbox"> Top 25 only</label>
+    <span class="wgb-spacer"></span>
+    <span id="packetAll" class="packet-actions" hidden>
+      <button class="print-btn" type="button" data-pick="print" aria-pressed="false" title="Choose games, then which reports to print">Print packets</button>
+      <button class="print-btn" type="button" data-pick="save" aria-pressed="false" title="Choose games, then which reports to save as one PDF">Save packets</button>
+      <span class="packet-status" aria-live="polite"></span>
+    </span>
+  </div>
   <div id="gameList"><div class="empty-note">Loading games...</div></div>
 </main>
+<script src="phonebar.js?v=202611281630"></script>
 
 <footer class="no-print">
   <p>All FBS teams, 2026 regular season, updated weekly. <span id="sourceNote"></span> Lines: ESPN when available, otherwise the weekly consensus. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
 </footer>
 
-<script src="teamcolors.js?v=202610191900"></script>
-<script src="app.js?v=202611281500"></script>
+<script src="teamcolors.js?v=202611281630"></script>
+<script src="app.js?v=202611281630"></script>
 <script src="live.js?v=202610041900"></script>
 <script src="weather.js?v=202611161410"></script>
-<script src="packets.js?v=202611132025"></script>
+<script src="packets.js?v=202611281630"></script>
 </body>
 </html>

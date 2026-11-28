@@ -239,7 +239,7 @@
       b.classList.toggle("pk-active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    const head = document.querySelector(".week-head > div");
+    const head = document.querySelector(".week-head > div, .wgb-title > div");
     if (head) head.insertAdjacentHTML("beforeend",
       `<p id="pkHint" class="pk-hint">Tick the games you want, then press ${verb(act)} at the bottom.</p>`);
     LIST.insertAdjacentHTML("beforebegin",
