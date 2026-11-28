@@ -100,9 +100,18 @@ def build(pbp, game_ids, fbs_ids, pg, results, athlete_names):
     pace = {"ppg": _pack(fbs_only(plays.groupby("off").size() / gp), True, teams),
             "edp": _pack(fbs_only(early.groupby("off").apply(lambda x: _flag(x, "pass").mean() * 100)), True, teams)}
     trip_n = trips.groupby("off").size()
+    # fumbles on run and pass plays (the Game breakdown's luck check): how many were put on the
+    # ground in each team's games, by either side, and how many that team came away with. A lost
+    # fumble is counted as scripts/build_data.py's epa_ratings() counts it.
+    fb = plays[_flag(plays, "fumble_vec") & ~_flag(plays, "int")].copy()
+    fb["lost"] = _flag(fb, "change_of_pos_team").astype(int)
+    f_own, f_own_lost = fb.groupby("off").size(), fb.groupby("off")["lost"].sum()
+    f_opp, f_opp_lost = fb.groupby("dfn").size(), fb.groupby("dfn")["lost"].sum()
     for t in teams:
         res[t]["situ"] = {"off": {k: v[t] for k, v in po.items()}, "def": {k: v[t] for k, v in pdf.items()},
-                          "trips": int(trip_n.get(t, 0))}
+                          "trips": int(trip_n.get(t, 0)),
+                          "fum": {"n": int(f_own.get(t, 0) + f_opp.get(t, 0)),
+                                  "rec": int(f_own.get(t, 0) - f_own_lost.get(t, 0) + f_opp_lost.get(t, 0))}}
         res[t]["pace"] = {k: v[t] for k, v in pace.items()}
 
     # usage: targets (from play-by-play, already in the game logs) and carries, per player

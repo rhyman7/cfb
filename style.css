@@ -1425,6 +1425,10 @@ sup.inj { margin-left: 3px; padding: 0 3px; font-size: 0.625rem; line-height: 1.
   .m-tabs button { height: 48px; padding: 0; white-space: nowrap; font-stretch: 82%; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--text-dim); font-size: 0.875rem; font-weight: 700; cursor: pointer; }
   .m-tabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--text); }
   .m-phone-tabs .m-tabs.has-box { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  /* with the Breakdown tab the row is one tab longer, so it scrolls sideways instead of squeezing */
+  .m-phone-tabs .m-tabs.has-bk { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .m-phone-tabs .m-tabs.has-bk::-webkit-scrollbar { display: none; }
+  .m-tabs.has-bk button { flex: 1 0 auto; padding: 0 12px; font-size: 0.875rem; font-stretch: 82%; }
   .m-tabs.has-box button { font-size: 0.8125rem; font-stretch: 75%; }
 
   .m-phone-tabs .m-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; margin: 14px 0 12px; padding: 3px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
@@ -1445,6 +1449,8 @@ sup.inj { margin-left: 3px; padding: 0 3px; font-size: 0.625rem; line-height: 1.
   .m-phone-tabs:not([data-mtab="box"]) #boxscore,
   .m-phone-tabs:not([data-mtab="trends"]) #edges > .pace-panel,
   .m-phone-tabs:not([data-mtab="trends"]) #edges > .bet-section,
+  .m-phone-tabs:not([data-mtab="bk"]) #breakdown,
+  .m-phone-tabs[data-mtab="bk"] #teamCards,
   .m-phone-tabs[data-mtab="h2h"] #teamCards,
   .m-phone-tabs[data-mtab="trends"] #teamCards,
   .m-phone-tabs[data-mtab="box"] #teamCards,

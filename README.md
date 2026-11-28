@@ -369,3 +369,14 @@ correlation), receivers showed no difference, and the median did much worse (0.2
 **Betting trends collapsed (Nov 2026).** The matchup page's Betting trends start collapsed, with a
 caution: a few games of ATS record don't predict the next one, since the closing line already prices
 what's behind it.
+
+## Game breakdown (Nov 28, 2026)
+
+Every matchup page opens with a **Game breakdown** (the first tab on a phone): a plain-English
+read of what stands out, the ratings line against the market with win chances, each offense
+against the other defense with the number to expect when they meet, a luck check (record against
+scoring margin, one-score games, turnover margin, fumbles recovered, red zone rate), recent form
+adjusted for opponents, the schedule spot, the season series, and the value board's model with
+both quarterbacks and who is out. It is built in the browser by `breakdown.js` from data the page
+already loads, is screen-only (not in printed matchups, packets or PDFs) and changes no model or
+bet. How to Read Matchups explains each panel; CONVENTIONS.md has the rules.
