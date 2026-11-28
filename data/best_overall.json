@@ -3738,7 +3738,10 @@
         -260
        ]
       ]
-     }
+     },
+     "y": 130,
+     "ly": 130,
+     "res": "beat"
     },
     "FLA": {
      "rk": 11,
@@ -3770,7 +3773,10 @@
         -250
        ]
       ]
-     }
+     },
+     "y": 97,
+     "ly": 77,
+     "res": "beat"
     },
     "MEM": {
      "rk": 6,
@@ -3802,7 +3808,10 @@
         -174
        ]
       ]
-     }
+     },
+     "y": 103,
+     "ly": 103,
+     "res": "miss"
     },
     "UTAH": {
      "rk": 13,
@@ -3822,10 +3831,13 @@
         -114
        ]
       ]
-     }
+     },
+     "y": 393,
+     "ly": 393,
+     "res": "beat"
     },
     "UNC": {
-     "rk": 15,
+     "rk": 10,
      "name": "Jordan Shipp",
      "pos": "WR",
      "opp": "NCSU",
@@ -3834,7 +3846,7 @@
      "avg": 77.5,
      "proj": 90.0,
      "v": "board",
-     "at": "2026-11-28T08:57Z",
+     "at": "2026-11-28T14:40Z",
      "lad": {
       "fd": [
        [
@@ -3857,7 +3869,7 @@
      }
     },
     "NAVY": {
-     "rk": 12,
+     "rk": 7,
      "name": "Jackson Gutierrez",
      "pos": "QB",
      "opp": "CLT",
@@ -3866,10 +3878,10 @@
      "avg": 114.2,
      "proj": 133.8,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "CLT": {
-     "rk": 20,
+     "rk": 15,
      "name": "Jaden Barnes",
      "pos": "WR",
      "opp": "NAVY",
@@ -3878,22 +3890,22 @@
      "avg": 58.1,
      "proj": 68.2,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "ODU": {
-     "rk": 19,
+     "rk": 14,
      "name": "Devin Roche",
      "pos": "RB",
      "opp": "USM",
      "log": "ODU|4922993",
      "kind": "scrim",
      "avg": 62.0,
-     "proj": 83.0,
+     "proj": 82.9,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "ISU": {
-     "rk": 6,
+     "rk": 3,
      "name": "Aiden Flora",
      "pos": "RB",
      "opp": "KSU",
@@ -3902,7 +3914,7 @@
      "avg": 149.9,
      "proj": 169.6,
      "v": "board",
-     "at": "2026-11-28T08:57Z",
+     "at": "2026-11-28T14:40Z",
      "lad": {
       "fd": [
        [
@@ -3925,16 +3937,16 @@
      }
     },
     "FIU": {
-     "rk": 9,
+     "rk": 6,
      "name": "Devonte Lyons",
      "pos": "RB",
      "opp": "SHSU",
      "log": "FIU|5146722",
      "kind": "scrim",
      "avg": 84.3,
-     "proj": 113.2,
+     "proj": 113.1,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "EMU": {
      "rk": 11,
@@ -3961,7 +3973,10 @@
      "avg": 85.5,
      "proj": 99.5,
      "v": "board",
-     "at": "2026-11-27T14:49Z"
+     "at": "2026-11-27T14:49Z",
+     "y": 136,
+     "ly": 105,
+     "res": "beat"
     },
     "AKR": {
      "rk": 4,
@@ -3993,19 +4008,22 @@
         -250
        ]
       ]
-     }
+     },
+     "y": 90,
+     "ly": 72,
+     "res": "miss"
     },
     "LSU": {
-     "rk": 16,
+     "rk": 12,
      "name": "Dilin Jones",
      "pos": "RB",
      "opp": "ARK",
      "log": "LSU|5079482",
      "kind": "scrim",
      "avg": 105.9,
-     "proj": 115.4,
+     "proj": 115.3,
      "v": "board",
-     "at": "2026-11-28T08:57Z",
+     "at": "2026-11-28T14:40Z",
      "lad": {
       "fd": [
        [
@@ -4028,7 +4046,7 @@
      }
     },
     "KENN": {
-     "rk": 8,
+     "rk": 5,
      "name": "Boogie Woods III",
      "pos": "RB",
      "opp": "WKU",
@@ -4037,10 +4055,10 @@
      "avg": 75.3,
      "proj": 108.6,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "KSU": {
-     "rk": 13,
+     "rk": 8,
      "name": "Rodney Fields Jr.",
      "pos": "RB",
      "opp": "ISU",
@@ -4049,7 +4067,7 @@
      "avg": 75.4,
      "proj": 100.2,
      "v": "board",
-     "at": "2026-11-28T08:57Z",
+     "at": "2026-11-28T14:40Z",
      "lad": {
       "fd": [
        [
@@ -4072,7 +4090,7 @@
      }
     },
     "MOST": {
-     "rk": 18,
+     "rk": 13,
      "name": "Jmariyae Robinson",
      "pos": "WR",
      "opp": "LIB",
@@ -4081,22 +4099,22 @@
      "avg": 56.0,
      "proj": 67.0,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "NMSU": {
-     "rk": 3,
+     "rk": 2,
      "name": "James Jones",
      "pos": "RB",
      "opp": "MTSU",
      "log": "NMSU|5220253",
      "kind": "scrim",
      "avg": 113.5,
-     "proj": 136.7,
+     "proj": 136.5,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "PSU": {
-     "rk": 17,
+     "rk": 11,
      "name": "Andrew Rappleyea",
      "pos": "TE",
      "opp": "MD",
@@ -4105,22 +4123,22 @@
      "avg": 30.3,
      "proj": 37.1,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "NIU": {
-     "rk": 14,
+     "rk": 9,
      "name": "Telly Johnson Jr.",
      "pos": "RB",
      "opp": "UTEP",
      "log": "NIU|5193302",
      "kind": "scrim",
      "avg": 73.5,
-     "proj": 103.1,
+     "proj": 103.2,
      "v": "board",
-     "at": "2026-11-28T08:57Z"
+     "at": "2026-11-28T14:40Z"
     },
     "IU": {
-     "rk": 7,
+     "rk": 4,
      "name": "Lee Beebe Jr.",
      "pos": "RB",
      "opp": "PUR",
@@ -4129,7 +4147,7 @@
      "avg": 81.6,
      "proj": 104.2,
      "v": "board",
-     "at": "2026-11-28T08:57Z",
+     "at": "2026-11-28T14:40Z",
      "lad": {
       "fd": [
        [
@@ -4159,9 +4177,9 @@
      "log": "BOIS|5146712",
      "kind": "scrim",
      "avg": 152.5,
-     "proj": 205.8,
+     "proj": 205.3,
      "v": "board",
-     "at": "2026-11-28T08:57Z",
+     "at": "2026-11-28T14:40Z",
      "lad": {
       "fd": [
        [
@@ -4184,7 +4202,7 @@
      }
     },
     "MIA": {
-     "rk": 21,
+     "rk": 16,
      "name": "Cooper Barkate",
      "pos": "WR",
      "opp": "BC",
@@ -4193,7 +4211,7 @@
      "avg": 60.9,
      "proj": 73.1,
      "v": "board",
-     "at": "2026-11-28T08:57Z",
+     "at": "2026-11-28T14:40Z",
      "lad": {
       "fd": [
        [
@@ -4211,6 +4229,138 @@
        [
         69.5,
         -270
+       ]
+      ]
+     }
+    },
+    "ECU": {
+     "rk": 17,
+     "name": "TJ Engleman Jr.",
+     "pos": "RB",
+     "opp": "FAU",
+     "log": "ECU|5079419",
+     "kind": "scrim",
+     "avg": 88.2,
+     "proj": 108.0,
+     "v": "board",
+     "at": "2026-11-28T14:40Z",
+     "lad": {
+      "fd": [
+       [
+        78.5,
+        -114
+       ],
+       [
+        69.5,
+        -158
+       ],
+       [
+        59.5,
+        -240
+       ],
+       [
+        49.5,
+        -360
+       ]
+      ]
+     }
+    },
+    "ARMY": {
+     "rk": 19,
+     "name": "Cale Hellums",
+     "pos": "QB",
+     "opp": "RICE",
+     "log": "ARMY|5150297",
+     "kind": "pass",
+     "avg": 56.5,
+     "proj": 94.9,
+     "v": "board",
+     "at": "2026-11-28T14:40Z"
+    },
+    "RICE": {
+     "rk": 18,
+     "name": "D'Andre Hardeman Jr.",
+     "pos": "RB",
+     "opp": "ARMY",
+     "log": "RICE|5207930",
+     "kind": "scrim",
+     "avg": 54.7,
+     "proj": 72.5,
+     "v": "board",
+     "at": "2026-11-28T14:40Z"
+    },
+    "STAN": {
+     "rk": 20,
+     "name": "Micah Ford",
+     "pos": "RB",
+     "opp": "SMU",
+     "log": "STAN|5143191",
+     "kind": "scrim",
+     "avg": 116.5,
+     "proj": 124.1,
+     "v": "board",
+     "at": "2026-11-28T14:40Z",
+     "lad": {
+      "fd": [
+       [
+        94.5,
+        -114
+       ],
+       [
+        89.5,
+        -136
+       ],
+       [
+        79.5,
+        -188
+       ],
+       [
+        69.5,
+        -270
+       ]
+      ]
+     }
+    },
+    "BGSU": {
+     "rk": 22,
+     "name": "Nakai Amachree",
+     "pos": "RB",
+     "opp": "MASS",
+     "log": "BGSU|5219017",
+     "kind": "scrim",
+     "avg": 62.5,
+     "proj": 83.9,
+     "v": "board",
+     "at": "2026-11-28T14:40Z"
+    },
+    "ASU": {
+     "rk": 21,
+     "name": "Cardae Mack",
+     "pos": "RB",
+     "opp": "ARIZ",
+     "log": "ASU|5209382",
+     "kind": "scrim",
+     "avg": 93.2,
+     "proj": 111.3,
+     "v": "board",
+     "at": "2026-11-28T14:40Z",
+     "lad": {
+      "fd": [
+       [
+        79.5,
+        -114
+       ],
+       [
+        69.5,
+        -166
+       ],
+       [
+        59.5,
+        -250
+       ],
+       [
+        49.5,
+        -400
        ]
       ]
      }

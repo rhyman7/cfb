@@ -3,8 +3,8 @@
  "week": 13,
  "league": "cfb",
  "title": "CFB Week 13 Matchup Report",
- "dataGeneratedAt": "2026-11-27T14:45:11.073127+00:00",
- "generatedAt": "2026-11-28T08:58:45Z",
+ "dataGeneratedAt": "2026-11-28T14:37:24.326007+00:00",
+ "generatedAt": "2026-11-28T14:41:13Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,27 +19,27 @@
  ],
  "slate": {
   "best": [
-   68,
-   69,
-   70,
-   71,
-   72
+   58,
+   59,
+   60,
+   61,
+   62
   ],
   "td": [
-   73,
-   74,
-   75
+   63,
+   64,
+   65
   ],
   "floors": [
-   76,
-   77
+   66,
+   67
   ]
  },
  "games": [
   {
-   "id": "401856762",
-   "label": "MSST @ MISS",
-   "file": "CFB_Week13_MSST-MISS_packet",
+   "id": "401856761",
+   "label": "LOU @ UK",
+   "file": "CFB_Week13_LOU-UK_packet",
    "pages": {
     "report": [
      2
@@ -49,283 +49,10 @@
      1
     ],
     "epa": [
-     3
-    ],
-    "value": [
-     1
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401862840",
-   "label": "TLSA @ UTSA",
-   "file": "CFB_Week13_TLSA-UTSA_packet",
-   "pages": {
-    "report": [
-     3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     4
-    ],
-    "value": [
-     2
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401866472",
-   "label": "BUFF @ AKR",
-   "file": "CFB_Week13_BUFF-AKR_packet",
-   "pages": {
-    "report": [
-     4
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
-     5
-    ],
-    "value": [
-     0
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401866473",
-   "label": "TOL @ OHIO",
-   "file": "CFB_Week13_TOL-OHIO_packet",
-   "pages": {
-    "report": [
-     5
-    ],
-    "matchup": [
-     6,
-     7
-    ],
-    "epa": [
-     6
-    ],
-    "value": [
-     3
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401858536",
-   "label": "NEB @ IOWA",
-   "file": "CFB_Week13_NEB-IOWA_packet",
-   "pages": {
-    "report": [
-     6
-    ],
-    "matchup": [
-     8,
-     9
-    ],
-    "epa": [
-     7
-    ],
-    "value": [
-     4
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401869930",
-   "label": "APP @ USA",
-   "file": "CFB_Week13_APP-USA_packet",
-   "pages": {
-    "report": [
-     7
-    ],
-    "matchup": [
-     10,
-     11
-    ],
-    "epa": [
-     8
-    ],
-    "value": [
-     5
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401856759",
-   "label": "FLA @ FSU",
-   "file": "CFB_Week13_FLA-FSU_packet",
-   "pages": {
-    "report": [
-     8
-    ],
-    "matchup": [
-     12,
-     13
-    ],
-    "epa": [
-     9
-    ],
-    "value": [
-     6
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401862838",
-   "label": "TEM @ MEM",
-   "file": "CFB_Week13_TEM-MEM_packet",
-   "pages": {
-    "report": [
-     9
-    ],
-    "matchup": [
-     14,
-     15
-    ],
-    "epa": [
-     10
-    ],
-    "value": [
-     8
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401864549",
-   "label": "NDSU @ SJSU",
-   "file": "CFB_Week13_NDSU-SJSU_packet",
-   "pages": {
-    "report": [
-     10
-    ],
-    "matchup": [
-     16,
-     17
-    ],
-    "epa": [
-     11
-    ],
-    "value": [
-     7
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401864546",
-   "label": "AFA @ UNM",
-   "file": "CFB_Week13_AFA-UNM_packet",
-   "pages": {
-    "report": [
-     11
-    ],
-    "matchup": [
-     18,
-     19
-    ],
-    "epa": [
-     12
-    ],
-    "value": [
-     9
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401856756",
-   "label": "TEX @ TA&M",
-   "file": "CFB_Week13_TEX-TAM_packet",
-   "pages": {
-    "report": [
-     12
-    ],
-    "matchup": [
-     20,
-     21
-    ],
-    "epa": [
-     13
-    ],
-    "value": [
-     11
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401858544",
-   "label": "MINN @ WIS",
-   "file": "CFB_Week13_MINN-WIS_packet",
-   "pages": {
-    "report": [
-     13
-    ],
-    "matchup": [
-     22,
-     23
-    ],
-    "epa": [
-     14
-    ],
-    "value": [
-     10
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401856880",
-   "label": "WVU @ UTAH",
-   "file": "CFB_Week13_WVU-UTAH_packet",
-   "pages": {
-    "report": [
-     14
-    ],
-    "matchup": [
-     24,
-     25
-    ],
-    "epa": [
-     15
-    ],
-    "value": [
-     12
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401856761",
-   "label": "LOU @ UK",
-   "file": "CFB_Week13_LOU-UK_packet",
-   "pages": {
-    "report": [
-     15
-    ],
-    "matchup": [
-     26,
-     27
-    ],
-    "epa": [
      16
     ],
     "value": [
-     16
+     3
     ]
    },
    "missing": []
@@ -336,17 +63,17 @@
    "file": "CFB_Week13_BC-MIA_packet",
    "pages": {
     "report": [
-     16
+     3
     ],
     "matchup": [
-     28,
-     29
+     2,
+     3
     ],
     "epa": [
      17
     ],
     "value": [
-     13
+     0
     ]
    },
    "missing": []
@@ -357,17 +84,17 @@
    "file": "CFB_Week13_NCSU-UNC_packet",
    "pages": {
     "report": [
-     17
+     4
     ],
     "matchup": [
-     30,
-     31
+     4,
+     5
     ],
     "epa": [
      18
     ],
     "value": [
-     20
+     7
     ]
    },
    "missing": []
@@ -378,17 +105,17 @@
    "file": "CFB_Week13_ND-SYR_packet",
    "pages": {
     "report": [
-     18
+     5
     ],
     "matchup": [
-     32,
-     33
+     6,
+     7
     ],
     "epa": [
      19
     ],
     "value": [
-     21
+     8
     ]
    },
    "missing": []
@@ -399,17 +126,17 @@
    "file": "CFB_Week13_MICH-OSU_packet",
    "pages": {
     "report": [
-     19
+     6
     ],
     "matchup": [
-     34,
-     35
+     8,
+     9
     ],
     "epa": [
      20
     ],
     "value": [
-     18
+     5
     ]
    },
    "missing": []
@@ -420,17 +147,17 @@
    "file": "CFB_Week13_CONN-WYO_packet",
    "pages": {
     "report": [
-     20
+     7
     ],
     "matchup": [
-     36,
-     37
+     10,
+     11
     ],
     "epa": [
      21
     ],
     "value": [
-     15
+     2
     ]
    },
    "missing": []
@@ -441,17 +168,17 @@
    "file": "CFB_Week13_NAVY-CLT_packet",
    "pages": {
     "report": [
-     21
+     8
     ],
     "matchup": [
-     38,
-     39
+     12,
+     13
     ],
     "epa": [
      22
     ],
     "value": [
-     19
+     6
     ]
    },
    "missing": []
@@ -462,17 +189,17 @@
    "file": "CFB_Week13_CMU-BALL_packet",
    "pages": {
     "report": [
-     22
+     9
     ],
     "matchup": [
-     40,
-     41
+     14,
+     15
     ],
     "epa": [
      23
     ],
     "value": [
-     14
+     1
     ]
    },
    "missing": []
@@ -483,17 +210,17 @@
    "file": "CFB_Week13_LT-GASO_packet",
    "pages": {
     "report": [
-     23
+     10
     ],
     "matchup": [
-     42,
-     43
+     16,
+     17
     ],
     "epa": [
      24
     ],
     "value": [
-     17
+     4
     ]
    },
    "missing": []
@@ -504,17 +231,17 @@
    "file": "CFB_Week13_ILL-NU_packet",
    "pages": {
     "report": [
-     24
+     11
     ],
     "matchup": [
-     44,
-     45
+     18,
+     19
     ],
     "epa": [
      25
     ],
     "value": [
-     22
+     9
     ]
    },
    "missing": []
@@ -525,17 +252,17 @@
    "file": "CFB_Week13_LSU-ARK_packet",
    "pages": {
     "report": [
-     25
+     12
     ],
     "matchup": [
-     46,
-     47
+     20,
+     21
     ],
     "epa": [
      26
     ],
     "value": [
-     23
+     10
     ]
    },
    "missing": []
@@ -546,17 +273,17 @@
    "file": "CFB_Week13_FAU-ECU_packet",
    "pages": {
     "report": [
-     26
+     13
     ],
     "matchup": [
-     48,
-     49
+     22,
+     23
     ],
     "epa": [
      27
     ],
     "value": [
-     24
+     11
     ]
    },
    "missing": []
@@ -567,17 +294,17 @@
    "file": "CFB_Week13_KENN-WKU_packet",
    "pages": {
     "report": [
-     27
+     14
     ],
     "matchup": [
-     50,
-     51
+     24,
+     25
     ],
     "epa": [
      28
     ],
     "value": [
-     25
+     12
     ]
    },
    "missing": []
@@ -588,17 +315,17 @@
    "file": "CFB_Week13_MRSH-ULM_packet",
    "pages": {
     "report": [
-     28
+     15
     ],
     "matchup": [
-     52,
-     53
+     26,
+     27
     ],
     "epa": [
      29
     ],
     "value": [
-     26
+     13
     ]
    },
    "missing": []
@@ -609,17 +336,17 @@
    "file": "CFB_Week13_USM-ODU_packet",
    "pages": {
     "report": [
-     29
+     16
     ],
     "matchup": [
-     54,
-     55
+     28,
+     29
     ],
     "epa": [
      30
     ],
     "value": [
-     27
+     14
     ]
    },
    "missing": []
@@ -630,17 +357,17 @@
    "file": "CFB_Week13_UCF-COLO_packet",
    "pages": {
     "report": [
-     30
+     17
     ],
     "matchup": [
-     56,
-     57
+     30,
+     31
     ],
     "epa": [
      31
     ],
     "value": [
-     34
+     21
     ]
    },
    "missing": []
@@ -651,17 +378,17 @@
    "file": "CFB_Week13_KSU-ISU_packet",
    "pages": {
     "report": [
-     31
+     18
     ],
     "matchup": [
-     58,
-     59
+     32,
+     33
     ],
     "epa": [
      32
     ],
     "value": [
-     30
+     17
     ]
    },
    "missing": []
@@ -672,17 +399,17 @@
    "file": "CFB_Week13_ARMY-RICE_packet",
    "pages": {
     "report": [
-     32
+     19
     ],
     "matchup": [
-     60,
-     61
+     34,
+     35
     ],
     "epa": [
      33
     ],
     "value": [
-     28
+     15
     ]
    },
    "missing": []
@@ -693,17 +420,17 @@
    "file": "CFB_Week13_CCU-JMU_packet",
    "pages": {
     "report": [
-     33
+     21
     ],
     "matchup": [
-     62,
-     63
+     36,
+     37
     ],
     "epa": [
      34
     ],
     "value": [
-     29
+     16
     ]
    },
    "missing": []
@@ -714,17 +441,17 @@
    "file": "CFB_Week13_UL-GAST_packet",
    "pages": {
     "report": [
-     34
+     22
     ],
     "matchup": [
-     64,
-     65
+     38,
+     39
     ],
     "epa": [
      35
     ],
     "value": [
-     35
+     22
     ]
    },
    "missing": []
@@ -735,17 +462,17 @@
    "file": "CFB_Week13_LIB-MOST_packet",
    "pages": {
     "report": [
-     35
+     23
     ],
     "matchup": [
-     66,
-     67
+     40,
+     41
     ],
     "epa": [
      36
     ],
     "value": [
-     31
+     18
     ]
    },
    "missing": []
@@ -756,17 +483,17 @@
    "file": "CFB_Week13_SHSU-FIU_packet",
    "pages": {
     "report": [
-     36
+     24
     ],
     "matchup": [
-     68,
-     69
+     42,
+     43
     ],
     "epa": [
      37
     ],
     "value": [
-     33
+     20
     ]
    },
    "missing": []
@@ -777,17 +504,17 @@
    "file": "CFB_Week13_NMSU-MTSU_packet",
    "pages": {
     "report": [
-     37
+     25
     ],
     "matchup": [
-     70,
-     71
+     44,
+     45
     ],
     "epa": [
      38
     ],
     "value": [
-     32
+     19
     ]
    },
    "missing": []
@@ -798,17 +525,17 @@
    "file": "CFB_Week13_SC-CLEM_packet",
    "pages": {
     "report": [
-     38
+     27
     ],
     "matchup": [
-     72,
-     73
+     46,
+     47
     ],
     "epa": [
      39
     ],
     "value": [
-     36
+     23
     ]
    },
    "missing": []
@@ -819,17 +546,17 @@
    "file": "CFB_Week13_UVA-VT_packet",
    "pages": {
     "report": [
-     39
+     28
     ],
     "matchup": [
-     74,
-     75
+     48,
+     49
     ],
     "epa": [
      40
     ],
     "value": [
-     38
+     25
     ]
    },
    "missing": []
@@ -840,17 +567,17 @@
    "file": "CFB_Week13_TROY-ARST_packet",
    "pages": {
     "report": [
-     40
+     29
     ],
     "matchup": [
-     76,
-     77
+     50,
+     51
     ],
     "epa": [
      41
     ],
     "value": [
-     37
+     24
     ]
    },
    "missing": []
@@ -861,17 +588,17 @@
    "file": "CFB_Week13_GT-UGA_packet",
    "pages": {
     "report": [
-     41
+     30
     ],
     "matchup": [
-     78,
-     79
+     52,
+     53
     ],
     "epa": [
      42
     ],
     "value": [
-     41
+     28
     ]
    },
    "missing": []
@@ -882,17 +609,17 @@
    "file": "CFB_Week13_CIN-BYU_packet",
    "pages": {
     "report": [
-     42
+     31
     ],
     "matchup": [
-     80,
-     81
+     54,
+     55
     ],
     "epa": [
      43
     ],
     "value": [
-     39
+     26
     ]
    },
    "missing": []
@@ -903,17 +630,17 @@
    "file": "CFB_Week13_DUKE-WAKE_packet",
    "pages": {
     "report": [
-     43
+     32
     ],
     "matchup": [
-     82,
-     83
+     56,
+     57
     ],
     "epa": [
      44
     ],
     "value": [
-     40
+     27
     ]
    },
    "missing": []
@@ -924,17 +651,17 @@
    "file": "CFB_Week13_SMU-STAN_packet",
    "pages": {
     "report": [
-     44
+     33
     ],
     "matchup": [
-     84,
-     85
+     58,
+     59
     ],
     "epa": [
      45
     ],
     "value": [
-     45
+     32
     ]
    },
    "missing": []
@@ -945,17 +672,17 @@
    "file": "CFB_Week13_PSU-MD_packet",
    "pages": {
     "report": [
-     45
+     34
     ],
     "matchup": [
-     86,
-     87
+     60,
+     61
     ],
     "epa": [
      46
     ],
     "value": [
-     44
+     31
     ]
    },
    "missing": []
@@ -966,17 +693,17 @@
    "file": "CFB_Week13_USC-UCLA_packet",
    "pages": {
     "report": [
-     46
+     35
     ],
     "matchup": [
-     88,
-     89
+     62,
+     63
     ],
     "epa": [
      47
     ],
     "value": [
-     47
+     34
     ]
    },
    "missing": []
@@ -987,17 +714,17 @@
    "file": "CFB_Week13_TULN-USF_packet",
    "pages": {
     "report": [
-     47
+     36
     ],
     "matchup": [
-     90,
-     91
+     64,
+     65
     ],
     "epa": [
      48
     ],
     "value": [
-     46
+     33
     ]
    },
    "missing": []
@@ -1008,17 +735,17 @@
    "file": "CFB_Week13_UTEP-NIU_packet",
    "pages": {
     "report": [
-     48
+     37
     ],
     "matchup": [
-     92,
-     93
+     66,
+     67
     ],
     "epa": [
      49
     ],
     "value": [
-     48
+     35
     ]
    },
    "missing": []
@@ -1029,17 +756,17 @@
    "file": "CFB_Week13_MASS-BGSU_packet",
    "pages": {
     "report": [
-     49
+     38
     ],
     "matchup": [
-     94,
-     95
+     68,
+     69
     ],
     "epa": [
      50
     ],
     "value": [
-     43
+     30
     ]
    },
    "missing": []
@@ -1050,17 +777,17 @@
    "file": "CFB_Week13_JVST-DEL_packet",
    "pages": {
     "report": [
-     50
+     39
     ],
     "matchup": [
-     96,
-     97
+     70,
+     71
     ],
     "epa": [
      51
     ],
     "value": [
-     42
+     29
     ]
    },
    "missing": []
@@ -1071,17 +798,17 @@
    "file": "CFB_Week13_UAB-UNT_packet",
    "pages": {
     "report": [
-     51
+     40
     ],
     "matchup": [
-     98,
-     99
+     72,
+     73
     ],
     "epa": [
      52
     ],
     "value": [
-     49
+     36
     ]
    },
    "missing": []
@@ -1092,17 +819,17 @@
    "file": "CFB_Week13_OU-MIZ_packet",
    "pages": {
     "report": [
-     52
+     41
     ],
     "matchup": [
-     100,
-     101
+     74,
+     75
     ],
     "epa": [
      53
     ],
     "value": [
-     51
+     38
     ]
    },
    "missing": []
@@ -1113,17 +840,17 @@
    "file": "CFB_Week13_MSU-RUTG_packet",
    "pages": {
     "report": [
-     53
+     42
     ],
     "matchup": [
-     102,
-     103
+     76,
+     77
     ],
     "epa": [
      54
     ],
     "value": [
-     50
+     37
     ]
    },
    "missing": []
@@ -1134,17 +861,17 @@
    "file": "CFB_Week13_BOIS-CSU_packet",
    "pages": {
     "report": [
-     54
+     44
     ],
     "matchup": [
-     104,
-     105
+     78,
+     79
     ],
     "epa": [
      55
     ],
     "value": [
-     52
+     39
     ]
    },
    "missing": []
@@ -1155,17 +882,17 @@
    "file": "CFB_Week13_KU-OKST_packet",
    "pages": {
     "report": [
-     55
+     45
     ],
     "matchup": [
-     106,
-     107
+     80,
+     81
     ],
     "epa": [
      56
     ],
     "value": [
-     53
+     40
     ]
    },
    "missing": []
@@ -1176,17 +903,17 @@
    "file": "CFB_Week13_SDSU-WSU_packet",
    "pages": {
     "report": [
-     56
+     46
     ],
     "matchup": [
-     108,
-     109
+     82,
+     83
     ],
     "epa": [
      57
     ],
     "value": [
-     54
+     41
     ]
    },
    "missing": []
@@ -1197,17 +924,17 @@
    "file": "CFB_Week13_TENN-VAN_packet",
    "pages": {
     "report": [
-     57
+     47
     ],
     "matchup": [
-     110,
-     111
+     84,
+     85
     ],
     "epa": [
      58
     ],
     "value": [
-     56
+     43
     ]
    },
    "missing": []
@@ -1218,17 +945,17 @@
    "file": "CFB_Week13_PUR-IU_packet",
    "pages": {
     "report": [
-     58
+     48
     ],
     "matchup": [
-     112,
-     113
+     86,
+     87
     ],
     "epa": [
      59
     ],
     "value": [
-     55
+     42
     ]
    },
    "missing": []
@@ -1239,17 +966,17 @@
    "file": "CFB_Week13_AUB-ALA_packet",
    "pages": {
     "report": [
-     59
+     49
     ],
     "matchup": [
-     114,
-     115
+     88,
+     89
     ],
     "epa": [
      60
     ],
     "value": [
-     57
+     44
     ]
    },
    "missing": []
@@ -1260,17 +987,17 @@
    "file": "CFB_Week13_PITT-CAL_packet",
    "pages": {
     "report": [
-     60
+     50
     ],
     "matchup": [
-     116,
-     117
+     90,
+     91
     ],
     "epa": [
      61
     ],
     "value": [
-     58
+     45
     ]
    },
    "missing": []
@@ -1281,17 +1008,17 @@
    "file": "CFB_Week13_WASH-ORE_packet",
    "pages": {
     "report": [
-     61
+     51
     ],
     "matchup": [
-     118,
-     119
+     92,
+     93
     ],
     "epa": [
      62
     ],
     "value": [
-     59
+     46
     ]
    },
    "missing": []
@@ -1302,17 +1029,17 @@
    "file": "CFB_Week13_ASU-ARIZ_packet",
    "pages": {
     "report": [
-     62
+     52
     ],
     "matchup": [
-     120,
-     121
+     94,
+     95
     ],
     "epa": [
      63
     ],
     "value": [
-     60
+     47
     ]
    },
    "missing": []
@@ -1323,17 +1050,17 @@
    "file": "CFB_Week13_NEV-UNLV_packet",
    "pages": {
     "report": [
-     63
+     53
     ],
     "matchup": [
-     122,
-     123
+     96,
+     97
     ],
     "epa": [
      64
     ],
     "value": [
-     61
+     48
     ]
    },
    "missing": []
@@ -1344,17 +1071,17 @@
    "file": "CFB_Week13_BAY-HOU_packet",
    "pages": {
     "report": [
-     64
+     54
     ],
     "matchup": [
-     124,
-     125
+     98,
+     99
     ],
     "epa": [
      65
     ],
     "value": [
-     62
+     49
     ]
    },
    "missing": []
@@ -1365,17 +1092,17 @@
    "file": "CFB_Week13_TXST-USU_packet",
    "pages": {
     "report": [
-     65
+     55
     ],
     "matchup": [
-     126,
-     127
+     100,
+     101
     ],
     "epa": [
      66
     ],
     "value": [
-     63
+     50
     ]
    },
    "missing": []
@@ -1386,17 +1113,17 @@
    "file": "CFB_Week13_ORST-FRES_packet",
    "pages": {
     "report": [
-     66
+     56
     ],
     "matchup": [
-     128,
-     129
+     102,
+     103
     ],
     "epa": [
      67
     ],
     "value": [
-     64
+     51
     ]
    },
    "missing": []
@@ -1407,17 +1134,17 @@
    "file": "CFB_Week13_SAC-HAW_packet",
    "pages": {
     "report": [
-     67
+     57
     ],
     "matchup": [
-     130,
-     131
+     104,
+     105
     ],
     "epa": [
      68
     ],
     "value": [
-     65
+     52
     ]
    },
    "missing": []
