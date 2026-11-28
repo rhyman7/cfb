@@ -4114,40 +4114,40 @@
      "at": "2026-11-28T14:51Z"
     },
     "PSU": {
-     "rk": 11,
-     "name": "Andrew Rappleyea",
+     "rk": 15,
+     "name": "Benjamin Brahmer",
      "pos": "TE",
      "opp": "MD",
-     "log": "PSU|4899484",
+     "log": "PSU|4870608",
      "kind": "rec",
-     "avg": 30.3,
-     "proj": 37.1,
+     "avg": 31.8,
+     "proj": 47.9,
      "v": "board",
-     "at": "2026-11-28T14:51Z"
+     "at": "2026-11-28T19:59Z"
     },
     "NIU": {
-     "rk": 9,
+     "rk": 13,
      "name": "Telly Johnson Jr.",
      "pos": "RB",
      "opp": "UTEP",
      "log": "NIU|5193302",
      "kind": "scrim",
      "avg": 73.5,
-     "proj": 103.2,
+     "proj": 103.6,
      "v": "board",
-     "at": "2026-11-28T14:51Z"
+     "at": "2026-11-28T19:59Z"
     },
     "IU": {
-     "rk": 4,
+     "rk": 5,
      "name": "Lee Beebe Jr.",
      "pos": "RB",
      "opp": "PUR",
      "log": "IU|5091725",
      "kind": "scrim",
      "avg": 81.6,
-     "proj": 104.2,
+     "proj": 104.1,
      "v": "board",
-     "at": "2026-11-28T14:51Z",
+     "at": "2026-11-28T19:59Z",
      "lad": {
       "fd": [
        [
@@ -4177,9 +4177,9 @@
      "log": "BOIS|5146712",
      "kind": "scrim",
      "avg": 152.5,
-     "proj": 205.3,
+     "proj": 205.6,
      "v": "board",
-     "at": "2026-11-28T14:51Z",
+     "at": "2026-11-28T19:59Z",
      "lad": {
       "fd": [
        [
@@ -4290,16 +4290,16 @@
      "at": "2026-11-28T14:51Z"
     },
     "STAN": {
-     "rk": 20,
+     "rk": 18,
      "name": "Micah Ford",
      "pos": "RB",
      "opp": "SMU",
      "log": "STAN|5143191",
      "kind": "scrim",
      "avg": 116.5,
-     "proj": 124.1,
+     "proj": 124.3,
      "v": "board",
-     "at": "2026-11-28T14:51Z",
+     "at": "2026-11-28T19:59Z",
      "lad": {
       "fd": [
        [
@@ -4331,7 +4331,7 @@
      "avg": 62.5,
      "proj": 83.9,
      "v": "board",
-     "at": "2026-11-28T14:51Z"
+     "at": "2026-11-28T19:59Z"
     },
     "ASU": {
      "rk": 21,
@@ -4341,9 +4341,9 @@
      "log": "ASU|5209382",
      "kind": "scrim",
      "avg": 93.2,
-     "proj": 111.3,
+     "proj": 111.2,
      "v": "board",
-     "at": "2026-11-28T14:51Z",
+     "at": "2026-11-28T19:59Z",
      "lad": {
       "fd": [
        [
