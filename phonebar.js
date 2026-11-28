@@ -4,6 +4,8 @@
 // The links are only hidden once this has run (`.has-phone-bar`), so a page where it
 // fails keeps its links.
 function initPhoneBar() {
+  // A page on the shared frame has no top bar on screen: its buttons go in the controls row.
+  if (document.body.dataset.frame) { const ctl = document.getElementById("pageControls"); if (ctl) initPhoneControls(ctl); return; }
   const bar = document.querySelector(".topbar");
   const nav = bar && bar.querySelector(".topnav");
   if (!bar || !nav || bar.querySelector(".phone-tools")) return;
@@ -65,10 +67,67 @@ function initPhoneBar() {
   document.addEventListener("keydown", e => { if (e.key === "Escape") set(false, false); });
   bar.classList.add("has-phone-bar");
 }
+// The same two buttons for a page on the shared frame (body[data-frame], a #pageControls row
+// under the title): the search button opens the player search under the row, and on This Week's
+// Matchups the print button opens Print packets / Save packets. The page's menu is the site
+// bar's. This file is loaded after </main> on those pages, so the row is there when it runs.
+function initPhoneControls(ctl) {
+  if (ctl.querySelector(".phone-tools")) return;
+  const icon = d => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${d}</svg>`;
+  const week = document.body.dataset.page === "week";
+  const tools = document.createElement("div");
+  tools.className = "phone-tools no-print";
+  tools.innerHTML =
+    `<button type="button" class="pt-btn pt-search" aria-label="Search players" aria-expanded="false" hidden>${icon('<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>')}</button>` +
+    (week ? `<button type="button" class="pt-btn pt-menu pt-packets" aria-label="Print or save packets" aria-expanded="false">${icon('<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z"></path>')}</button>` : "");
+  ctl.appendChild(tools);
+  const extra = document.createElement("div");
+  extra.className = "phone-extra no-print";
+  ctl.appendChild(extra);
+  const searchBtn = tools.querySelector(".pt-search"), menuBtn = tools.querySelector(".pt-menu");
+  const set = (menu, search) => {
+    ctl.classList.toggle("menu-open", menu);
+    ctl.classList.toggle("search-open", search);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", menu ? "true" : "false");
+    searchBtn.setAttribute("aria-expanded", search ? "true" : "false");
+  };
+  // the packet buttons exist only once packets.js has enabled them
+  const fillExtra = () => {
+    const src = document.getElementById("packetAll");
+    const btns = src && !src.hidden ? [...src.querySelectorAll("button[data-pick]")] : [];
+    extra.innerHTML = btns.length ? "" : `<span class="pe-none">This week's packets aren't built yet.</span>`;
+    btns.forEach(b => {
+      const m = document.createElement("button");
+      m.type = "button";
+      m.className = "print-btn";
+      m.textContent = b.textContent;
+      m.addEventListener("click", () => {
+        set(false, false);
+        b.click();
+        const list = document.getElementById("gameList");
+        if (list) list.scrollIntoView({ block: "start" });
+      });
+      extra.appendChild(m);
+    });
+  };
+  if (menuBtn) menuBtn.addEventListener("click", () => {
+    const open = !ctl.classList.contains("menu-open");
+    if (open) fillExtra();
+    set(open, false);
+  });
+  searchBtn.addEventListener("click", () => {
+    const open = !ctl.classList.contains("search-open");
+    set(false, open);
+    const input = ctl.querySelector(".psearch input");
+    if (open && input) input.focus();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") set(false, false); });
+  ctl.classList.add("has-phone-bar");
+}
 // the search button appears once the player search exists (it is built after the data loads)
 function phoneBarSearchReady() {
-  const b = document.querySelector(".topbar .pt-search");
-  if (b && document.querySelector(".topbar .psearch")) b.hidden = false;
+  const b = document.querySelector(".pt-search");
+  if (b && document.querySelector(".psearch")) b.hidden = false;
 }
 try { initPhoneBar(); } catch (e) { /* the plain top bar still works */ }
 

@@ -85,10 +85,12 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 
 ## Nav and page names
 
-- Same nav on every page, in this order:
-  This Week's Matchups | How to Read Matchups | **EPA | EPA Explained | Weekly Edges** |
-  Compare Any Two Teams | Ratings Explained.
-  EPA sits left of Weekly Edges and EPA Explained sits right of EPA.
+- **The menu is the site bar's** (rhyman7.github.io's `site-bar.js`; since Nov 28, 2026 its
+  sections are Matchups, Value Boards, Picks, Results, Learn). This site's pages sit under
+  **Matchups** (This week | EPA | Weekly edges | Compare) and **Learn** (How to read matchups |
+  EPA explained | Ratings explained). The links in each page's own top bar are only the fallback
+  for when the site bar can't load; they keep the older order (This Week's Matchups | How to Read
+  Matchups | EPA | EPA Explained | Weekly Edges | Compare Any Two Teams | Ratings Explained).
 - Each link has a full and a short label (`nav-full` / `nav-short`); the short ones show when
   the bar is narrow. The current page's link gets `class="active"`.
 - **Site bar (Nov 20, 2026).** Every page loads the Weekly Gridiron Board's site bar as the first
@@ -104,7 +106,8 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   `<script src="/site-bar.js" data-shell="2"></script>`. Its second row carries this site's page
   links (in the order above, with a College / NFL switch), so the links in this site's own top bar
   are hidden once the shared bar is on the page (`html.wgb-shell-on`, last block of `style.css`).
-  The site name, the week strip and the player search stay in the top bar. **The links stay in
+  On a page not yet on the shared frame (see "The shared page frame") the site name, the week
+  strip and the player search stay in the top bar. **The links stay in
   each page's markup** as the fallback when the shared bar can't load, and `class="active"` is
   still set on them. A new or renamed page is added here and to `SECTIONS` in rhyman7.github.io's
   `site-bar.js`. On a phone the shared bar's menu replaces this bar's menu button, except on This
@@ -115,6 +118,47 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   page with a top bar, right after `</header>` (it does not need `app.js`); a new page gets the
   same line. The links are hidden only once it has run (`.has-phone-bar` on the top bar), so a
   page where it fails keeps its links. The menu always shows the full labels.
+
+## The shared page frame (Nov 28, 2026)
+
+Step 3 of the one-page-frame plan (CFB/NFL Model project doc `claude/plan-one-page-frame-2026-11-28.md`).
+The rules and the styles are rhyman7.github.io's `DESIGN.md` and `/site.css`; read `DESIGN.md`
+before changing a page's layout. **On the frame so far: This Week's Matchups (`index.html`) and
+the matchup page (`matchup.html`).** The other pages follow in a second pull request.
+
+- **Markup of a page on the frame:** `<body data-frame="1">`; `<link rel="stylesheet"
+  href="/site.css?v=…">` right after `style.css` (the site bar would add it anyway; the link stops
+  the title showing unstyled for a moment, and its `?v=` is the one in `site-bar.js`);
+  `<main id="app" class="wgb-page">`; first the title block (`wgb-title`: `wgb-eyebrow`
+  "Matchups · College", the page's `h1.wgb-h1` such as "College matchups, Week 13", one sentence in `wgb-lede`, and the
+  `wgb-how` link to How to Read Matchups); then **one controls row**,
+  `<div id="pageControls" class="wgb-controls page-controls no-print">`, holding everything that
+  used to sit in the top bar's third row or beside the title.
+- **No header row of its own on screen.** The page keeps its `<header class="topbar">` in the
+  markup, hidden on screen once the site bar is on the page
+  (`html.wgb-shell-on body[data-frame] .topbar`). **It still prints exactly as before**, so the
+  packets, the two-page matchup print and the PDFs are unchanged. Don't remove it.
+- **Week picker and player search** are built into `#pageControls` by `app.js`
+  (`initWeekPicker()`, `initPlayerSearch()`) whenever the page has that row; a page without it
+  gets the old week strip and search in its top bar. On a computer the week picker is a stepper
+  (previous week, a list of every week, next week: `.weekpick`); on a phone it is the week strip
+  Ryan approved on Nov 25 (`.weeknav`), now under the title. The search goes just before the row's
+  `wgb-spacer`, so a page's buttons stay on the right.
+- **On a phone** `phonebar.js` (`initPhoneControls()`) puts the search button, and on This Week's
+  Matchups the print button for the packets, in the same row. On these pages `phonebar.js` is
+  loaded **after `</main>`** (the row has to exist when it runs), not after `</header>`.
+- **Titles:** sentence case, naming the page: "College matchups, Week 13"; a matchup is named by its teams and week.
+  The matchup page's own "Week N" line above the header is hidden on screen (the title has it) and
+  still prints. The matchup page's title block is `no-print`.
+- **The site's own text size and line height are kept** inside the frame
+  (`main.wgb-page { font-size: inherit; line-height: inherit }`), on screen and on paper.
+- The frame's rules are the block "The shared page frame" at the end of `style.css`, identical
+  on both sites. Buttons keep the `print-btn` class (the packets and print code look for it) and
+  are sized to the design guide's 40px (44px on a phone) inside the row.
+- **Checks for a frame change:** before and after screenshots at 1280px and 390px; the printed
+  matchup, `print.html` and the EPA print compared page by page against `main` (they must be
+  identical); the phone week strip and matchup tabs; the smoke test (`smoke.json` looks for the
+  title and the controls on This Week's Matchups and the matchup page).
 
 ## Look
 
@@ -135,6 +179,14 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   the listed secondary when it reads (3:1 for big lettering, 4.5:1 for small lines and
   grays); a lighter secondary that falls short moves lighter in the same hue; a black
   secondary, or one darker than the block that can't be read on it, becomes **white**.
+  **Exceptions (Ryan's call, Nov 28, 2026):** a team whose lettering still measures under 3 to 1
+  on its block is listed in `TC_EXCEPT` in `teamcolors.js` as `[block, lettering]`: the pair
+  swapped where the secondary is the dark one (a gold block whose black secondary left white
+  letters becomes a black block with gold letters), otherwise the block a shade darker in its own
+  hue under white letters. Never black lettering. The exceptions are **for the screen**: on paper
+  a team keeps its listed pair (`--tcp…` from `teamVars()` and the last print rule in
+  `style.css`), so printed pages did not change. Measure a new team's pair before adding it;
+  DESIGN.md in rhyman7.github.io has the rule.
 - Team color as text, bars and dials on the dark page uses `--tc-ink`; in print, `--tc-inkp`.
 - Pages must work from phone width up: nothing cut off or overlapping, wide tables scroll
   sideways inside their container.
@@ -142,7 +194,7 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   `@media screen and (max-width: 760px)`, the same block as the NFL site's. They must not change
   the desktop or printed page: compare both before and after (see "Testing a change"). On This
   Week's Matchups each game is a card (team blocks and names, Spread and Total labelled on the
-  right, implied score and venue below), and Print Packets / Save Packets start from the menu;
+  right, implied score and venue below), and Print packets / Save packets start from the print button;
   the two buttons come back on the page while games are being picked. The matchup page's phone layout is under "Matchup page".
 - **Favicon:** the RH monogram, as `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` at the repo root (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
 
@@ -325,7 +377,7 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   `scripts/report.css`, `vendor/pdf-lib.min.js`). For every game, four parts back to back:
   the Weekly Matchup Report page, the printed matchup, the EPA matchup page and the value
   board's matchup. Each matchup page has **Print packet / Save packet** (that game's four parts).
-- This Week's Matchups has only **Print Packets / Save Packets** (no Print all, Download PDF or
+- This Week's Matchups has only **Print packets / Save packets** (no Print all, Download PDF or
   report buttons). Pressing one puts a checkbox to the left of every game that has a packet
   (all unticked), **Select all** above the list (it ticks the games the filters show) and a
   **Print / Save** button at the bottom left, under the checkboxes. Ticks survive filtering

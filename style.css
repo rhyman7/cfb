@@ -1611,3 +1611,78 @@ html.wgb-shell-on .topnav { min-height: 0; }
   #epaLeague.m-cards > tbody > tr > td:nth-child(2)::before { content: none; }
   #epaLeague.m-cards > tbody > tr > td:last-child { grid-column: 1 / -1; font-size: 0.875rem; font-weight: 400; }
 }
+
+/* ---- The shared page frame (step 3 of the one-page-frame plan, Nov 28, 2026; the rules are in
+   rhyman7.github.io's DESIGN.md and the styles in /site.css). A page on the frame has
+   <body data-frame>, <main class="wgb-page">, the title block and one controls row
+   (#pageControls.page-controls) holding the week picker, the player search and the page's
+   buttons. Its top bar is hidden on screen once the site bar is on the page and still prints
+   exactly as before. Pages not yet on the frame are untouched by this block. */
+main.wgb-page { font-size: inherit; line-height: inherit; }   /* this site's own text size and line height, on screen and on paper */
+.page-controls { align-items: center; }
+.page-controls .weeknav { display: none; }
+.weekbox { flex: none; min-width: 0; }
+.weekpick { display: inline-flex; align-items: stretch; height: 40px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.wp-step { display: grid; place-items: center; width: 44px; color: var(--text); text-decoration: none; }
+.wp-step:hover { background: var(--panel-alt); }
+.wp-step.off { color: var(--mute); opacity: 0.5; }
+.wp-sel { height: 100%; padding: 0 8px 0 12px; background: var(--panel); color: var(--text); border: 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-radius: 0; font-size: 0.9375rem; font-weight: 700; cursor: pointer; }
+.wp-step:focus-visible, .wp-sel:focus-visible { outline-offset: -2px; }
+.page-controls > input[type="search"], .page-controls > select, .page-controls .psearch input {
+  height: 40px; padding: 0 12px; background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; font-size: 0.9375rem;
+}
+.page-controls > input[type="search"] { width: 160px; }
+.page-controls > input::placeholder { color: var(--text-dim); }
+.page-controls .psearch { flex: none; align-self: auto; width: 180px; margin-left: 0; }
+.page-controls .print-btn { height: 40px; padding: 0 16px; font-size: 0.9375rem; font-weight: 600; }
+.page-controls .ranked-toggle { min-height: 40px; }
+.page-controls.matchup-bar { margin-bottom: 20px; }
+.page-controls .back-link { font-size: 0.9375rem; color: var(--text); text-decoration: underline; }
+.wgb-title .live-note { margin-bottom: 0; }
+.wgb-title .wgb-h1 { text-wrap: balance; }
+.pe-none { font-size: 0.875rem; color: var(--text-dim); }
+[data-page="week"] .page-controls { border-bottom: 0; padding-bottom: 8px; }   /* the board's column heads carry the line */
+@media screen {
+  html.wgb-shell-on body[data-frame] .topbar { display: none; }
+  body[data-frame] .mh-week:not(.has-note) { display: none; }   /* the week is in the page title; it still prints */
+}
+@media screen and (max-width: 760px) {
+  .page-controls { gap: 8px; }
+  .page-controls .weekpick { display: none; }
+  .page-controls .weekbox { order: 0; flex: 1 0 100%; }
+  .page-controls .weeknav { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 12px; }
+  .page-controls .weeknav a { position: relative; flex: none; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 3px; border-radius: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--text); text-decoration: none; }
+  .page-controls .weeknav a.next { font-weight: 400; color: var(--text-dim); }
+  .page-controls .weeknav a.now { box-shadow: inset 0 0 0 1px var(--text-dim); }
+  .page-controls .weeknav a.sel { background: var(--accent); color: var(--bg); box-shadow: none; }
+  .page-controls > input[type="search"], .page-controls > select { order: 2; flex: 1 1 100px; width: auto; min-width: 0; height: 44px; padding: 0 8px 0 10px; font-size: 0.875rem; }
+  .page-controls > select { flex: 0 1 124px; }
+  .page-controls .ranked-toggle { order: 6; flex: 1 0 100%; min-height: 44px; }
+  .page-controls .wgb-spacer { display: none; }
+  .page-controls .back-link { order: 1; display: inline-flex; align-items: center; min-height: 44px; }
+  .page-controls.has-phone-bar .phone-tools { display: flex; order: 4; margin-left: auto; }
+  .page-controls .m-more { order: 5; }
+  .m-phone-tabs .page-controls .m-more { margin: 0; }
+  .page-controls .bar-actions { order: 7; }
+  .page-controls.has-phone-bar .psearch { display: none; order: 8; flex: 1 0 100%; width: 100%; margin: 0; }
+  .page-controls.has-phone-bar.search-open .psearch { display: block; }
+  .page-controls .psearch input { height: 44px; }
+  .page-controls .psearch-list { left: 0; right: auto; width: 100%; }
+  .page-controls.has-phone-bar .phone-extra, .page-controls.has-phone-bar.menu-open .phone-extra:not(:empty) { order: 9; flex: 1 0 100%; gap: 8px; align-items: center; padding: 0; border-top: 0; }
+  .page-controls.has-phone-bar.menu-open .phone-extra { display: flex; }
+  .page-controls .print-btn { height: 44px; }
+  /* Print / Save packets start from the print button; the buttons come back while games are being picked */
+  .page-controls.has-phone-bar > .packet-actions { display: none; order: 10; flex: 1 0 100%; }
+  .page-controls.has-phone-bar > .packet-actions:has(.pk-active),
+  .page-controls.has-phone-bar > .packet-actions:has(.packet-status:not(:empty)) { display: inline-flex; }
+  .page-controls > .packet-actions[hidden] { display: none; }
+  /* the matchup page: the title and the controls stay short so the game header is near the top */
+  [data-page="matchup"] .wgb-title .wgb-lede { display: none; }
+  [data-page="matchup"] .wgb-title .wgb-h1 { margin-bottom: 0; }
+  .page-controls.matchup-bar { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0; }
+}
+/* Lettering exceptions (teamcolors.js, TC_EXCEPT) are for the screen: on paper a team's block keeps its listed pair. */
+@media print {
+  [style*="--tcp:"] { --tc: var(--tcp) !important; --tc-on2: var(--tcp-on2) !important; --tc-on2s: var(--tcp-on2s) !important; }
+}

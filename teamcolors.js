@@ -267,6 +267,33 @@ const TEAM_COLORS = {
   "Yale": ["#004A81", "#286DC0"],
   "Youngstown State": ["#E51936", "#690717"]
 };
+// Lettering exceptions (Ryan's call, Nov 28, 2026; the rule is in rhyman7.github.io's DESIGN.md).
+// The rule stays: the block is the primary color lettered in the secondary, never black. These are
+// the teams whose lettering measured under 3 to 1 on the block (a light block whose secondary is
+// black, so the letters fell back to white). Each takes [block, lettering, small lines]: the pair
+// swapped where the secondary is the dark one, otherwise the block a shade darker in its own hue
+// under white letters. On screen only: the printed pages keep the listed pair (--tcp in teamVars
+// and the print rule in style.css). To add a team, measure its pair; under 3 to 1 it goes here.
+const TC_EXCEPT = {
+  "Alabama State": ["#0A0A0A", "#E9A900"],   // pair swapped (9.6 to 1)
+  "Arkansas-Pine Bluff": ["#BA8D0C", "#FFFFFF"],   // block a shade darker, white letters (3.0 to 1)
+  "Central Arkansas": ["#929498", "#FFFFFF"],   // block a shade darker, white letters (3.0 to 1)
+  "Colorado": ["#000000", "#CFB87C"],   // pair swapped (10.8 to 1)
+  "Florida A&M": ["#DC7907", "#FFFFFF"],   // block a shade darker, white letters (3.1 to 1)
+  "Georgia Tech": ["#A59353", "#FFFFFF"],   // block a shade darker, white letters (3.0 to 1)
+  "Grambling": ["#DA7B01", "#FFFFFF"],   // block a shade darker, white letters (3.1 to 1)
+  "Idaho State": ["#D67D00", "#FFFFFF"],   // block a shade darker, white letters (3.1 to 1)
+  "Kennesaw State": ["#0B1315", "#FDBB30"],   // pair swapped (11.0 to 1)
+  "Marshall": ["#000000", "#00B140"],   // pair swapped (7.4 to 1)
+  "Mercer": ["#080808", "#FF7F29"],   // pair swapped (7.9 to 1)
+  "Miami": ["#F47423", "#035131", "#035131"],   // small lines take the big lettering's colour (3.3 to 1)
+  "Missouri": ["#000000", "#F1B82D"],   // pair swapped (11.6 to 1)
+  "Purdue": ["#000000", "#CEB888"],   // pair swapped (10.8 to 1)
+  "Southern Miss": ["#231F20", "#FFC72C"],   // pair swapped (10.4 to 1)
+  "Tennessee": ["#E67500", "#FFFFFF"],   // block a shade darker, white letters (3.0 to 1)
+  "Towson": ["#C28B00", "#FFFFFF"],   // block a shade darker, white letters (3.0 to 1)
+  "Wake Forest": ["#2C2A29", "#CEB888"],   // pair swapped (7.4 to 1)
+};
 const TC_FALLBACK = ["#3A3F47", "#F2F1EE"];   // a team the table doesn't know
 const TC_PANEL = "#1b1d21", TC_PAPER = "#ffffff", TC_DARK = "#111214";
 
@@ -341,18 +368,23 @@ function tcLetter(sec, bg, big) {
 }
 
 const TC_CACHE = {};
-// bg: the block's fill. on: black or white lettering on it. on2: the secondary color as the
+// bg: the block's fill (an exception team's is from TC_EXCEPT; print: its listed pair, for paper).
+// on: black or white lettering on it. on2: the secondary color as the
 // block's big lettering; on2s: the same for the small lines on the block. ink: the team color
 // as text, bars and dials on the dark page. inkp: the same for print.
 function teamColors(key) {
   if (TC_CACHE[key]) return TC_CACHE[key];
   const [bg, sec] = TEAM_COLORS[key] || TC_FALLBACK;
-  const on = tcContrast("#ffffff", bg) >= tcContrast(TC_DARK, bg) ? "#ffffff" : TC_DARK;
-  const on2 = tcLetter(sec, bg, true), on2s = tcLetter(sec, bg, false);
+  const ex = TC_EXCEPT[key];
+  const blk = ex ? ex[0] : bg;
+  const on = tcContrast("#ffffff", blk) >= tcContrast(TC_DARK, blk) ? "#ffffff" : TC_DARK;
+  const pOn2 = tcLetter(sec, bg, true), pOn2s = tcLetter(sec, bg, false);   // the listed pair, kept for print
+  const on2 = ex ? ex[1] : pOn2, on2s = ex ? ex[2] || ex[1] : pOn2s;
   // a black or gray primary with a colorful secondary: the secondary carries the team on the page
   const base = tcHsl(bg)[1] < 0.15 && sec && tcHsl(sec)[1] > 0.3 ? sec : bg;
   return (TC_CACHE[key] = {
-    bg, on, on2, on2s,
+    bg: blk, on, on2, on2s,
+    print: ex ? { bg, on2: pOn2, on2s: pOn2s } : null,
     ink: tcReadable(base, TC_PANEL, 4.6, 1),
     inkp: tcReadable(base, TC_PAPER, 4.5, -1),
   });
@@ -360,7 +392,8 @@ function teamColors(key) {
 // Inline custom properties for an element that shows one team.
 function teamVars(key) {
   const c = teamColors(key);
-  return `--tc:${c.bg};--tc-on:${c.on};--tc-on2:${c.on2};--tc-on2s:${c.on2s};--tc-ink:${c.ink};--tc-inkp:${c.inkp}`;
+  const p = c.print ? `;--tcp:${c.print.bg};--tcp-on2:${c.print.on2};--tcp-on2s:${c.print.on2s}` : "";
+  return `--tc:${c.bg};--tc-on:${c.on};--tc-on2:${c.on2};--tc-on2s:${c.on2s};--tc-ink:${c.ink};--tc-inkp:${c.inkp}${p}`;
 }
 // The team's block: its abbreviation, lettered in the secondary color, on its primary color.
 function slabHtml(abbr, key) {
