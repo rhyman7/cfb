@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=202611260430">
+<link rel="stylesheet" href="style.css?v=202611281500">
 </head>
 <body data-page="learn">
 <script src="/site-bar.js" data-shell="2"></script>
@@ -61,8 +61,24 @@
     <a href="#learn-6"><span class="lm">6</span>Player tables and game logs</a>
     <a href="#learn-7"><span class="lm">7</span>Usage</a>
     <a href="#learn-8"><span class="lm">8</span>Defense vs position</a>
+    <a href="#breakdown"><span class="lm">+</span>Game breakdown</a>
   </nav>
   <div id="learn"><div class="empty-note">Loading...</div></div>
+  <section class="learn-sec" id="breakdown">
+    <div class="learn-head"><span class="learn-num">+</span><h3>Game breakdown</h3><span class="learn-sub">The block at the top of every matchup page (the first tab on a phone)</span></div>
+    <p class="learn-lede">The breakdown reads the page for you. It is worked out from the same season numbers as everything below it, and it only speaks up about what stands out. It is a way to read a game, not a list of picks: neither this site's ratings nor the value board's model has beaten the closing line.</p>
+    <div class="learn-gloss">
+      <div><b>The game in plain English</b><span>A short list of what stands out: a quarterback change, a gap between the ratings and the market, the biggest matchup edge, a bye or short week, a record that runs ahead of the scoring margin, a hot or cold run. If nothing stands out it says so.</span></div>
+      <div><b>Quarterback change</b><span>Shown when the listed starter is not the passer behind most of the team's passing yards. Every offense number on the page was put up with the other quarterback, so read them with that in mind.</span></div>
+      <div><b>Ratings line vs the market</b><span>The ratings score plays each offense against the other defense using the EPA page's opponent-adjusted ratings, at the pace both teams usually play, then adds home field. Win chance turns a spread into a probability. A big gap between the ratings and the market usually means the market knows something the season numbers don't.</span></div>
+      <div><b>Where the game is decided</b><span>For each offense against the other defense: the offense's number, what the defense allows, and what to expect when they meet (the two added together, minus the average). The Edge column names the side the expected number favors; bold is a full standard deviation from average. Efficiency carries over best; third down and red zone rates swing on a few plays.</span></div>
+      <div><b>Luck check</b><span>Expected W-L is the record a team's points scored and allowed suggest. One-score games, turnover margin, fumbles recovered and red zone touchdown rate are the numbers that most often flatter or undersell a record, because they tend not to last. A red flag means the team may be a bit worse than its record; green, a bit better.</span></div>
+      <div><b>Fumbles recovered</b><span>The share of every fumble in a team's games, by either side, that the team came away with, on run and pass plays. Across all teams that is 50%, and which way the ball bounces is close to chance, so a team far from 50% has been lucky or unlucky.</span></div>
+      <div><b>Recent form</b><span>A game rating is the final margin plus the opponent's rating (SRS), with home field taken out. Season, last 5 and last 3 are averages of it, and each bar is one game. Three games is a very small sample: it matters most when something real changed.</span></div>
+      <div><b>Schedule spot and season series</b><span>Days off, a bye or a short week, the home or road run, the last result, and any earlier meeting this season. Books know all of it, so it is context, not an edge.</span></div>
+      <div><b>Model and injuries</b><span>The value board's line, total and any bet-sheet entry for the game, both quarterbacks, and the players from this page's stat tables who are tagged out.</span></div>
+    </div>
+  </section>
 </main>
 
 <footer class="no-print">
@@ -70,7 +86,7 @@
 </footer>
 
 <script src="teamcolors.js?v=202610191900"></script>
-<script src="app.js?v=202611261500"></script>
+<script src="app.js?v=202611281500"></script>
 <script src="live.js?v=202610041900"></script>
 <script src="weather.js?v=202611161410"></script>
 <script src="how-to-read.js?v=202611231900"></script>

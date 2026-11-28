@@ -1,0 +1,75 @@
+/* Game breakdown (breakdown.js). The same file on the NFL and CFB sites; change both together.
+   Screen only: #breakdown is `no-print`. Colors come from style.css's tokens. */
+#breakdown[hidden] { display: none; }
+#breakdown .section-title { margin-top: 28px; }
+.bk-intro { margin: -4px 0 14px; font-size: 0.875rem; color: var(--text-dim); }
+.bk-intro a, .bk-panel .bet-note a { color: var(--text); }
+.bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-bottom: 16px; align-items: start; }
+.bk-panel { min-width: 0; padding: 16px 18px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.bk-panel.bk-wide { margin-bottom: 16px; }
+.bk-panel > summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; list-style: none; cursor: default; pointer-events: none; }
+.bk-panel > summary::-webkit-details-marker { display: none; }
+.bk-panel h4 { margin: 0 0 10px; font-size: 1.0625rem; font-stretch: 75%; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; }
+.bk-panel h5 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 600; }
+.bk-sum { display: none; font-size: 0.8125rem; color: var(--text-dim); text-align: right; }
+.bk-panel .th-note { font-size: 0.75rem; font-weight: 400; color: var(--text-dim); text-transform: none; letter-spacing: 0; }
+.bk-panel .bet-note { margin-top: 10px; font-size: 0.8125rem; line-height: 1.5; }
+.bk-lead { margin: 0 0 12px; font-size: 0.875rem; line-height: 1.5; color: var(--text-dim); }
+.bk-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 9px; font-size: 0.9375rem; line-height: 1.5; }
+.bk-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 20px; }
+.bk-sub { min-width: 0; }
+.bk-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.bk-table th { padding: 5px 8px; text-align: left; font-size: 0.75rem; font-weight: 600; color: var(--text-dim); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.bk-table td { padding: 7px 8px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+.bk-table tr:last-child td { border-bottom: 0; }
+.bk-table td.num, .bk-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.bk-table td.lbl, .bk-table td.bk-note { white-space: normal; }
+.bk-table .bk-note { font-size: 0.8125rem; color: var(--text-dim); }
+.bk-table .bk-strong { font-weight: 800; }
+.bk-table .even { color: var(--text-dim); }
+.bk-flag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 0.6875rem; font-weight: 700; line-height: 1.5; white-space: nowrap; background: var(--panel-alt); color: var(--text); vertical-align: 1px; }
+.bk-flag.neg { background: var(--neg-bg); color: var(--neg); }
+.bk-flag.pos { background: var(--good-bg); color: var(--good); }
+.bk-spot { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.875rem; line-height: 1.5; }
+.bk-spot li { display: flex; align-items: flex-start; gap: 10px; }
+.bk-spot li > span:last-child { flex: 1; min-width: 0; padding-top: 2px; }
+.bk-none { margin: 0; font-size: 0.875rem; color: var(--text-dim); }
+.bk-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.bk-chips > div { min-width: 0; padding: 9px 12px; background: var(--panel-alt); border-radius: 6px; }
+.bk-chips .lbl { display: block; font-size: 0.75rem; color: var(--text-dim); }
+.bk-chips b { font-size: 0.9375rem; }
+.bk-chips .bk-small { font-size: 0.8125rem; font-weight: 500; }
+.bk-spark { display: block; max-width: 100%; }
+.bk-spark .bk-axis { stroke: var(--track); }
+.bk-spark .bk-up { fill: var(--good); }
+.bk-spark .bk-dn { fill: var(--neg); }
+
+/* On a phone the breakdown is the matchup page's first tab (phonematchup.js). The plain-English
+   read and the line panel start open; the other panels fold to a row showing their headline. */
+@media (max-width: 760px) {
+  .bk-intro { margin-top: 12px; }
+  #breakdown .section-title { display: none; }
+  .bk-grid, .bk-panel.bk-wide { margin-bottom: 10px; }
+  .bk-grid { gap: 10px; }
+  .bk-panel { padding: 0 14px; }
+  .bk-panel > summary { min-height: 48px; align-items: center; cursor: pointer; pointer-events: auto; }
+  .bk-panel h4 { margin: 0; font-size: 1rem; }
+  .bk-panel:not([open]) .bk-sum { display: block; }
+  .bk-panel[open] { padding-bottom: 14px; }
+  .bk-panel[open] > summary { margin-bottom: 4px; }
+  .bk-list { font-size: 0.9375rem; }
+  /* tables fit the screen: the matchup table drops its average column, the luck and form tables
+     show one block per team with each number labelled from its data-label */
+  .bk-table th, .bk-table td { padding-left: 5px; padding-right: 5px; }
+  .bk-table td[colspan] { white-space: normal; }
+  .bk-factors .bk-avg { display: none; }
+  .bk-factors th, .bk-factors td { padding-left: 4px; padding-right: 4px; }
+  .bk-factors td:first-child, .bk-factors th:first-child { padding-left: 0; white-space: normal; }
+  .bk-cards, .bk-cards tbody { display: block; }
+  .bk-cards thead { display: none; }
+  .bk-cards tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .bk-cards tr:last-child { border-bottom: 0; }
+  .bk-cards td, .bk-cards td.num { display: block; padding: 0; border: 0; text-align: left; white-space: normal; font-weight: 700; }
+  .bk-cards td:first-child, .bk-cards td.bk-sparkcell { grid-column: 1 / -1; }
+  .bk-cards td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 400; color: var(--text-dim); }
+}

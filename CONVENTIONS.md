@@ -169,6 +169,38 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 
 ## Matchup page
 
+- **Game breakdown (Nov 28, 2026).** `breakdown.js` and `breakdown.css` build the plain-English
+  breakdown in `<section id="breakdown">`, above Head to Head (the first tab, **Breakdown**, on a
+  phone, where the page now opens; the plain-English read and the line panel start open and the
+  other panels fold to a row showing their headline). Eight panels, each a `<details data-bk>`:
+  the game in plain English (only what stands out; a quarterback change goes first), ratings line
+  vs the market (the EPA page's projection from `data/epa.json`, win chance from the spread, the
+  value board's line), where the game is decided ("expected" = the offense's number + what the
+  defense allows − the average, edge in standard deviations), luck check (record against the
+  Pythagorean record, one-score games, turnover margin from `epa.json`, fumbles recovered, red
+  zone TD %), recent form (game rating = margin + opponent SRS with home field taken out; season,
+  last 5, last 3), schedule spot, season series, model and injuries. Rules:
+  - **Both files are identical on the NFL and CFB sites except the `LG` block at the top of
+    `breakdown.js`** (thresholds and the few places the two sites' data differ). Change both sites
+    together.
+  - **Screen only.** The section is `no-print`: printed matchups, packets and PDFs don't have it.
+  - **Display only.** It reads `data.json`, `epa.json`, the value board's feed and the injury tags
+    already on the page. No model or betting logic lives here.
+  - It draws when the page does and again when the line, the EPA file, the board's feed or the
+    injury tags arrive (`drawBreakdown()` redraws only when its output changes). A failure in it
+    never breaks the page: the section just stays hidden.
+  - A panel or row is left out when its numbers are missing (no `epa.json`, a team outside the
+    data); the Fumbles recovered column shows once the data has `situ.fum`.
+  - Every panel's note says how much weight it deserves, and nothing here is presented as a
+    pick. How to Read Matchups has a "Game breakdown" section (`#breakdown`) explaining each
+    panel; keep the two in step.
+  - On a phone the luck and form tables show one block per team, each number labelled from its
+    cell's `data-label`; a new column needs that attribute.
+- **Fumbles recovered (`situ.fum`, Nov 28, 2026).** `scripts/situational.py` writes
+  `situ.fum = {n, rec}` per team: `n` is every fumble on a run or pass play in the team's games,
+  by either side, and `rec` is how many the team came away with (its own fumbles it kept plus
+  the opponent's it took). Across all teams `rec` is half of `n`.
+
 - **On a phone, added Nov 25, 2026 (later the same day).** A **Box score** tab appears first in
   the row, and the page opens on it, once the page is showing a box score (`live.js` un-hides
   `#boxscore` when the game is on or over); Trends keeps pace and betting trends. A player's

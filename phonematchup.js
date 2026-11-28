@@ -102,10 +102,13 @@ function buildPhoneMatchup() {
     el.innerHTML = items.map(it => `<button type="button" data-k="${key}" data-v="${esc(it.v)}"${it.style ? ` style="${esc(it.style)}"` : ""}>${it.html}</button>`).join("");
     return el;
   };
+  // The Game breakdown (breakdown.js) is the first tab when the page drew one.
+  const bk = document.getElementById("breakdown"), hasBk = !compare && !!bk && !bk.hidden && bk.children.length > 0;
   const tabList = compare
     ? [{ v: "team", html: "Team stats" }, { v: "players", html: "Players" }].concat(cards.querySelector(":scope > .bet-section") ? [{ v: "trends", html: "Trends" }] : [])
-    : [{ v: "box", html: "Box score" }, { v: "h2h", html: "Head to head" }, { v: "players", html: "Players" }, { v: "team", html: "Team stats" }, { v: "trends", html: "Trends" }];
+    : (hasBk ? [{ v: "bk", html: "Breakdown" }] : []).concat([{ v: "box", html: "Box score" }, { v: "h2h", html: "Head to head" }, { v: "players", html: "Players" }, { v: "team", html: "Team stats" }, { v: "trends", html: "Trends" }]);
   const tabs = bar("m-tabs", "Sections", "mtab", tabList);
+  tabs.classList.toggle("has-bk", hasBk);
   head.insertAdjacentElement("afterend", tabs);
   // "GB offense against LA defense" reads as two lines on the switch
   const sides = bar("m-switch m-side", "Which offense", "mside", panels.map((p, i) => {
@@ -150,7 +153,7 @@ function buildPhoneMatchup() {
   }));
   // a redraw (Compare) keeps the tab, team and table the reader was on
   const was = (k, ok, d) => (ok(body.dataset[k]) ? body.dataset[k] : d);
-  set("mtab", was("mtab", v => tabList.some(t => t.v === v && v !== "box"), compare ? "team" : "h2h"));
+  set("mtab", was("mtab", v => tabList.some(t => t.v === v && v !== "box"), compare ? "team" : hasBk ? "bk" : "h2h"));
   set("mside", was("mside", v => v === "0" || v === "1", 0));
   set("mteam", was("mteam", v => v === "0" || v === "1", 0));
   if (cats.length) set("mcat", was("mcat", v => cats.some(c => c.toLowerCase() === v), cats[0].toLowerCase()));
