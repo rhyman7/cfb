@@ -66,8 +66,6 @@ and how each defense performs against RBs, receiving RBs, TEs and WRs.
   the average, what the opponent allows (raw, with its rank, as context), the
   board's projection and the gain over the average, top 10 by projection.
   "new role" marks a projection 1.5 times the average or more. Names open the game log.
-- **`dashboard.html` — Compare any two teams.** The original dashboard
-  (same layout as the NFL site). Also accepts `?team1=Alabama&team2=Georgia`.
 - **`ratings.html` — Ratings explained.** Plain-language definitions of SoS,
   OSRS, DSRS and SRS, how to use them in a matchup, and how this site
   calculates them. Its example uses the current top-SRS team from
@@ -151,7 +149,7 @@ and Def vs Position numbers. Each player row carries `pos` (from
 from play-by-play (`tgt` in the logs), since the box scores don't have them;
 play-by-play receptions match the box score in about 97% of player-games.
 
-**Betting Trends.** The matchup and Compare pages show each team's record
+**Betting Trends.** The matchup page shows each team's record
 against the spread (overall, as favorite, as underdog, home, away) and
 over/under, plus a game-by-game list, from each completed game's cfbfastR
 consensus line rounded to the half point (the same lines the site shows).

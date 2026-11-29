@@ -55,7 +55,7 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   no bundler. Every page fetches `data/data.json` in the browser.
 - Unlike the NFL site, almost all page logic is in **one file, `app.js`** (data loading,
   slate, matchup, Head to Head, team cards, game logs, search, week strip, Weekly Edges,
-  Compare, Print all). It decides what to render from `<body data-page="…">`. Only the EPA
+  Print all). It decides what to render from `<body data-page="…">`. Only the EPA
   page and How to Read have their own scripts, loaded after `app.js`.
 - Pages:
 
@@ -66,7 +66,6 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   | EPA | `epa.html` | `live.js`, `epa.js` | `epa` |
   | EPA Explained | `epa-explained.html` | (inline script only) | `epaexplained` |
   | Weekly Edges | `edges.html` | `live.js` | `edges` |
-  | Compare Any Two Teams | `dashboard.html` (`?team1=…&team2=…`) | `live.js` | `dashboard` |
   | Ratings Explained | `ratings.html` | (plus an inline script) | `ratings` |
   | Matchup (one game) | `matchup.html?game=<ESPN game id>` | `live.js`, `weather.js` | `matchup` |
   | Print all | `print.html` | `live.js` | `printall` |
@@ -87,10 +86,15 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 
 - **The menu is the site bar's** (rhyman7.github.io's `site-bar.js`; since Nov 28, 2026 its
   sections are Matchups, Value Boards, Picks, Results, Learn). This site's pages sit under
-  **Matchups** (This week | EPA | Weekly edges | Compare) and **Learn** (How to read matchups |
+  **Matchups** (This week | EPA | Weekly edges) and **Learn** (How to read matchups |
   EPA explained | Ratings explained). The links in each page's own top bar are only the fallback
   for when the site bar can't load; they keep the older order (This Week's Matchups | How to Read
-  Matchups | EPA | EPA Explained | Weekly Edges | Compare Any Two Teams | Ratings Explained).
+  Matchups | EPA | EPA Explained | Weekly Edges | Ratings Explained).
+- **Compare Any Two Teams was removed (Nov 29, 2026, Ryan's call).** `dashboard.html` and
+  `initDashboard()` are gone, along with every link to them; don't add it back. The site bar's
+  Matchups row no longer has Compare. `phonematchup.js` still has its Compare branch (no `#edges`
+  on the page) and `style.css` its `body.m-compare` rules; nothing uses them now. Same on the NFL
+  site.
 - Each link has a full and a short label (`nav-full` / `nav-short`); the short ones show when
   the bar is narrow. The current page's link gets `class="active"`.
 - **Site bar (Nov 20, 2026).** Every page loads the Weekly Gridiron Board's site bar as the first
@@ -124,7 +128,7 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 Step 3 of the one-page-frame plan (CFB/NFL Model project doc `claude/plan-one-page-frame-2026-11-28.md`).
 The rules and the styles are rhyman7.github.io's `DESIGN.md` and `/site.css`; read `DESIGN.md`
 before changing a page's layout. **Every page is on the frame** (Nov 28, 2026: This Week's
-Matchups and the matchup page first, then EPA, Weekly edges, Compare, How to read matchups, EPA
+Matchups and the matchup page first, then EPA, Weekly edges, How to read matchups, EPA
 explained and Ratings explained). `print.html` is not: it is only the PDFs' source.
 
 - **Markup of a page on the frame:** `<body data-frame="1">`; `<link rel="stylesheet"
@@ -158,19 +162,18 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   are sized to the design guide's 40px (44px on a phone) inside the row.
 - **What goes in each page's controls row.** EPA: week picker, search, the status text, Print all
   and Download PDF (the row is also `.matchup-bar`). Weekly edges: its filters where it has them,
-  week picker, search. Compare (`dashboard.html`): the two team pickers, week picker, search, Print
-  matchup (the row is the `.matchup-picker` section, which `phonematchup.js` still looks for).
+  week picker, search.
   How to read matchups: the game list, Pick another game, Open this matchup, week picker, search.
   EPA explained and Ratings explained have no row (they never had the week strip or the search).
   A `<span class="week-slot"></span>` in the row says where the week picker goes; without one it
   goes after the back link, or first.
 - **Titles on the other pages:** "College EPA, Week N" and "College weekly edges, Week N" (set by the page
-  script), "Compare any two college teams", "How to read matchups", "EPA explained", "Ratings
+  script), "How to read matchups", "EPA explained", "Ratings
   explained". The explainers' title block took the article's heading and opening paragraph, and
   the article sits in the reading width (760px), left aligned.
 - **EPA page:** the old "EPA" heading and paragraph in `.ep-intro` are hidden on screen (the title
-  block says it) and **still print**, as does the top bar on Compare. The title blocks on EPA and
-  Compare are `no-print`, so Print all, the EPA PDF and Compare's Print matchup are unchanged.
+  block says it) and **still print**. The title block on EPA is `no-print`, so Print all and the EPA PDF are
+  unchanged.
 - **Checks for a frame change:** before and after screenshots at 1280px and 390px; the printed
   matchup, `print.html` and the EPA print compared page by page against `main` (they must be
   identical); the phone week strip and matchup tabs; the smoke test (`smoke.json` looks for the
@@ -216,9 +219,6 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
 
 ## Other pages on a phone (Nov 25, 2026; 760px and under)
 
-- **Compare Any Two Teams** uses the matchup page's tabs (`phonematchup.js`, called after each
-  redraw; `body.m-compare`): Team stats, Players, Trends. The reader's tab, team and table
-  carry over a redraw.
 - **Wide tables as cards.** Weekly Edges' Game board and prop tables and EPA's "EPA line vs.
   the market" table show one card per row (`table.m-cards`). `phonebar.js` labels each cell
   from the table's header, so a new column is labelled automatically; the first column is the
@@ -642,7 +642,7 @@ the block "The sweep, round 2" near the end of `style.css`, identical on both da
 - **On a phone, buttons and controls are 44px tall** (EPA game buttons and picker, sort buttons,
   Print). Player and team names inside tables are not changed.
 - **On a computer the controls row under the title stays in view** while the page scrolls
-  (`position: sticky`), except on Compare and How to read.
+  (`position: sticky`), except on How to read.
 - **Back to top** comes from the shared `site-bar.js` (rhyman7/rhyman7.github.io), not this repo.
 
 ## The +EDGE look (Nov 29, 2026)
