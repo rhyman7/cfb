@@ -1697,6 +1697,29 @@ main.wgb-page { font-size: inherit; line-height: inherit; }   /* this site's own
   [data-page="matchup"] .wgb-title .wgb-h1 { margin-bottom: 0; }
   .page-controls.matchup-bar { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0; }
 }
+/* ---- The sweep, round 2 (step 7 of the one-page-frame plan, Nov 28, 2026; Ryan's choices 1B, 2B
+   and filters that stay in view). Screen only: nothing printed changes.
+   1B. Labels and notes are never under 13px: the line under each game, flag text, key lines,
+       captions, column heads and chart labels. Numbers in the dense tables (rank chips, W/L tags,
+       capped values, trend arrows) keep their size.
+   2B. On a phone, buttons and controls are 44px tall: the EPA page's game buttons and picker, the
+       sort buttons in column heads, Print. Player and team names inside tables stay as they are.
+   3.  On a computer the controls row under the title stays in view while the page scrolls (not on
+       Compare or How to read, whose rows are tall). ---- */
+@media screen {
+  .gr-sub, .gr-board, .gr-board b, .vb-bet, .gr-at, .day-count, .board-cols span,
+  .ep-flagtxt, .ep-game .at, .ep-shift, .board-at,
+  .edge-key, .edge-key-x, .bet-note, .no-print > p, .no-print > p a, .no-print > p span,
+  .tape-group, .tape .num, .tape > span, .hero-info, .ptip-foot, .bk-flag, .capd-h, .pt-pos,
+  .lbl, .avg, .gauge-label, .gauge-rank, .sub,
+  main th, main th button, main th .wgb-term, .lbl .wgb-term, label .wgb-term { font-size: 13px !important; }
+}
+@media screen and (min-width: 761px) {
+  .page-controls:not(.matchup-picker):not(.learn-controls) { position: sticky; top: 0; z-index: 20; background: var(--bg); padding-top: 8px; margin-top: -8px; }
+}
+@media screen and (max-width: 760px) {
+  .ep-pick button, .ep-pick select, main th button, .print-btn { min-height: 44px; }
+}
 /* Lettering exceptions (teamcolors.js, TC_EXCEPT) are for the screen: on paper a team's block keeps its listed pair. */
 @media print {
   [style*="--tcp:"] { --tc: var(--tcp) !important; --tc-on2: var(--tcp-on2) !important; --tc-on2s: var(--tcp-on2s) !important; }

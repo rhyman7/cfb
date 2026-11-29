@@ -620,3 +620,20 @@ case, with the league's own home page as "League matchups · Weekly Gridiron Boa
 script (the week or day in view, a matchup's teams) follow it too. The printable pages
 (`print.html` and the print title set in script) and the PDF report keep their own titles, so
 nothing printed changes.
+
+## The sweep, round 2 (Nov 28, 2026)
+
+Ryan's choices (step 7 of the one-page-frame plan): labels and notes up to 13px, buttons and
+controls to 44px on a phone, a Back to top button, and filters that stay in view. The rules are
+the block "The sweep, round 2" near the end of `style.css`, identical on both dashboards, and
+**screen only: every printed page was compared and is unchanged**.
+
+- **No label or note under 13px.** The block lists the classes (the line under each game, flag
+  text, key lines, captions, column heads, chart labels) with `!important`, because their own
+  rules are spread through the file. A new label class under 13px should be added to that list.
+  Numbers in dense tables (rank chips, W/L tags, capped values, trend arrows) keep their size.
+- **On a phone, buttons and controls are 44px tall** (EPA game buttons and picker, sort buttons,
+  Print). Player and team names inside tables are not changed.
+- **On a computer the controls row under the title stays in view** while the page scrolls
+  (`position: sticky`), except on Compare and How to read.
+- **Back to top** comes from the shared `site-bar.js` (rhyman7/rhyman7.github.io), not this repo.
