@@ -383,6 +383,8 @@ function initWeek() {
   const search = document.getElementById("teamSearch");
   [confSel, rankedOnly, search].forEach(el => el.addEventListener("input", () => renderWeek(games)));
   renderWeek(games);
+  // the +EDGE cards show the value board's win chance: draw again once its file is in
+  if (typeof EDGE !== "undefined" && EDGE && typeof egLoadSlate === "function") egLoadSlate().then(() => renderWeek(games));
   if (typeof startLiveWeek === "function") startLiveWeek(games, () => renderWeek(games));
   if (typeof startWeather === "function") startWeather(games, () => renderWeek(games));
 }
@@ -435,13 +437,31 @@ function renderWeek(games) {
     grp.exact = !!grp.timed && starts.every(t => t === starts[0]) && new Date(starts[0]).getMinutes() === 0;
   });
 
-  list.innerHTML = `
+  const rows = `
     <div class="board-cols" aria-hidden="true"><span>Away</span><span></span><span>Home</span><span>Spread</span><span>Total</span><span>Implied score</span><span>Where</span></div>`
     + groups.map(grp => `
     <section class="day-group">
       <h2 class="day-label">${grp.live ? '<span class="live-dot"></span>' : ""}${escapeHtml(grp.label)}${grp.games.length > 1 ? ` <span class="day-count">${grp.games.length} games</span>` : ""}</h2>
       ${grp.games.map(g => gameRow(g, grp)).join("")}
     </section>`).join("");
+  if (typeof EDGE !== "undefined" && EDGE && typeof egGameCard === "function") {
+    // the +EDGE look (edge.js): one card per game, grouped by day, live games first. The cards are
+    // screen only; the rows above still print, so paper is unchanged.
+    const days = [];
+    groups.forEach(grp => {
+      const day = grp.live ? null : new Date(grp.games[0].start).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+      const last = days[days.length - 1];
+      if (!grp.live && last && !last.live && last.day === day) last.games = last.games.concat(grp.games);
+      else days.push({ live: grp.live, day, label: grp.live ? grp.label : day, games: grp.games.slice() });
+    });
+    list.innerHTML = `<div class="eg-cards-wrap">` + days.map(grp => `
+    <section class="day-group">
+      <h2 class="day-label">${grp.live ? '<span class="live-dot"></span>' : ""}${escapeHtml(grp.label)}${grp.games.length > 1 ? ` <span class="day-count">${grp.games.length} games</span>` : ""}</h2>
+      <div class="eg-cards">${grp.games.map(g => egGameCard(g)).join("")}</div>
+    </section>`).join("") + `</div><div class="eg-print-only">${rows}</div>`;
+    return;
+  }
+  list.innerHTML = rows;
 }
 
 function kickoff(g) {
@@ -601,7 +621,12 @@ function initMatchup() {
   document.getElementById("edges").innerHTML = parts.edges;
   teamCards.innerHTML = parts.cards;
   try { if (typeof startBreakdown === "function") startBreakdown(g); } catch (e) { /* the page works without the breakdown */ }
-  try { if (typeof initPhoneMatchup === "function") initPhoneMatchup(); } catch (e) { /* the full page still shows */ }
+  // The +EDGE look (edge.js) lays the page out as sections with jump chips, so it has no phone tabs.
+  if (typeof EDGE !== "undefined" && EDGE && typeof initEdgeGame === "function") {
+    try { initEdgeGame(g).catch(() => { /* the full page still shows */ }); } catch (e) { /* the full page still shows */ }
+  } else {
+    try { if (typeof initPhoneMatchup === "function") initPhoneMatchup(); } catch (e) { /* the full page still shows */ }
+  }
 }
 
 // Header, Head to Head and team cards for one game (used by the matchup page and Print all).

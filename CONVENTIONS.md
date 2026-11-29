@@ -644,3 +644,26 @@ the block "The sweep, round 2" near the end of `style.css`, identical on both da
 - **On a computer the controls row under the title stays in view** while the page scrolls
   (`position: sticky`), except on Compare and How to read.
 - **Back to top** comes from the shared `site-bar.js` (rhyman7/rhyman7.github.io), not this repo.
+
+## The +EDGE look (Nov 29, 2026)
+
+Step 3 of the +EDGE redesign (Ryan approved the mockup "+EDGE look and feel" on Nov 29). The
+rules and shared pieces are rhyman7.github.io's `DESIGN.md` ("The +EDGE look") and `/site.css`.
+This Week's Matchups and the matchup page are in the look: their `site-bar.js` tag has
+`data-look="edge"`, which puts `edge-look` on `<html>`. The other pages move later, one at a time.
+The NFL site has the same change; its `CONVENTIONS.md` section of the same name describes every
+section, and this one only notes where college differs.
+
+- **Files:** `edge.css` (identical on both sites) and `edge.js` (identical except the `EG_LG` block
+  at the top: how a game names its teams, team colours by school name, `teamGames`, the header's
+  `qb`, injuries from `injOf()`, the board game found through the feed's ESPN-id key). Change both
+  sites together. `edge.js` loads after `teamcolors.js` and before `app.js`. Screen only and display only.
+- **Paper is unchanged:** the matchups list draws the old rows as well (`.eg-print-only`), which
+  print and come back while games are picked for packets. Checked by printing a matchup and This
+  Week's Matchups to PDF against `main` (pixel for pixel).
+- **Ranks are out of the FBS teams** (138 now). Rank badges take their colour from the share of
+  the pool, so 1st to about 26th is green and the bottom fifth red; the matchup tiers are quarters
+  of the pool.
+- A game against a team outside FBS keeps the page as before (no new sections), since one side has
+  no stats. The +EDGE strip and prices show only for games the value board covers.
+- `breakdown.js` folds its panels at every width in the look (`bkFolds()`), as on the NFL site.
