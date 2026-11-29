@@ -212,7 +212,7 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   Week's Matchups each game is a card (team blocks and names, Spread and Total labelled on the
   right, implied score and venue below), and Print packets / Save packets start from the print button;
   the two buttons come back on the page while games are being picked. The matchup page's phone layout is under "Matchup page".
-- **Favicon:** the RH monogram, as `favicon.ico`, `favicon-192.png` and `apple-touch-icon.png` at the repo root (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
+- **Favicon:** the +E mark from the +EDGE logo as `favicon.ico` and `favicon-192.png` (browser tabs), and the full +EDGE tile as `apple-touch-icon.png` (the phone home-screen icon), all at the repo root. Ryan's call, Nov 28, 2026; they replaced the RH monogram. The drawings they are rendered from are in rhyman7.github.io `img/` (`edge-icon.svg`, `edge-app-icon*.svg`); redraw from those, never by enlarging a PNG. These are (the same three files in rhyman7/nfl, rhyman7/cfb, rhyman7.github.io and rhyman7/fb-value-board). Every page links all three in `<head>`, right after the viewport meta; a new page gets the same three lines.
 
 ## Other pages on a phone (Nov 25, 2026; 760px and under)
 
