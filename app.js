@@ -1352,11 +1352,26 @@ function nextRowHtml(nx, rk, log, span) {
   return `<tr class="ptip-next"><td>${nx.w}</td><td>${escapeHtml(oppText(nx))}</td><td class="num rnk">${rankInto(nx.opp, nx.w, rk) || "—"}</td><td colspan="${span}" class="ptip-next-note">This week</td></tr>`;
 }
 
+// Long column in the hover popup only (not the full game log): the longest catch for WRs and TEs in
+// receiving popups, the longest rush for RBs and FBs in rushing popups. rLng / recLng come from the
+// build; a game with carries or catches but no number had a long of 0 (zeros are left out of the
+// file). Data built before the field existed shows a dash.
+let HAS_LONG = null;
+function popupLongCol(kind, pos) {
+  if (HAS_LONG === null) HAS_LONG = !!(DATA.gameLogs && Object.values(DATA.gameLogs).some(l => l.some(e => "rLng" in e || "recLng" in e)));
+  const P = (pos || "").toUpperCase();
+  if (kind === "receiving" && (P === "WR" || P === "TE"))
+    return ["Long", e => e.rec && HAS_LONG ? (e.recLng || 0) : "—", "Longest reception that game"];
+  if (kind === "rushing" && (P === "RB" || P === "FB"))
+    return ["Long", e => e.car && HAS_LONG ? (e.rLng || 0) : "—", "Longest rush that game"];
+  return null;
+}
 function tooltipHtml(name, kind, log, key, pos) {
-  const cols = LOG_GROUPS[kind] || [];
   if (pos === undefined && key) pos = (playerIndex()[key] || {}).pos;
+  const lc = popupLongCol(kind, pos);
+  const cols = (LOG_GROUPS[kind] || []).concat(lc ? [lc] : []);
   const rk = logRankKind(kind, pos);
-  const head = `<th>Wk</th><th>Opp</th>${rk ? `<th class="num" title="Opponent's ${RANK_WHO[rk]} coming into that week">Rnk</th>` : ""}${cols.map(([l]) => `<th class="num">${l}</th>`).join("")}`;
+  const head = `<th>Wk</th><th>Opp</th>${rk ? `<th class="num" title="Opponent's ${RANK_WHO[rk]} coming into that week">Rnk</th>` : ""}${cols.map(([l, , t]) => `<th class="num"${t ? ` title="${t}"` : ""}>${l}</th>`).join("")}`;
   const body = log.map(e => `<tr><td>${e.w}</td><td>${escapeHtml(oppText(e))}</td>${rk ? `<td class="num rnk">${rankInto(e.opp, e.w, rk) || "—"}</td>` : ""}${cols.map(([, f]) => `<td class="num">${f(e)}</td>`).join("")}</tr>`).join("")
     + nextRowHtml(key ? nextGameOf(key) : null, rk, log, cols.length);
   return `<div class="ptip-head"><b>${name}</b><span>${GROUP_LABEL[kind] || ""}, ${gamesText(log.length)}</span></div>
