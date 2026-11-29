@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T14:38:02.243734+00:00",
+ "generatedAt": "2026-11-29T14:46:48.750927+00:00",
  "season": 2026,
  "throughWeek": 13,
  "gamesCounted": 899,
@@ -78166,7 +78166,8 @@
  },
  "hasTargets": true,
  "notes": [
-  "overrides/qb_starters.json is for Week 13, not Week 14: not applied"
+  "starting QBs for 19 teams applied from overrides/qb_starters.json",
+  "lineOpen kept for 4 of 10 Week 14 games from the week's first build"
  ],
  "leagueAverage": {
   "rushTdG": 1.7,
