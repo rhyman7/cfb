@@ -430,6 +430,8 @@ function renderBreakdown(g) {
 // Draws the breakdown into #breakdown, and again only when something it is built on changes
 // (the line, the value board's feed, the EPA file or the injury tags arriving).
 const BK_PHONE = window.matchMedia("(max-width: 760px)");
+// panels fold on a phone, and at every width in the +EDGE look (edge.js), where the page's own sections follow
+const bkFolds = () => BK_PHONE.matches || (typeof EDGE !== "undefined" && EDGE);
 let BK_SIG = null;
 function drawBreakdown(g) {
   const el = document.getElementById("breakdown");
@@ -442,11 +444,11 @@ function drawBreakdown(g) {
   BK_SIG = html;
   el.innerHTML = html;
   el.hidden = !html;
-  // on a phone the first two panels start open and the rest folded; on a computer all are open
+  // on a phone (and in the +EDGE look) the first two panels start open and the rest folded; otherwise all are open
   el.querySelectorAll("details[data-bk]").forEach(d => {
     const k = d.dataset.bk;
-    if (BK_PHONE.matches && (first ? k !== "quick" && k !== "line" : shut.has(k))) d.removeAttribute("open");
-    d.addEventListener("toggle", () => { if (!BK_PHONE.matches && !d.open) d.open = true; });
+    if (bkFolds() && (first ? k !== "quick" && k !== "line" : shut.has(k))) d.removeAttribute("open");
+    d.addEventListener("toggle", () => { if (!bkFolds() && !d.open) d.open = true; });
   });
 }
 async function startBreakdown(g) {
