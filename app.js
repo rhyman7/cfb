@@ -30,8 +30,8 @@ function wantedWeek() {
 }
 
 // Which page this is: "week" (index.html), "matchup" (matchup.html), "edges" (edges.html),
-// "printall" (print.html), "ratings" (ratings.html), "epa" (epa.html, with epa.js) or "dashboard"
-const PAGE = document.body.dataset.page || "dashboard";
+// "printall" (print.html), "ratings" (ratings.html), "epa" (epa.html, with epa.js) or "learn"
+const PAGE = document.body.dataset.page || "";
 const teamCards = document.getElementById("teamCards");
 
 init();
@@ -78,7 +78,6 @@ async function init() {
   else if (PAGE === "ratings") { /* static page: only the player search */ }
   else if (PAGE === "epa") { if (typeof initEpa === "function") initEpa(); }
   else if (PAGE === "learn") { if (typeof initLearn === "function") initLearn(); }
-  else initDashboard();
 }
 
 // ---------------- The value board (rhyman7/fb-value-board) ----------------
@@ -603,9 +602,8 @@ function initMatchup() {
     // back (not played yet). The stats live on this week's matchups.
     const team = s => (s.key ? DATA.teams[s.key] : null) || null;
     head.innerHTML = renderHero(g, team(g.away), team(g.home));
-    const both = g.away.key && g.home.key && DATA.teams[g.away.key] && DATA.teams[g.home.key];
     document.getElementById("edges").innerHTML = mode === "past" ? ""
-      : `<div class="empty-note">The full matchup opens when Week ${VIEW_WEEK} is the current week.${both ? ` <a href="dashboard.html?team1=${encodeURIComponent(g.away.key)}&team2=${encodeURIComponent(g.home.key)}">Compare these two teams now</a>.` : ""}</div>`;
+      : `<div class="empty-note">The full matchup opens when Week ${VIEW_WEEK} is the current week.</div>`;
     teamCards.innerHTML = "";
     if (mode === "past" && typeof startLiveMatchup === "function") startLiveMatchup(g);
     return;
@@ -1000,49 +998,8 @@ function nonFbsCard(s) {
   </div>`;
 }
 
-/* ---------------- Compare any two teams (dashboard.html) ---------------- */
+/* ---------------- Team cards (matchup page and print) ---------------- */
 
-function initDashboard() {
-  const team1Select = document.getElementById("team1Select");
-  const team2Select = document.getElementById("team2Select");
-  populateSelect(team1Select, DATA.teamNames);
-  populateSelect(team2Select, DATA.teamNames);
-
-  const params = new URLSearchParams(location.search);
-  const saved1 = params.get("team1") || localStorage.getItem("cfb_team1");
-  const saved2 = params.get("team2") || localStorage.getItem("cfb_team2");
-  // default matchup: the two highest-rated teams by SRS
-  const bySrs = DATA.teamNames.slice().sort((a, b) => DATA.teams[b].record.srs - DATA.teams[a].record.srs);
-  team1Select.value = saved1 && DATA.teams[saved1] ? saved1 : bySrs[0];
-  team2Select.value = saved2 && DATA.teams[saved2] ? saved2 : bySrs[1];
-
-  const render = () => {
-    const t1 = team1Select.value, t2 = team2Select.value;
-    try { localStorage.setItem("cfb_team1", t1); localStorage.setItem("cfb_team2", t2); } catch (e) {}
-    teamCards.innerHTML = [t1, t2].map(name => renderTeamCard(DATA.teams[name])).join("")
-      + renderBetting(DATA.teams[t1], DATA.teams[t2]);
-    try { if (typeof initPhoneMatchup === "function") initPhoneMatchup(); } catch (e) { /* the full page still shows */ }
-  };
-  team1Select.addEventListener("change", render);
-  team2Select.addEventListener("change", render);
-  document.getElementById("printBothBtn").addEventListener("click", () => window.print());
-  render();
-}
-
-function populateSelect(select, names) {
-  const byConf = {};
-  names.forEach(n => {
-    const c = (DATA.teams[n] && DATA.teams[n].conference) || "Other";
-    (byConf[c] = byConf[c] || []).push(n);
-  });
-  const opt = n => {
-    const r = DATA.teams[n] && DATA.teams[n].apRank;
-    return `<option value="${escapeHtml(n)}">${r ? "#" + r + " " : ""}${escapeHtml(n)}</option>`;
-  };
-  const confs = Object.keys(byConf).sort().map(c =>
-    `<optgroup label="${escapeHtml(c)}">${byConf[c].map(opt).join("")}</optgroup>`).join("");
-  select.innerHTML = confs;
-}
 
 // A starter who joined mid-season has no stats in his new team's tables, so the matchup card adds
 // his rows from his old team's tables, tagged "with ABBR" (Nov 16, 2026; same as the NFL site).

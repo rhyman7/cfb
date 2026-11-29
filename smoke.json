@@ -1,10 +1,9 @@
 {
  "base": "/cfb/",
  "pages": [
-  {"path": "index.html", "need": {"#wgb-bar .wgb-two a": 6, "main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .weeknav a": 10, "#pageControls .psearch input": 1, "a.game-row": 1, "a.eg-card": 1, "#confFilter > *": 2}, "follow": {"link": "a.game-row", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .psearch input": 1, ".matchup-header > *": 1, "#teamCards table tbody tr": 10, "#edges table tbody tr": 5, "#breakdown details": 6, "#eg-ovd .wgb-ovd": 3, ".eg-pl": 2, ".eg-jump a": 4}}},
+  {"path": "index.html", "need": {"#wgb-bar .wgb-two a": 5, "main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .weeknav a": 10, "#pageControls .psearch input": 1, "a.game-row": 1, "a.eg-card": 1, "#confFilter > *": 2}, "follow": {"link": "a.game-row", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .psearch input": 1, ".matchup-header > *": 1, "#teamCards table tbody tr": 10, "#edges table tbody tr": 5, "#breakdown details": 6, "#eg-ovd .wgb-ovd": 3, ".eg-pl": 2, ".eg-jump a": 4}}},
   {"path": "edges.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .psearch input": 1, "table.board-table tbody tr": 1, "#propBoards table tbody tr": 10}},
   {"path": "epa.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .psearch input": 1, "#epaLeague tbody tr": 100, "#epaBoard tbody tr": 1, "#epaGame > *": 1}},
-  {"path": "dashboard.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .psearch input": 1, "#team1Select option": 100, "#teamCards table tbody tr": 10}},
   {"path": "how-to-read.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .psearch input": 1, "#learn table tbody tr": 10}},
   {"path": "epa-explained.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "table tbody tr": 6}},
   {"path": "ratings.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#exampleGrid > *": 4}},
