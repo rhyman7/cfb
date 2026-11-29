@@ -4504,88 +4504,76 @@
   "14": {
    "picks": {
     "JVST": {
-     "rk": 7,
-     "name": "Deondre Johnson",
+     "rk": 4,
+     "name": "Darius Cannon",
      "pos": "WR",
      "opp": "LIB",
-     "log": "JVST|5069231",
+     "log": "JVST|5160197",
      "kind": "rec",
-     "avg": 58.0,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-11-29T14:48Z"
-    },
-    "TTU": {
-     "rk": 5,
-     "name": "Kenny Johnson",
-     "pos": "WR",
-     "opp": "UTAH",
-     "log": "TTU|4923295",
-     "kind": "rec",
-     "avg": 66.9,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-11-29T14:48Z"
-    },
-    "UTAH": {
-     "rk": 1,
-     "name": "Devon Dampier",
-     "pos": "QB",
-     "opp": "TTU",
-     "log": "UTAH|5105849",
-     "kind": "pass",
-     "avg": 244.0,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-11-29T14:48Z"
+     "avg": 32.4,
+     "proj": 39.4,
+     "v": "board",
+     "at": "2026-11-29T21:45Z"
     },
     "SDSU": {
-     "rk": 6,
+     "rk": 5,
      "name": "Nathan Acevedo",
      "pos": "WR",
      "opp": "BOIS",
      "log": "SDSU|5082315",
      "kind": "rec",
      "avg": 36.8,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-11-29T14:48Z"
+     "proj": 42.1,
+     "v": "board",
+     "at": "2026-11-29T21:45Z"
     },
-    "BOIS": {
-     "rk": 2,
-     "name": "Rasean Jones",
-     "pos": "WR",
-     "opp": "SDSU",
-     "log": "BOIS|5290573",
-     "kind": "rec",
-     "avg": 97.0,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-11-29T14:48Z"
-    },
-    "WAKE": {
-     "rk": 4,
-     "name": "Gio Lopez",
-     "pos": "QB",
-     "opp": "MIA",
-     "log": "WAKE|4920227",
-     "kind": "pass",
-     "avg": 265.2,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-11-29T14:48Z"
-    },
-    "UNT": {
+    "GASO": {
      "rk": 3,
-     "name": "Jahiem White",
+     "name": "Andre Greene Jr.",
+     "pos": "WR",
+     "opp": "LT",
+     "log": "GASO|4685364",
+     "kind": "rec",
+     "avg": 32.6,
+     "proj": 44.9,
+     "v": "board",
+     "at": "2026-11-29T21:45Z"
+    },
+    "MIA": {
+     "rk": 6,
+     "name": "Daylyn Upshaw",
+     "pos": "WR",
+     "opp": "WAKE",
+     "log": "MIA|5164365",
+     "kind": "rec",
+     "avg": 47.4,
+     "proj": 51.2,
+     "v": "board",
+     "at": "2026-11-29T21:45Z"
+    },
+    "TOL": {
+     "rk": 2,
+     "name": "CJ Miller",
      "pos": "RB",
-     "opp": "UTSA",
-     "log": "UNT|4911971",
+     "opp": "BUFF",
+     "log": "TOL|5092811",
      "kind": "scrim",
-     "avg": 147.5,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-11-29T14:48Z"
+     "avg": 90.3,
+     "proj": 101.1,
+     "v": "board",
+     "at": "2026-11-29T21:45Z"
+    },
+    "UTSA": {
+     "rk": 1,
+     "name": "Will Henderson III",
+     "pos": "RB",
+     "opp": "UNT",
+     "log": "UTSA|5223167",
+     "kind": "scrim",
+     "avg": 89.8,
+     "proj": 104.2,
+     "v": "board",
+     "at": "2026-11-29T21:45Z"
     }
    }
   }
