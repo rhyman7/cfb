@@ -657,11 +657,17 @@ def build(season, cache, prev_path=None):
     def per_game(df, cols):
         return df.groupby(["team_id", "athlete_id", "game_id"])[list(cols)].sum().rename(columns=cols)
 
+    def per_long(df, col, name):
+        return df.groupby(["team_id", "athlete_id", "game_id"])[[col]].max().rename(columns={col: name})
+
     pg = pd.concat([
         per_game(passing, {"cmp": "cmp", "att": "att", "passingYards": "pYds",
                            "passingTouchdowns": "pTd", "interceptions": "int"}),
         per_game(rushing, {"rushingAttempts": "car", "rushingYards": "rYds", "rushingTouchdowns": "rTd"}),
         per_game(receiving, {"receptions": "rec", "receivingYards": "recYds", "receivingTouchdowns": "recTd"}),
+        # longest rush and catch that game (ESPN's box score LONG), for the hover popup's Long column
+        per_long(rushing, "longRushing", "rLng"),
+        per_long(receiving, "longReception", "recLng"),
     ], axis=1).fillna(0)
     if pbp is not None:
         # targets aren't in the ESPN box scores; count them from play-by-play (receiver on a
@@ -682,6 +688,12 @@ def build(season, cache, prev_path=None):
                 e = {k: v for k, v in results[(gid, team_id)].items() if v or k != "at"}  # "at" only when away
                 # stat fields that are 0 are left out to keep the file small; the site reads them as 0
                 e.update({k: int(v) for k, v in s.items() if v})
+                # one carry or catch: the long is that game's yards (ESPN's LONG never goes below 0)
+                for n, y, lng in (("car", "rYds", "rLng"), ("rec", "recYds", "recLng")):
+                    if e.get(n) == 1:
+                        e[lng] = e.get(y, 0)
+                        if not e[lng]:
+                            del e[lng]
                 log.append(e)
             game_logs[key] = sorted(log, key=lambda e: e["w"])
         return key

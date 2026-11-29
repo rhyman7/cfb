@@ -63,7 +63,7 @@ Refresh `data/data.json` with current 2026 FBS regular-season stats, `data/injur
 - Top level: `generatedAt`, `season`, `throughWeek`, `gamesCounted`, `source`, `teamNames`, `teams`, `currentWeek`, `pollName`, `weekGames`, `gameLogs`, `hasTargets`, `notes`, `leagueAverage`, `gaugeRanges`.
 - `teams[name]`: `team`, `conference`, `abbr`, `record` {w, l, t, sos, srs, osrs, dsrs}, `offense`, `defense`, `passing`/`rushing`/`receiving` rows (each with `player`, the table stats, `pos`, `log`), `defVsPosition` {rb, recRb, te, wr}, `apRank`, `betting` {ats, fav, dog, home, away: {w,l,p}, ou: {o,u,p}, games: [{w, opp, at, line, score, ats, total?, ou?}]} and `eff` {off, def: {epa, sr, passEpa, rushEpa, plays, epaRank, srRank}}.
 - `weekGames[]`: `id`, `week`, `start`, `timeTbd`, `neutral`, `conferenceGame`, `status`, `statusDetail`, `completed`, `venue`, `city`, `tv`, `note`, `indoor`, `spread` (home side, negative = home favored), `total`, `away`/`home` {name, key, rank, record, conference, score, abbr, qb}, `lineOpen` {spread, total, at}.
-- `gameLogs["ABBR|athlete_id"]`: one entry per game {w, opp, at?, res, cmp, att, pYds, pTd, int, car, rYds, rTd, rec, recYds, recTd, tgt}; zero stats are left out.
+- `gameLogs["ABBR|athlete_id"]`: one entry per game {w, opp, at?, res, cmp, att, pYds, pTd, int, car, rYds, rTd, rLng, rec, recYds, recTd, recLng, tgt}; rLng / recLng = that game's longest rush / catch (ESPN box score LONG); zero stats are left out.
 The build script is the source of truth for the shape; don't remove keys it writes.
 
 ## data/injuries.json shape (written by scripts/injuries.py)
