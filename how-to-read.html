@@ -23,9 +23,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css?v=202611281730">
 <link rel="stylesheet" href="/site.css?v=20261128">
+<link rel="stylesheet" href="edge.css?v=202611300200">
+<link rel="stylesheet" href="breakdown.css?v=202611281500">
+<link rel="stylesheet" href="learn-edge.css?v=202611300800">
 </head>
 <body data-page="learn" data-frame="1">
-<script src="/site-bar.js" data-shell="2"></script>
+<!-- data-look="edge": the +EDGE look (learn-edge.js; Learn mockup approved by Ryan Nov 30, 2026) -->
+<script src="/site-bar.js" data-shell="2" data-look="edge"></script>
 <header class="topbar">
   <h1><a href="index.html" class="home-link">CFB Matchups</a></h1>
   <nav class="topnav no-print">
@@ -54,6 +58,15 @@
     <span class="week-slot"></span>
     <span class="wgb-spacer"></span>
   </div>
+  <!-- +EDGE look, screen only (learn-edge.js): the matchup page as it looks now, step by step -->
+  <section id="ls-htr" class="ls-htr no-print" hidden aria-label="Step by step">
+    <div class="ls-chips" id="ls-chips" role="group" aria-label="Steps"></div>
+    <div class="ls-cols">
+      <div class="ls-pic"><div class="ls-h" id="ls-pic-h"></div><div id="ls-pics"></div></div>
+      <aside class="ls-rail" id="ls-notes" aria-live="polite"></aside>
+    </div>
+  </section>
+  <button type="button" id="ls-fold" class="ls-fold no-print" aria-expanded="false" hidden><span>The full walkthrough</span><small>Every section of the page as it prints, with all the notes</small></button>
   <nav class="learn-jump no-print" aria-label="Sections">
     <a href="#learn-1"><span class="lm">1</span>Game header</a>
     <a href="#learn-2"><span class="lm">2</span>Head to head</a>
@@ -63,10 +76,10 @@
     <a href="#learn-6"><span class="lm">6</span>Player tables and game logs</a>
     <a href="#learn-7"><span class="lm">7</span>Usage</a>
     <a href="#learn-8"><span class="lm">8</span>Defense vs position</a>
-    <a href="#breakdown"><span class="lm">+</span>Game breakdown</a>
+    <a href="#learn-breakdown"><span class="lm">+</span>Game breakdown</a>
   </nav>
   <div id="learn"><div class="empty-note">Loading...</div></div>
-  <section class="learn-sec" id="breakdown">
+  <section class="learn-sec" id="learn-breakdown">
     <div class="learn-head"><span class="learn-num">+</span><h3>Game breakdown</h3><span class="learn-sub">The block at the top of every matchup page (the first tab on a phone)</span></div>
     <p class="learn-lede">The breakdown reads the page for you. It is worked out from the same season numbers as everything below it, and it only speaks up about what stands out. It is a way to read a game, not a list of picks: neither this site's ratings nor the value board's model has beaten the closing line.</p>
     <div class="learn-gloss">
@@ -92,6 +105,9 @@
 <script src="app.js?v=202611300200"></script>
 <script src="live.js?v=202610041900"></script>
 <script src="weather.js?v=202611161410"></script>
-<script src="how-to-read.js?v=202611231900"></script>
+<script src="edge.js?v=202611300200"></script>
+<script src="breakdown.js?v=202611292200"></script>
+<script src="how-to-read.js?v=202611300800"></script>
+<script src="learn-edge.js?v=202611300800"></script>
 </body>
 </html>

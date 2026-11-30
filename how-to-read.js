@@ -41,6 +41,7 @@ function learnShow(id, keepScroll) {
   root.innerHTML = learnSections(g, a, h);
   learnMarks(root);
   root.querySelectorAll(".print-btn-single").forEach(b => b.remove());
+  if (typeof lsDraw === "function") lsDraw(g, keepScroll);   // the +EDGE look (learn-edge.js), screen only
   if (keepScroll) window.scrollTo(0, y);
 }
 
