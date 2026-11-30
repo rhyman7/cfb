@@ -119,26 +119,33 @@ const ROWS = [
   ["Early-down pass", "ed", "o_ed", "d_ed", v => sg(v)],
   ["Success %", "sr", "o_sr", "d_sr", v => v == null ? "—" : v.toFixed(1)],
 ];
-function edgePanelEpa(o, d) {
-  const T = EPA.teams, n = EPA.teamCount;
-  const ov = SITE.vars(o), dv = SITE.vars(d), oa = SITE.esc(SITE.abbr(o)), da = SITE.esc(SITE.abbr(d));
-  const rows = ROWS.map(([lbl, key, ok, dk, fmt]) => {
+// One row per stat for an offense against a defense: the values, the league ranks, which side has
+// the edge (the better rank; "" on a tie) and whether the gap is at least one league standard
+// deviation (lower is better for a defense), as on the matchup page. edge.js draws the same rows.
+function epaEdgeRows(o, d) {
+  const T = EPA.teams;
+  return ROWS.map(([lbl, key, ok, dk, fmt]) => {
     const or = T[o].rk[ok], dr = T[d].rk[dk];
-    // edge: the better league rank, Even only on a tie; the bar is colored only when the sides are at least one
-    // league standard deviation apart (lower is better for a defense), as on the matchup page
     const z = (v, side) => { const all = Object.values(T).map(t => t[side][key]).filter(x => x != null);
       const m = all.reduce((a, b) => a + b, 0) / all.length;
       return (v - m) / (Math.sqrt(all.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, all.length - 1)) || 1); };
     const gap = T[o].off[key] == null || T[d].def[key] == null ? 0 : z(T[o].off[key], "off") + z(T[d].def[key], "def");
     const side = or == null || dr == null ? "" : or < dr ? "off" : dr < or ? "def" : "";
     const big = gap >= 1 ? "off" : gap <= -1 ? "def" : "";
+    return { lbl, ov: T[o].off[key], dv: T[d].def[key], or, dr, side, big, fmt };
+  });
+}
+function edgePanelEpa(o, d) {
+  const n = EPA.teamCount;
+  const ov = SITE.vars(o), dv = SITE.vars(d), oa = SITE.esc(SITE.abbr(o)), da = SITE.esc(SITE.abbr(d));
+  const rows = epaEdgeRows(o, d).map(({ lbl, ov: oval, dv: dval, or, dr, side, big, fmt }) => {
     const w = r => Math.round(((n + 1 - r) / n) * 100);
     const edge = side === "off" ? `<b class="tc" style="${ov}">${oa}</b>` : side === "def" ? `<b class="tc" style="${dv}">${da}</b>` : `<span class="even">Even</span>`;
     return `<div class="tape"><span class="lbl">${lbl}</span>
-      <span class="num"><b>${fmt(T[o].off[key])}</b> <span class="rk">#${or}</span></span>
+      <span class="num"><b>${fmt(oval)}</b> <span class="rk">#${or}</span></span>
       <span class="tl"><i class="tb${side === "off" && big === "off" ? " on" : ""}" style="width:${w(or)}%;${ov}"></i></span>
       <span class="tr"><i class="tb${side === "def" && big === "def" ? " on" : ""}" style="width:${w(dr)}%;${dv}"></i></span>
-      <span><b>${fmt(T[d].def[key])}</b> <span class="rk">#${dr}</span></span>
+      <span><b>${fmt(dval)}</b> <span class="rk">#${dr}</span></span>
       <span class="num edge">${edge}</span></div>`;
   }).join("");
   return `<div class="edge-panel"><h4><span class="tc" style="${ov}">${oa} offense</span> against <span class="tc" style="${dv}">${da} defense</span></h4>
@@ -211,6 +218,8 @@ function drawGame() {
   const sel = document.getElementById("epaGameSel");
   if (sel) sel.value = String(CUR);
   box.innerHTML = gameBlock(GAMES[CUR]);
+  // the +EDGE look (edge.js) draws its screen pieces from the same game and lines
+  if (typeof egEpaDraw === "function") { try { egEpaDraw(); } catch (e) { /* the page as before */ } }
 }
 function choose(i) {
   CUR = i;

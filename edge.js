@@ -524,3 +524,316 @@ function egPrices(g, away, home) {
   box.hidden = false;
   draw();
 }
+
+/* ================= EPA page (epa.js calls egEpaDraw at the end of drawGame) ================= */
+// Screen only, from the page's own EPA ratings, games and lines (epa.js: EPA, GAMES, CUR, SITE,
+// project, favText, epaEdgeRows, choose). The tables, the print copies and the PDF are untouched;
+// on screen the line table and the ratings table fold under the new pieces.
+let EG_EPA = null;   // { ball: team key with the ball, mode: "side" | "total", all: false }
+function egRankOf(r, n, flip) {   // a rank badge out of n; flip colours it from the other side's view
+  if (r == null) return "";
+  const g = flip ? n + 1 - r : r;
+  const k = n === 32 ? g : Math.max(1, Math.min(32, Math.round(((g - 1) / Math.max(1, n - 1)) * 31) + 1));
+  return `<span class="wgb-rank" data-rank="${k}">${egOrd(r)}</span>`;
+}
+function egKChip(k, cls) { return `<span class="wgb-chip ${cls || ""}" style="${SITE.vars(k)};--tc-on:var(--tc-on2)">${SITE.esc(SITE.abbr(k))}</span>`; }
+function egVarOf(style, name) { const m = new RegExp("--" + name + ":([^;]+)").exec(style); return m ? m[1].trim() : null; }
+function egEpaShort(k) { const n = SITE.name(k); return SITE.league === "NFL" ? String(n).split(" ").pop() : n; }
+
+function egEpaSetup() {
+  if (EG_EPA) return;
+  EG_EPA = { ball: null, mode: "side", all: false, game: null };
+  document.body.classList.add("eg-on");
+  const screen = document.querySelector(".ep-screen");
+  const board = document.getElementById("epaBoard").closest("section");
+  const league = document.getElementById("epaLeague").closest("section");
+  // tiles in place of the facts line
+  const facts = document.createElement("div");
+  facts.className = "wgb-tiles eg-tiles no-print";
+  facts.id = "eg-epa-tiles";
+  document.getElementById("pageControls").after(facts);
+  // jump chips
+  const jump = document.createElement("nav");
+  jump.className = "wgb-jump eg-jump no-print";
+  jump.setAttribute("aria-label", "Jump to");
+  jump.innerHTML = [["eg-h2h", "Head to head"], ["eg-gaps", "Line vs market"], ["eg-map", "Team map"], ["eg-ratings", "Ratings"]]
+    .map(([id, l]) => `<a href="#${id}">${l}</a>`).join("");
+  facts.after(jump);
+  jump.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    e.preventDefault();
+    const el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    jump.querySelectorAll("a").forEach(x => x.toggleAttribute("aria-current", x === a));
+  });
+  // head to head: the game header, the two meters and offense vs defense, with the line gaps beside it
+  screen.id = "eg-h2h";
+  screen.classList.add("eg-epa");
+  const grid = document.createElement("div");
+  grid.className = "eg-epa-grid";
+  grid.innerHTML = `<div class="eg-epa-main"><div id="eg-epa-head"></div><div class="eg-meters" id="eg-meters"></div>
+      <section class="wgb-panel eg-sec" id="eg-epa-ovd"></section></div>
+    <section class="wgb-panel eg-sec eg-epa-rail" id="eg-gaps"></section>`;
+  const game = document.getElementById("epaGame");
+  game.before(grid);
+  grid.querySelector(".eg-epa-main").appendChild(game);
+  // the team map and the two folds
+  const map = document.createElement("section");
+  map.className = "wgb-panel eg-sec no-print";
+  map.id = "eg-map";
+  map.innerHTML = `<h2 class="wgb-panel-h">Every team on one map <small>Adjusted EPA per play</small></h2>
+    <p class="eg-note eg-lede">Right is a better offense, up is a better defense. The dashed lines are the league average; the green corner is good both ways.</p>
+    <div class="eg-scat" id="eg-scat"></div>
+    <div id="eg-ratings" class="eg-folds"><button type="button" class="eg-fold" aria-expanded="false" data-fold="league"><span>EPA ratings, every team</span><small>The sortable table with the shift columns and regression flags</small></button></div>`;
+  league.before(map);
+  league.classList.add("eg-shut");
+  board.classList.add("eg-shut");
+  const folds = { league, board };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-fold]"); if (!b) return;
+    const s = folds[b.dataset.fold], open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open);
+    s.classList.toggle("eg-shut", !open);
+    if (open) s.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  grid.addEventListener("click", e => {
+    const sw = e.target.closest(".eg-swap, [data-ball]");
+    if (sw) { const x = GAMES[CUR]; EG_EPA.ball = sw.dataset.ball || (EG_EPA.ball === x.away ? x.home : x.away); egEpaOvd(); return; }
+    const m = e.target.closest("[data-gm]");
+    if (m) { EG_EPA.mode = m.dataset.gm; egEpaGaps(); return; }
+    if (e.target.closest(".eg-gap-all")) { EG_EPA.all = !EG_EPA.all; egEpaGaps(); return; }
+    const r = e.target.closest("[data-gi]");
+    if (r) { choose(+r.dataset.gi); document.getElementById("eg-h2h").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  if (window.ResizeObserver) { let w = 0; new ResizeObserver(en => { const nw = Math.round(en[0].contentRect.width); if (nw !== w) { w = nw; egEpaMap(); } }).observe(document.getElementById("eg-scat")); }
+  // the picker: team chips on the buttons (NFL); the dropdown (college) stays as it is
+  document.querySelectorAll("#epaPicker button[data-i]").forEach(b => {
+    const x = GAMES[+b.dataset.i];
+    if (x) b.innerHTML = `${egKChip(x.away, "sm")}<span class="eg-at">${x.neutral ? "vs" : "@"}</span>${egKChip(x.home, "sm")}`;
+  });
+}
+
+function egEpaDraw() {
+  if (!EDGE || !GAMES.length) return;
+  egEpaSetup();
+  const x = GAMES[CUR];
+  if (EG_EPA.game !== x.id) { EG_EPA.game = x.id; EG_EPA.ball = x.away; }
+  egEpaTiles(); egEpaHead(); egEpaOvd(); egEpaGaps(); egEpaMap();
+}
+function egEpaTiles() {
+  const L = EPA.league;
+  document.getElementById("eg-epa-tiles").innerHTML = [
+    ["Plays used", EPA.playsUsed.toLocaleString(), `of ${EPA.playsAll.toLocaleString()} · ${EPA.gamesUsed} games`],
+    ["League EPA / play", sg(L.epa, 3), `ratings through Week ${EPA.throughWeek}`],
+    ["Pass / run", sg(L.pass, 3), `run ${sg(L.rush, 3)}`],
+  ].map(([l, v, n]) => `<div class="wgb-tile"><div class="wgb-tile-label">${l}</div><div class="wgb-tile-value">${v}</div><div class="wgb-tile-note">${n}</div></div>`).join("");
+}
+function egEpaHead() {
+  const x = GAMES[CUR], T = EPA.teams, p = project(x);
+  const side = (k, home) => `<a class="eg-mh-side${home ? " r" : ""}" href="${SITE.matchupUrl(x)}">${egKChip(k)}<span class="eg-mh-nm"><b>${SITE.esc(egEpaShort(k))}</b><small>${x.neutral ? "Neutral" : home ? "Home" : "Away"} · ${T[k].rec} · Net EPA ${egOrd(T[k].rk.net)}</small></span></a>`;
+  const head = document.getElementById("eg-epa-head");
+  head.className = "eg-mh";
+  head.style.cssText = `--ta:${egVarOf(SITE.vars(x.away), "tc-ink") || "#28324f"};--tb:${egVarOf(SITE.vars(x.home), "tc-ink") || "#28324f"}`;
+  head.innerHTML = `${side(x.away, false)}<span class="eg-mh-mid">${x.final ? "Final" : x.start.toLocaleDateString(undefined, { weekday: "short" })}<br>${x.neutral ? "vs" : "@"}</span>${side(x.home, true)}`;
+  const track = (lo, hi, ev, mv, zero) => {
+    const X = v => (((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * 100).toFixed(2);
+    return `<div class="eg-trk" aria-hidden="true">${zero ? `<i class="z" style="left:${X(0)}%"></i>` : ""}<i class="rl"></i>${mv == null ? "" : `<i class="sp" style="left:${X(Math.min(ev, mv))}%;width:${(X(Math.max(ev, mv)) - X(Math.min(ev, mv))).toFixed(2)}%"></i><i class="mk" style="left:${X(mv)}%"></i>`}<i class="ep" style="left:${X(ev)}%"></i></div>`;
+  };
+  const span = Math.max(10, Math.ceil(Math.max(Math.abs(p.margin), Math.abs(p.line || 0)) + 3));
+  const sideGap = p.gap == null ? "No market line yet" : `Gap ${Math.abs(p.gap).toFixed(1)} toward ${SITE.esc(SITE.abbr(p.gap > 0 ? x.home : x.away))}`;
+  const totGap = p.totalGap == null ? "No market total yet" : `Gap ${Math.abs(p.totalGap).toFixed(1)} ${p.totalGap > 0 ? "Over" : "Under"}`;
+  const tlo = Math.min(p.total, p.totalLine || p.total) - 8, thi = Math.max(p.total, p.totalLine || p.total) + 8;
+  document.getElementById("eg-meters").innerHTML = `
+    <div class="eg-meter"><div class="eg-meter-top"><span>Side</span><span class="eg-tag${p.gap != null && Math.abs(p.gap) >= 3 ? " eg-warn" : ""}">${sideGap}</span></div>
+      <div class="eg-meter-nums"><div><small>EPA line</small><b class="eg-pos">${favText(x, p.margin)}</b></div><div><small>Market</small><b>${p.line == null ? "—" : favText(x, p.line)}</b></div></div>
+      ${track(-span, span, p.margin, p.line, true)}<div class="eg-meter-top eg-ends"><span>${SITE.esc(SITE.abbr(x.away))} by ${span}</span><span>${SITE.esc(SITE.abbr(x.home))} by ${span}</span></div></div>
+    <div class="eg-meter"><div class="eg-meter-top"><span>Total</span><span class="eg-tag${p.totalGap != null && Math.abs(p.totalGap) >= 3 ? " eg-warn" : ""}">${totGap}</span></div>
+      <div class="eg-meter-nums"><div><small>EPA total</small><b class="eg-pos">${half(p.total).toFixed(1)}</b></div><div><small>Market</small><b>${p.totalLine == null ? "—" : p.totalLine}</b></div></div>
+      ${track(tlo, thi, p.total, p.totalLine, false)}<div class="eg-meter-top eg-ends"><span>${Math.round(tlo)}</span><span>${Math.round(thi)}</span></div></div>`;
+}
+function egEpaOvd() {
+  const x = GAMES[CUR], o = EG_EPA.ball, d = o === x.away ? x.home : x.away, n = EPA.teamCount;
+  const w = r => (r == null ? 0 : ((n + 1 - r) / n) * 100).toFixed(0);
+  const rows = epaEdgeRows(o, d);
+  document.getElementById("eg-epa-ovd").innerHTML = `<h2 class="wgb-panel-h">Offense vs defense <small>Adjusted for opponents</small></h2>
+    <div class="eg-ovd-top">
+      <div class="wgb-seg eg-ball" role="group" aria-label="Who has the ball">${[x.away, x.home].map(k => `<button type="button" data-ball="${SITE.esc(k)}" aria-pressed="${k === o}">${SITE.esc(SITE.abbr(k))} ball</button>`).join("")}</div>
+      <span></span><button type="button" class="eg-swap" aria-label="Swap sides: show the other offense">⇄</button>
+    </div>
+    <div class="eg-ovd-top"><div class="eg-ovd-side">${egKChip(o, "sm")}<span>${SITE.esc(egEpaShort(o))} offense</span></div><span></span>
+      <div class="eg-ovd-side r"><span>${SITE.esc(egEpaShort(d))} defense</span>${egKChip(d, "sm")}</div></div>
+    ${rows.map(r => {
+      const offOn = r.side === "off" && r.big === "off", defOn = r.side === "def" && r.big === "def";
+      const edge = r.side ? `<em>Edge ${SITE.esc(SITE.abbr(r.side === "off" ? o : d))}</em>` : `<em class="eg-even">Even</em>`;
+      return `<div class="wgb-ovd"><div class="wgb-ovd-l">${egRankOf(r.or, n)}<span>${r.ov == null ? "—" : r.fmt(r.ov)}</span></div><div class="wgb-ovd-lab">${r.lbl}${edge}</div><div class="wgb-ovd-r"><span>${r.dv == null ? "—" : r.fmt(r.dv)}</span>${egRankOf(r.dr, n)}</div>
+        <div class="wgb-ovd-bars" aria-hidden="true"><i style="--w:${w(r.or)}%"${offOn ? ' class="wgb-on"' : ""}></i><i style="--w:${w(r.dr)}%"${defOn ? ' class="wgb-on"' : ""}></i></div></div>`;
+    }).join("")}
+    <p class="eg-note">Longer bar, better rank out of ${n}. The edge goes to the better rank; the bar lights up when the gap is at least one league standard deviation. Early-down pass is EPA on 1st- and 2nd-down passes. For a defense, lower is better. Garbage time, kneels and spikes are left out.</p>`;
+}
+function egEpaGaps() {
+  const box = document.getElementById("eg-gaps"), side = EG_EPA.mode === "side";
+  const rows = GAMES.map((x, i) => ({ x, i, p: project(x) })).filter(r => (side ? r.p.gap : r.p.totalGap) != null);
+  rows.sort((a, b) => Math.abs(side ? b.p.gap : b.p.totalGap) - Math.abs(side ? a.p.gap : a.p.totalGap));
+  const lim = 16, shown = EG_EPA.all ? rows : rows.slice(0, lim);
+  const vals = rows.flatMap(r => side ? [r.p.margin, r.p.line] : [r.p.total, r.p.totalLine]);
+  let lo = side ? Math.min(-10, ...vals) : Math.min(...vals) - 2, hi = side ? Math.max(10, ...vals) : Math.max(...vals) + 2;
+  if (side) { const m = Math.ceil(Math.max(-lo, hi)); lo = -m; hi = m; } else { lo = Math.floor(lo); hi = Math.ceil(hi); }
+  const X = v => (((v - lo) / (hi - lo)) * 100).toFixed(2);
+  const body = shown.map(({ x, i, p }) => {
+    const ev = side ? p.margin : p.total, mv = side ? p.line : p.totalLine, gap = side ? p.gap : p.totalGap;
+    const lean = side ? SITE.abbr(gap > 0 ? x.home : x.away) : gap > 0 ? "Over" : gap < 0 ? "Under" : "Even";
+    return `<button type="button" class="eg-gap-row${i === CUR ? " on" : ""}" data-gi="${i}"><span class="gm">${SITE.esc(SITE.abbr(x.away))} ${x.neutral ? "vs" : "@"} ${SITE.esc(SITE.abbr(x.home))}</span>
+      <span class="eg-trk sm" aria-hidden="true">${side ? `<i class="z" style="left:${X(0)}%"></i>` : ""}<i class="rl"></i><i class="sp${Math.abs(gap) >= 3 ? " hot" : ""}" style="left:${X(Math.min(ev, mv))}%;width:${(X(Math.max(ev, mv)) - X(Math.min(ev, mv))).toFixed(2)}%"></i><i class="mk" style="left:${X(mv)}%"></i><i class="ep" style="left:${X(ev)}%"></i></span>
+      <span class="gp">${Math.abs(gap).toFixed(1)}<small>${SITE.esc(lean)}</small></span></button>`;
+  }).join("");
+  box.innerHTML = `<h2 class="wgb-panel-h">EPA line vs the market</h2>
+    <div class="wgb-seg eg-gm" role="group" aria-label="Market"><button type="button" data-gm="side" aria-pressed="${side}">Sides</button><button type="button" data-gm="total" aria-pressed="${!side}">Totals</button></div>
+    <p class="eg-note eg-lede">Biggest gaps first. A big gap is not a bet: more often the market knows something the ratings can't see, like an injury or the weather. Tap a game to open it above.</p>
+    <div class="eg-legend"><span><i class="eg-k-mk"></i>Market</span><span><i class="eg-k-ep"></i>EPA line</span></div>
+    ${rows.length ? `<div class="eg-gap-list">${body}</div>
+    <div class="eg-gap-axis"><span>${side ? "Away by " + -lo : lo}</span>${side ? "<span>Even</span>" : ""}<span>${side ? "Home by " + hi : hi}</span></div>` : `<p class="eg-note">No market lines yet this week.</p>`}
+    ${rows.length > lim ? `<button type="button" class="eg-gap-all wgb-btn">${EG_EPA.all ? "Show the biggest " + lim : "Show all " + rows.length + " games"}</button>` : ""}
+    <div class="eg-folds"><button type="button" class="eg-fold" aria-expanded="${!document.getElementById("epaBoard").closest("section").classList.contains("eg-shut")}" data-fold="board"><span>The table, with every number</span><small>EPA line, market and both gaps for every game</small></button></div>`;
+}
+function egEpaMap() {
+  const el = document.getElementById("eg-scat");
+  if (!el || !EG_EPA) return;
+  const T = EPA.teams, keys = Object.keys(T), many = keys.length > 40;
+  const W = Math.max(300, el.clientWidth || 640), phone = W < 600, H = phone ? 400 : 480;
+  const pL = 46, pR = 14, pT = 14, pB = 40;
+  const xs = keys.map(k => T[k].off.adj), ys = keys.map(k => T[k].def.adj);
+  const pad = (a, b) => [a - (b - a) * 0.06, b + (b - a) * 0.06];
+  const [x0, x1] = pad(Math.min(...xs), Math.max(...xs)), [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
+  const X = v => pL + ((v - x0) / (x1 - x0)) * (W - pL - pR);
+  const Y = v => pT + ((v - y0) / (y1 - y0)) * (H - pT - pB);   // lower EPA allowed is better, so it sits higher
+  const lg = EPA.league.epa, x = GAMES[CUR], pick = new Set([x.away, x.home]);
+  const ticks = (a, b) => { const st = (b - a) > 0.3 ? 0.1 : 0.05, out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(2)); return out; };
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Every team by offense and defense EPA per play">`;
+  s += `<rect x="${X(lg)}" y="${pT}" width="${Math.max(0, W - pR - X(lg))}" height="${Math.max(0, Y(lg) - pT)}" fill="rgba(129,243,147,.07)"/>`;
+  ticks(x0, x1).forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${pT}" y2="${H - pB}" stroke="#1a2340"/><text x="${X(v)}" y="${H - pB + 16}" fill="#9ba3b8" font-size="11" text-anchor="middle">${sg(v, 2)}</text>`; });
+  ticks(y0, y1).forEach(v => { s += `<line x1="${pL}" x2="${W - pR}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1a2340"/><text x="${pL - 7}" y="${Y(v) + 4}" fill="#9ba3b8" font-size="11" text-anchor="end">${sg(v, 2)}</text>`; });
+  s += `<line x1="${X(lg)}" x2="${X(lg)}" y1="${pT}" y2="${H - pB}" stroke="#3a4569" stroke-dasharray="4 4"/><line x1="${pL}" x2="${W - pR}" y1="${Y(lg)}" y2="${Y(lg)}" stroke="#3a4569" stroke-dasharray="4 4"/>`;
+  s += `<text x="${W - pR - 6}" y="${pT + 16}" fill="#81f393" font-size="12" font-weight="700" text-anchor="end">Good both ways</text>`;
+  s += `<text x="${pL + 6}" y="${H - pB - 8}" fill="#ff8a8a" font-size="12" font-weight="700">Struggling both ways</text>`;
+  s += `<text x="${(pL + W - pR) / 2}" y="${H - 6}" fill="#9ba3b8" font-size="11.5" text-anchor="middle">Offense, adjusted EPA per play →</text>`;
+  s += `<text transform="translate(12 ${(pT + H - pB) / 2}) rotate(-90)" fill="#9ba3b8" font-size="11.5" text-anchor="middle">Defense, better ↑</text>`;
+  const bw = phone ? 28 : 34, bh = phone ? 17 : 20;
+  const order = keys.slice().sort((a, b) => (pick.has(a) ? 1 : 0) - (pick.has(b) ? 1 : 0));   // the picked game's teams on top
+  order.forEach(k => {
+    const v = SITE.vars(k), fill = egVarOf(v, "tc") || "#3a4569", on = egVarOf(v, "tc-on2") || "#fff", cx = X(T[k].off.adj), cy = Y(T[k].def.adj), hi = pick.has(k);
+    const label = SITE.esc(SITE.abbr(k)), tip = `<title>${SITE.esc(SITE.name(k))}: offense ${sg(T[k].off.adj, 3)}, defense ${sg(T[k].def.adj, 3)}</title>`;
+    if (many && !hi) { s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${fill}" stroke="#0a0f1e" stroke-width="1">${tip}</circle>`; return; }
+    const w = Math.max(bw, label.length * 7 + 10);
+    s += `<g>${tip}<rect x="${cx - w / 2}" y="${cy - bh / 2}" width="${w}" height="${bh}" rx="5" fill="${fill}" stroke="${hi ? "#81f393" : "#0a0f1e"}" stroke-width="${hi ? 2.5 : 1.5}"/><text x="${cx}" y="${cy + (phone ? 4 : 4.5)}" text-anchor="middle" font-size="${phone ? 10 : 11.5}" font-weight="700" fill="${on}">${label}</text></g>`;
+  });
+  el.innerHTML = s + "</svg>" + (many ? `<p class="eg-note">Each dot is a team; the two teams in the game above are labelled.</p>` : "");
+}
+
+/* ================= Weekly edges (the page's gameBoard and propBoards hand over their rows) ================= */
+// Game cards and player cards on screen; the page's tables stay as they are (and print), folded on screen.
+function egEdgesSetup() {
+  if (document.getElementById("eg-board")) return;
+  document.body.classList.add("eg-on");
+  const gb = document.getElementById("gameBoard"), pb = document.getElementById("propBoards");
+  const keyOf = el => { let p = el.nextElementSibling; while (p && !p.classList.contains("edge-key")) p = p.nextElementSibling; return p; };
+  const jump = document.createElement("nav");
+  jump.className = "wgb-jump eg-jump no-print";
+  jump.setAttribute("aria-label", "Jump to");
+  jump.innerHTML = `<a href="#eg-board">Game board</a><a href="#eg-props">Prop matchups</a>`;
+  document.getElementById("pageControls").after(jump);
+  jump.addEventListener("click", e => {
+    const a = e.target.closest("a"); if (!a) return;
+    e.preventDefault();
+    const el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    jump.querySelectorAll("a").forEach(x => x.toggleAttribute("aria-current", x === a));
+  });
+  const b = document.createElement("section");
+  b.id = "eg-board"; b.className = "eg-sec no-print"; b.hidden = true;
+  b.innerHTML = `<div class="eg-gb" id="eg-gb"></div><div class="eg-folds"><button type="button" class="eg-fold" aria-expanded="false" data-efold="board"><span>The game board as a table</span><small>Every column, with the notes on how each number is worked out</small></button></div>`;
+  gb.before(b);
+  const p = document.createElement("section");
+  p.id = "eg-props"; p.className = "eg-sec no-print"; p.hidden = true;
+  p.innerHTML = `<div id="eg-pc"></div><div class="eg-folds"><button type="button" class="eg-fold" aria-expanded="false" data-efold="props"><span>The full prop tables</span><small>Every position, with how Board, Opp allows and the line are worked out</small></button></div>`;
+  const pIntro = pb.previousElementSibling && pb.previousElementSibling.classList.contains("edge-key") ? pb.previousElementSibling : null;
+  (pIntro || pb).before(p);
+  const folds = { board: [gb, keyOf(gb)], props: [pb, pIntro] };
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-efold]"); if (!t) return;
+    const open = t.getAttribute("aria-expanded") !== "true";
+    t.setAttribute("aria-expanded", open);
+    folds[t.dataset.efold].forEach(el => el && el.classList.toggle("eg-shut", !open));
+    if (open) folds[t.dataset.efold][0].scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  EG_EDGES.folds = folds;
+  p.addEventListener("click", e => { const t = e.target.closest("[data-pk]"); if (t) { EG_EDGES.pk = +t.dataset.pk; egEdgeProps(EG_EDGES.props); } });
+}
+const EG_EDGES = { pk: 0, props: null, folds: null };
+function egEdgeShut(which, on) {
+  const btn = document.querySelector(`[data-efold="${which}"]`);
+  if (btn && btn.getAttribute("aria-expanded") === "true") return;   // the reader opened it
+  (EG_EDGES.folds[which] || []).forEach(el => el && el.classList.toggle("eg-shut", on));
+}
+function egEdgeBoard(games) {
+  if (!EDGE) return;
+  egEdgesSetup();
+  const box = document.getElementById("eg-board");
+  box.hidden = !games.length;
+  egEdgeShut("board", !!games.length);
+  let html = "", day = null;
+  games.forEach(g => {
+    if (g.day !== day) { day = g.day; html += `<div class="eg-day">${escapeHtml(day)}</div>`; }
+    const team = s => `<div class="eg-team" style="${teamVars(s.ck)}">${egChip(s.abbr, "", s.ck)}<span class="eg-tn"><b>${s.rank ? `<span class="eg-ap">${s.rank}</span> ` : ""}${escapeHtml(s.name)}</b><small>${escapeHtml(s.rec || "")}</small></span><span class="eg-pts">${s.pts == null ? "—" : s.pts}</span></div>`;
+    const pw = g.pace ? Math.min(50, (Math.abs(g.pace.d) / 9) * 50).toFixed(1) : 0;
+    const pd = g.pace ? Math.round(g.pace.d * 10) / 10 : 0;
+    html += `<a class="eg-card eg-gcard" href="${g.url}">
+      <div class="eg-top"><b>${escapeHtml(g.when)}</b><span>Implied points</span></div>
+      ${team(g.away)}${team(g.home)}
+      <div class="eg-cells">
+        <div><small>Spread</small><b>${escapeHtml(g.spread)}</b></div>
+        <div><small>O/U</small><b>${g.total == null ? "—" : g.total}</b></div>
+        <div><small>EPA edge</small><b>${g.epa ? `${escapeHtml(g.epa.abbr)} <em class="${g.epa.gap >= 0.1 ? "eg-pos" : "eg-dim"}">+${g.epa.gap.toFixed(2)}</em>` : "—"}</b></div>
+        <div><small>Pace</small>${g.pace ? `<b>${g.pace.v.toFixed(1)} <em class="${pd > 0 ? "eg-pos" : pd < 0 ? "eg-neg" : "eg-dim"}">${egSigned(pd)}</em></b><span class="eg-pace"><i style="${g.pace.d >= 0 ? "left" : "right"}:50%;width:${pw}%;background:${g.pace.d >= 0 ? "#81f393" : "#ff6b6b"}"></i><b></b></span>` : "<b>—</b>"}</div>
+      </div>
+      <div class="eg-gfoot">${g.move ? `<span class="eg-tag eg-warn">↕ ${escapeHtml(g.move)}</span>` : ""}${g.away.pr != null ? `<span class="eg-tag">${escapeHtml(g.prLabel)} ${escapeHtml(g.away.abbr)} ${escapeHtml(g.away.pr)} · ${escapeHtml(g.home.abbr)} ${escapeHtml(g.home.pr)}</span>` : ""}${g.ref ? `<span class="eg-tag">Ref ${escapeHtml(g.ref)}</span>` : ""}</div>
+    </a>`;
+  });
+  document.getElementById("eg-gb").innerHTML = html;
+}
+function egEdgeProps(boards, priced) {
+  if (!EDGE) return;
+  egEdgesSetup();
+  if (priced != null) EG_EDGES.priced = priced;
+  EG_EDGES.props = boards;
+  const list = boards.filter(b => b.rows.length), box = document.getElementById("eg-props");
+  box.hidden = !list.length;
+  egEdgeShut("props", !!list.length);
+  if (!list.length) return;
+  if (EG_EDGES.pk >= list.length) EG_EDGES.pk = 0;
+  const B = list[EG_EDGES.pk];
+  const card = r => {
+    const vsA = r.proj - r.avg, vsL = r.line == null ? null : r.proj - r.line;
+    const vals = [r.avg, r.proj].concat(r.line == null ? [] : [r.line]);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = Math.max(6, (hi - lo) * 0.25); lo = Math.max(0, lo - pad); hi += pad;
+    const X = v => (((v - lo) / (hi - lo)) * 100);
+    const under = vsL != null && vsL < 0;
+    let la = X(r.avg), ll = r.line == null ? null : X(r.line);
+    if (ll != null && Math.abs(la - ll) < 22) { if (la < ll) { la -= 9; ll += 9; } else { la += 9; ll -= 9; } }
+    const cl = v => Math.max(8, Math.min(92, v)).toFixed(1);
+    const sh = r.share ? `${r.share.s.toFixed(1)}% of ${r.shareKind}${r.share.l3 != null && Math.abs(r.share.l3 - r.share.s) >= 2 ? ` <span class="${r.share.l3 > r.share.s ? "eg-pos" : "eg-neg"}">${r.share.l3 > r.share.s ? "↑" : "↓"}${r.share.l3.toFixed(1)} last 3</span>` : ""}` : "";
+    return `<article class="eg-pc" style="${teamVars(r.team.ck)}">
+      <div class="eg-pc-top">${egChip(r.team.abbr, "", r.team.ck)}<span class="eg-pc-who"><b><button type="button" class="plink" data-log="${escapeHtml(r.log)}" data-kind="${r.kind}" data-pos="${escapeHtml(r.pos)}" data-name="${escapeHtml(r.name)}">${escapeHtml(r.name)}</button>${r.inj || ""}</b>
+        <small>${escapeHtml(r.team.abbr)} ${r.at ? "@" : "vs"} ${escapeHtml(r.opp.abbr)}${r.proj >= 1.5 * r.avg ? ` · <span class="eg-tag eg-good">New role</span>` : ""}</small></span>
+        <span class="eg-pc-big"><b>${r.proj.toFixed(1)}</b><small>Board</small></span></div>
+      <div class="eg-pc-mid"><div class="eg-opp">${egChip(r.opp.abbr, "sm", r.opp.ck)}<span>${escapeHtml(r.opp.abbr)} allows <b>${r.allowed == null ? "—" : r.allowed}</b> ${escapeHtml(B.what)}</span>${r.rank == null ? "" : egRankOf(r.rank, B.n, true)}</div>
+        <div class="eg-nl" aria-hidden="true"><i class="rl"></i><i class="sp${vsA < 0 ? " neg" : ""}" style="left:${X(Math.min(r.avg, r.proj)).toFixed(1)}%;width:${Math.abs(X(r.proj) - X(r.avg)).toFixed(1)}%"></i>
+          <i class="avg" style="left:${X(r.avg).toFixed(1)}%"></i>${r.line == null ? "" : `<i class="ln" style="left:${X(r.line).toFixed(1)}%"></i>`}<i class="bd${under ? " under" : ""}" style="left:${X(r.proj).toFixed(1)}%"></i>
+          <span class="lab hi${under ? " under" : ""}" style="left:${cl(X(r.proj))}%">${r.proj.toFixed(1)}</span><span class="lab" style="left:${cl(la)}%">Avg ${r.avg}</span>${ll == null ? "" : `<span class="lab ln" style="left:${cl(ll)}%">Line ${r.line}</span>`}</div></div>
+      <div class="eg-pc-foot"><span class="eg-tag ${vsA >= 0 ? "eg-good" : "eg-bad"}">${egSigned(vsA)} vs avg</span>${EG_EDGES.priced ? (vsL == null ? `<span class="eg-tag">No line yet</span>` : `<span class="eg-tag ${vsL >= 0 ? "eg-good" : "eg-bad"}">${egSigned(vsL)} vs line</span>`) : ""}${sh ? `<span class="eg-sh">${sh}</span>` : ""}</div>
+    </article>`;
+  };
+  document.getElementById("eg-pc").innerHTML = `<div class="wgb-seg eg-pk" role="group" aria-label="Market">${list.map((b, i) => `<button type="button" data-pk="${i}" aria-pressed="${i === EG_EDGES.pk}">${escapeHtml(b.title)}</button>`).join("")}</div>
+    <div class="eg-key"><span><i class="eg-k-avg"></i>Season average</span>${EG_EDGES.priced ? `<span><i class="eg-k-ln"></i>Books' line</span>` : ""}<span><i class="eg-k-ep"></i>Board projection</span><span>${egRankOf(B.n, B.n, true)} Defense rank on the matchup: green is a soft spot</span></div>
+    <div class="eg-pcs">${B.rows.map(card).join("")}</div>`;
+}

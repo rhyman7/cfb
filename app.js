@@ -1820,7 +1820,11 @@ function initEdges() {
 function netEpa(t) { return t && t.eff ? t.eff.off.epa - t.eff.def.epa : null; }
 
 function gameBoard(games) {
-  if (!games.length) return `<div class="empty-note">No games match those filters.</div>`;
+  if (!games.length) {
+    if (typeof egEdgeBoard === "function") { try { egEdgeBoard([]); } catch (e) { /* the note still shows */ } }
+    return `<div class="empty-note">No games match those filters.</div>`;
+  }
+  const model = [];   // the same numbers for the +EDGE look's game cards (edge.js)
   const rows = games.map(g => {
     const a = g.away.key ? DATA.teams[g.away.key] : null, h = g.home.key ? DATA.teams[g.home.key] : null;
     const ln = lineFor(g), it = impliedTotals(g);
@@ -1837,6 +1841,17 @@ function gameBoard(games) {
     const when = g.completed ? "Final" : d.toLocaleDateString(undefined, { weekday: "short" }) + " " +
       (g.timeTbd ? "TBD" : d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }));
     const side = s => `${rankTag(s.rank)}${slabHtml(s.abbr || s.name, s.name)}`;
+    const paced = hasPace() && a && h && a.pace && h.pace && a.pace.ppg && h.pace.ppg;
+    const both = paced ? a.pace.ppg.v + h.pace.ppg.v : null;
+    const edp = t => t && t.pace && t.pace.edp ? `${t.pace.edp.v.toFixed(1)}%` : "—";
+    const card = (s, t, pts) => ({ abbr: s.abbr || s.name, ck: s.name, name: s.name, rec: t ? recordText(t) : (s.record || ""), rank: s.rank || null,
+      pts: it && !g.completed ? pts : null, pr: hasPace() ? edp(t) : null });
+    model.push({ id: g.id, url: `matchup.html?game=${encodeURIComponent(g.id)}`, when, final: !!g.completed,
+      day: g.completed ? "Final" : d.toLocaleDateString(undefined, { weekday: "long" }), at: g.neutral ? "vs" : "@",
+      away: card(g.away, a, it ? it.away : null), home: card(g.home, h, it ? it.home : null),
+      spread, total: ln && ln.total != null ? ln.total : null, move: m ? lineMoveBits(m).join(", ") : "",
+      epa: na != null && nh != null ? { abbr: (na >= nh ? g.away : g.home).abbr, gap: Math.abs(na - nh) } : null,
+      pace: both == null ? null : { v: both, d: both - leaguePlays() }, prLabel: "Early pass %", ref: "" });
     return `<tr>
       <td>${escapeHtml(when)}</td>
       <td><a class="board-link" href="matchup.html?game=${encodeURIComponent(g.id)}">${side(g.away)} <span class="board-at">${g.neutral ? "vs" : "at"}</span> ${side(g.home)}</a></td>
@@ -1848,6 +1863,7 @@ function gameBoard(games) {
       ${paceCells(a, h, g)}
     </tr>`;
   }).join("");
+  if (typeof egEdgeBoard === "function") { try { egEdgeBoard(model); } catch (e) { /* the table still shows */ } }
   return `<table class="board-table">
     <thead><tr><th>Kickoff</th><th>Game</th><th class="num">Spread</th><th class="num">O/U</th><th class="num">Implied</th><th>Line move</th><th class="num" title="Offense EPA/play minus defense EPA/play allowed; the better team and the gap between them">Net EPA edge</th>${hasPace() ? `<th class="num" title="Both teams' plays per game added together; the colored figure is the difference from the FBS average of ${leaguePlays().toFixed(1)}">Plays / G</th><th class="num" title="Share of 1st- and 2nd-down plays that were passes">Early pass %</th>` : ""}</tr></thead>
     <tbody>${rows}</tbody></table>`;
@@ -1900,7 +1916,8 @@ function propBoards(games) {
   }
   const teams = Object.values(DATA.teams);
   const n = teams.length;
-  return PROP_BOARDS.map(([title, table, positions, grp, allowed, allowedRank, what, stat]) => {
+  const model = [];   // the same rows for the +EDGE look's player cards (edge.js); college props have no line
+  const html = PROP_BOARDS.map(([title, table, positions, grp, allowed, allowedRank, what, stat]) => {
     const rows = [];
     for (const t of teams) {
       const o = opp[t.team];
@@ -1917,6 +1934,11 @@ function propBoards(games) {
       }
     }
     rows.sort((x, y) => y.proj - x.proj);   // biggest projections first; "vs avg" says how unusual the week is
+    model.push({ title, what, n, rows: rows.slice(0, 10).map(({ r, t, o, proj }) => ({
+      name: r.player, log: r.log, kind: table, pos: r.pos || "", inj: injTag(r.log), team: { abbr: t.abbr, ck: t.team }, opp: { abbr: o.t.abbr, ck: o.t.team },
+      at: o.at, avg: r.ydsG, allowed: allowed(o.t), rank: allowedRank(o.t), proj, line: null,
+      share: table === "passing" ? null : table === "rushing" ? (typeof r.cs === "number" ? { s: r.cs } : null) : (typeof r.ts === "number" ? { s: r.ts, l3: r.ts3 } : null),
+      shareKind: table === "rushing" ? "carries" : "targets" })) });
     const body = rows.slice(0, 10).map(({ r, t, o, proj, d }) => `<tr>
       <td><span class="pn"><button type="button" class="plink" data-log="${escapeHtml(r.log)}" data-kind="${table}" data-pos="${escapeHtml(r.pos || "")}" data-name="${escapeHtml(r.player)}">${escapeHtml(r.player)}</button>${injTag(r.log)}</span></td>
       <td>${escapeHtml(t.abbr)} ${o.at ? "@" : "vs"} ${escapeHtml(o.t.abbr)}</td>
@@ -1934,6 +1956,8 @@ function propBoards(games) {
         : `<div class="empty-note">The board has nobody above his average here this week.</div>`}
     </div>`;
   }).join("");
+  if (typeof egEdgeProps === "function") { try { egEdgeProps(model, false); } catch (e) { /* the tables still show */ } }
+  return html;
 }
 
 /* ---------------- Team games: hover tooltip + click panel with box scores ---------------- */
