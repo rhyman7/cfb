@@ -675,3 +675,32 @@ section, and this one only notes where college differs.
   name, the AP rank beside the name, "Early pass %" for the pass tag, no referee, and no books'
   line on the player cards (`egEdgeProps(model, false)`), since college props aren't priced.
   Print both pages to PDF against `main` after a change.
+
+## The +EDGE look on the Learn pages (Nov 30, 2026)
+
+Ryan approved the Learn mockup on Nov 30. How to read matchups, EPA explained and Ratings explained
+load the bar with `data-look="edge"`. Everything added is **screen only and display only**: every word
+of each page stays in it, and print is pixel-identical to before (checked against main at Letter size).
+
+- **Files:** `learn-edge.css` (identical on both sites; its `@media print` block hides the new pieces and
+  keeps the page white), `learn-edge.js` (How to read; identical on both sites) and `learn-explain.js`
+  (EPA explained and Ratings explained; identical except the `LX_LG` block at the top). Change them on
+  both sites together.
+- **How to read matchups** walks through the matchup page as it looks in the +EDGE look, in seven steps
+  (Game header, Overview, Matchup, Players, Usage, +EDGE prices, More on this game), with numbered pins
+  and notes beside each. The pictures are drawn by the matchup page's own code (`edge.js`, and
+  `renderBreakdown` from `breakdown.js`), so they change when it does; `how-to-read.html` now loads
+  `edge.css`, `breakdown.css`, `edge.js` and `breakdown.js` for that. The header step reuses the old
+  walkthrough's header picture and notes; the Overview notes are the Game breakdown notes. The old
+  section-by-section walkthrough stays in the page and prints as before; on screen it folds behind
+  "The full walkthrough". `how-to-read.js` calls `lsDraw(g)` after it draws a game. The Game breakdown
+  notes section's id is now `learn-breakdown`. If a matchup section is added, renamed or changes its
+  classes, update the steps and pin selectors in `lsSteps()`.
+- **EPA explained** gets jump chips (the page's own contents list, plus One play and This week), the
+  worked play drawn on a field (from the numbers in the page), the Why list as cards, "Where every
+  team sits this week" from `data/epa.json` (offenses or defenses), and folds for "adjusted", Reading a
+  game, and the routine and limits. A link to a folded section opens it.
+- **Ratings explained** gets the four definitions as cards, the example team's SRS drawn as offense plus
+  defense, every team on one SRS line, a two-team picker for the rough point spread (from
+  `data/data.json`), and the last section folded.
+
