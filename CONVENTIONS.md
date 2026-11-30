@@ -7,7 +7,7 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 - Live site: https://rhyman7.github.io/cfb/ (GitHub Pages, branch `main`, repo root).
   This repo, `rhyman7/cfb`, is what serves `/cfb/`. `rhyman7/cfb.github.io` is an empty
   placeholder and is not the site.
-- Landing page: https://rhyman7.github.io/ (the Weekly Gridiron Board, repo
+- Landing page: https://rhyman7.github.io/ (+EDGE, repo
   [rhyman7/rhyman7.github.io](https://github.com/rhyman7/rhyman7.github.io)), which links to both dashboards
 - README.md describes every page and feature in detail; WEEKLY_PROMPT.md is the weekly
   data-update task's instructions; this file is the rules.
@@ -97,7 +97,7 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   site.
 - Each link has a full and a short label (`nav-full` / `nav-short`); the short ones show when
   the bar is narrow. The current page's link gets `class="active"`.
-- **Site bar (Nov 20, 2026).** Every page loads the Weekly Gridiron Board's site bar as the first
+- **Site bar (Nov 20, 2026).** Every page loads +EDGE's site bar as the first
   thing in `<body>`: `<script src="/site-bar.js"></script>`. The script lives in
   rhyman7/rhyman7.github.io and writes the strip that links the hub, both matchup dashboards,
   both value boards, Parlays and the Weekly Review (Basketball as a side link). Change the bar
@@ -622,8 +622,8 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
 
 ## Browser tab titles (Nov 28, 2026)
 
-One pattern on every page (one-page-frame step 7): "Page · League · Weekly Gridiron Board", in sentence
-case, with the league's own home page as "League matchups · Weekly Gridiron Board". The titles set in
+One pattern on every page (one-page-frame step 7): "Page · League · +EDGE", in sentence
+case, with the league's own home page as "League matchups · +EDGE". The titles set in
 script (the week or day in view, a matchup's teams) follow it too. The printable pages
 (`print.html` and the print title set in script) and the PDF report keep their own titles, so
 nothing printed changes.

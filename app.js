@@ -362,7 +362,7 @@ function initWeek() {
     : mode === "upcoming" ? (games.length ? `${count} on the schedule. Full matchups open when Week ${DATA.currentWeek} is the current week.` : "")
     : `${count}. Pick a game to see both teams' stats, injuries and the betting line. Stats run through Week ${DATA.throughWeek}.`;
   if (mode !== "current") {
-    document.title = `College matchups, Week ${DATA.currentWeek} · Weekly Gridiron Board`;
+    document.title = `College matchups, Week ${DATA.currentWeek} · +EDGE`;
   }
   if (!games.length) {
     document.getElementById("gameList").innerHTML = mode === "current" ? `<div class="empty-note">No games this week.</div>`
@@ -592,7 +592,7 @@ function initMatchup() {
   }
 
   const tag = s => `${s.rank ? "#" + s.rank + " " : ""}${s.abbr || s.name}`;
-  document.title = `${tag(g.away)} ${g.neutral ? "vs" : "@"} ${tag(g.home)}${mode === "current" ? "" : ", Week " + VIEW_WEEK} · College · Weekly Gridiron Board`;
+  document.title = `${tag(g.away)} ${g.neutral ? "vs" : "@"} ${tag(g.home)}${mode === "current" ? "" : ", Week " + VIEW_WEEK} · College · +EDGE`;
   // the page title names the game by school (the header under it has the records and ranks)
   const pageTitle = document.getElementById("pageTitle");
   if (pageTitle) pageTitle.textContent = `${g.away.name} ${g.neutral ? "vs" : "at"} ${g.home.name}, Week ${g.week || VIEW_WEEK}`;
