@@ -649,8 +649,9 @@ the block "The sweep, round 2" near the end of `style.css`, identical on both da
 
 Step 3 of the +EDGE redesign (Ryan approved the mockup "+EDGE look and feel" on Nov 29). The
 rules and shared pieces are rhyman7.github.io's `DESIGN.md` ("The +EDGE look") and `/site.css`.
-This Week's Matchups and the matchup page are in the look: their `site-bar.js` tag has
-`data-look="edge"`, which puts `edge-look` on `<html>`. The other pages move later, one at a time.
+This Week's Matchups, the matchup page, EPA and Weekly edges are in the look: their `site-bar.js`
+tag has `data-look="edge"`, which puts `edge-look` on `<html>`. The other pages move later, one at
+a time.
 The NFL site has the same change; its `CONVENTIONS.md` section of the same name describes every
 section, and this one only notes where college differs.
 
@@ -667,3 +668,10 @@ section, and this one only notes where college differs.
 - A game against a team outside FBS keeps the page as before (no new sections), since one side has
   no stats. The +EDGE strip and prices show only for games the value board covers.
 - `breakdown.js` folds its panels at every width in the look (`bkFolds()`), as on the NFL site.
+- **EPA and Weekly edges** (Nov 30): `epa.js`'s shared section and `edge.js` are the NFL's. With
+  more than 40 teams the team map draws dots and labels only the picked game's two teams; the
+  game picker stays the dropdown. Weekly edges' hooks are in `app.js` (`gameBoard()` and
+  `propBoards()` hand their model to `egEdgeBoard()` and `egEdgeProps()`): team colours by school
+  name, the AP rank beside the name, "Early pass %" for the pass tag, no referee, and no books'
+  line on the player cards (`egEdgeProps(model, false)`), since college props aren't priced.
+  Print both pages to PDF against `main` after a change.
