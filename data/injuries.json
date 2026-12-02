@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-01T17:26:09.136871+00:00",
+ "generatedAt": "2026-12-02T14:39:39.202998+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -1466,6 +1466,18 @@
    "pos": "WR",
    "note": "ACC availability report, Game Day (Nov 28)",
    "player": "Keenan Jackson"
+  },
+  "NDSU|5087156": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "Oblique",
+   "date": "2026-12-02",
+   "src": "SuperWest Sports",
+   "name": "Nathan Hayes",
+   "team": "North Dakota State",
+   "pos": "QB",
+   "note": "Oblique · SuperWest Sports, Dec 2 · status for MWC title game in doubt; Preston Brown started last week",
+   "player": "Nathan Hayes"
   },
   "NDSU|5154224": {
    "s": "O",
