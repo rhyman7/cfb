@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-02T14:39:39.202998+00:00",
+ "generatedAt": "2026-12-02T16:15:56.308857+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -143,7 +143,26 @@
   "Wisconsin": "2026-11-24",
   "Wyoming": "2026-11-28"
  },
- "reports": {},
+ "reports": {
+  "Texas Tech": {
+   "conf": "Big 12",
+   "report": "Initial",
+   "published": "2026-12-01",
+   "posted": "21:00:00",
+   "game_date": "2026-12-04",
+   "opponent": "Utah",
+   "listed": 10
+  },
+  "Utah": {
+   "conf": "Big 12",
+   "report": "Initial",
+   "published": "2026-12-01",
+   "posted": "21:00:00",
+   "game_date": "2026-12-04",
+   "opponent": "Texas Tech",
+   "listed": 2
+  }
+ },
  "players": {
   "AFA|5238868": {
    "s": "O",
@@ -2239,19 +2258,17 @@
    "playedSince": 12,
    "player": "Goose Crowder"
   },
-  "TTU|5193580": {
-   "s": "O",
-   "status": "Out",
-   "injury": "Ankle",
-   "date": "2026-10-05",
-   "src": "Covers",
-   "name": "C. Dickey",
+  "TTU|4917949": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Quinten Joyner",
    "team": "Texas Tech",
    "pos": "RB",
-   "note": "Ankle · Covers, Oct 5 · no timetable for return",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Cameron Dickey"
+   "note": "Big 12 availability report, Initial (Dec 1)",
+   "player": "Quinten Joyner"
   },
   "TULN|5091744": {
    "s": "O",
@@ -11111,28 +11128,6 @@
    "s": "Q",
    "status": "Questionable",
    "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "J. Jones",
-   "team": "Texas Tech",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-18",
-   "src": "Covers",
-   "name": "J. Hart",
-   "team": "Utah",
-   "pos": "CB",
-   "note": "Undisclosed · Covers, Oct 18"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
    "date": "2026-10-18",
    "src": "Covers",
    "name": "D. Denegal",
@@ -11722,6 +11717,127 @@
    "team": "UCLA",
    "pos": "WR",
    "note": "Lower-leg · Covers, Sep 21 · out for the season"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Peyton Morgan",
+   "team": "Texas Tech",
+   "pos": "S",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Jalen Jones",
+   "team": "Texas Tech",
+   "pos": "WR",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "P",
+   "status": "Probable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Austin Romaine",
+   "team": "Texas Tech",
+   "pos": "LB",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Miquel Dingle Jr.",
+   "team": "Texas Tech",
+   "pos": "S",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Marcus Ramon-Edwards",
+   "team": "Texas Tech",
+   "pos": "S",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "LaDamion Guyton",
+   "team": "Texas Tech",
+   "pos": "OLB",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Wesley Smith",
+   "team": "Texas Tech",
+   "pos": "LB",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "P",
+   "status": "Probable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Cash Cleveland",
+   "team": "Texas Tech",
+   "pos": "OL",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "P",
+   "status": "Probable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Connor Carty",
+   "team": "Texas Tech",
+   "pos": "OL",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "D",
+   "status": "Doubtful",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Karson Kaufusi",
+   "team": "Utah",
+   "pos": "DT",
+   "note": "Big 12 availability report, Initial (Dec 1)"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-01",
+   "src": "Big 12 report",
+   "name": "Logan Castor",
+   "team": "Utah",
+   "pos": "LS",
+   "note": "Big 12 availability report, Initial (Dec 1)"
   }
  ]
 }
