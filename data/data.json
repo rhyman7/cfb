@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T14:40:27.306258+00:00",
+ "generatedAt": "2026-12-03T14:44:00.711163+00:00",
  "season": 2026,
  "throughWeek": 13,
  "gamesCounted": 899,
@@ -75849,7 +75849,7 @@
    "tv": "ESPN",
    "note": "Sun Belt Championship",
    "indoor": false,
-   "spread": -2.5,
+   "spread": -3.0,
    "total": 52.0,
    "away": {
     "name": "Louisiana Tech",
@@ -75935,8 +75935,8 @@
    "tv": "CBS",
    "note": "Pac-12 Championship",
    "indoor": false,
-   "spread": -17.0,
-   "total": 58.0,
+   "spread": -17.5,
+   "total": 57.5,
    "away": {
     "name": "San Diego State",
     "key": "San Diego State",
@@ -76021,8 +76021,8 @@
    "tv": "ABC",
    "note": "ACC Championship",
    "indoor": false,
-   "spread": -3.5,
-   "total": 58.0,
+   "spread": -3.0,
+   "total": 57.0,
    "away": {
     "name": "Wake Forest",
     "key": "Wake Forest",
@@ -76064,8 +76064,8 @@
    "tv": "ESPN",
    "note": "MAC Championship",
    "indoor": true,
-   "spread": 7.0,
-   "total": 49.0,
+   "spread": 7.5,
+   "total": 49.5,
    "away": {
     "name": "Toledo",
     "key": "Toledo",
@@ -76107,8 +76107,8 @@
    "tv": "ABC",
    "note": "SEC Championship",
    "indoor": true,
-   "spread": -10.0,
-   "total": 44.5,
+   "spread": -8.5,
+   "total": 44.0,
    "away": {
     "name": "Texas",
     "key": "Texas",
@@ -76150,8 +76150,8 @@
    "tv": "ABC",
    "note": "American Championship",
    "indoor": true,
-   "spread": -7.0,
-   "total": 54.0,
+   "spread": -6.5,
+   "total": 55.0,
    "away": {
     "name": "North Texas",
     "key": "North Texas",
