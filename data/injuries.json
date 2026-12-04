@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-03T20:35:41.122760+00:00",
+ "generatedAt": "2026-12-04T02:00:15.813808+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -143,62 +143,7 @@
   "Wisconsin": "2026-11-24",
   "Wyoming": "2026-11-28"
  },
- "reports": {
-  "Georgia": {
-   "conf": "SEC",
-   "report": "Initial",
-   "published": "2026-12-02",
-   "posted": "19:10:00",
-   "game_date": "2026-12-05",
-   "opponent": "Texas",
-   "listed": 6
-  },
-  "Indiana": {
-   "conf": "Big Ten",
-   "report": "Initial",
-   "published": "2026-12-02",
-   "posted": "19:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "UCLA",
-   "listed": 5
-  },
-  "Miami": {
-   "conf": "ACC",
-   "report": "Initial",
-   "published": "2026-12-02",
-   "posted": "20:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "Wake Forest",
-   "listed": 7
-  },
-  "Texas": {
-   "conf": "SEC",
-   "report": "Initial",
-   "published": "2026-12-02",
-   "posted": "19:10:00",
-   "game_date": "2026-12-05",
-   "opponent": "Georgia",
-   "listed": 9
-  },
-  "UCLA": {
-   "conf": "Big Ten",
-   "report": "Initial",
-   "published": "2026-12-02",
-   "posted": "19:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "Indiana",
-   "listed": 9
-  },
-  "Wake Forest": {
-   "conf": "ACC",
-   "report": "Initial",
-   "published": "2026-12-02",
-   "posted": "20:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "Miami",
-   "listed": 11
-  }
- },
+ "reports": {},
  "players": {
   "AFA|5238868": {
    "s": "O",
