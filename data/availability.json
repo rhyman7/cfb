@@ -1,8 +1,8 @@
 {
  "season": 2026,
- "fetched": "2026-12-05T02:31:25Z",
+ "fetched": "2026-12-05T09:07:33Z",
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "today": "2026-12-04",
+ "today": "2026-12-05",
  "failed": [],
  "conferences": {
   "SEC": {
@@ -18,7 +18,7 @@
   "Big 12": {
    "reports": 1,
    "teams": 2,
-   "live": 2
+   "live": 0
   },
   "Big Ten": {
    "reports": 0,
@@ -36,60 +36,5 @@
    "live": 0
   }
  },
- "teams": {
-  "Texas Tech": {
-   "conf": "Big 12",
-   "report_id": "10003788",
-   "report": "Game Day",
-   "published": "2026-12-04",
-   "posted": "17:30:00",
-   "game_date": "2026-12-04",
-   "game_time": "19:00:00",
-   "location": "Arlington , TX",
-   "opponent": "Utah",
-   "players": [
-    {
-     "name": "Jalen Jones",
-     "pos": "WR",
-     "number": "6",
-     "status": "Out",
-     "season_out": false
-    },
-    {
-     "name": "Miquel Dingle Jr.",
-     "pos": "S",
-     "number": "21",
-     "status": "Out",
-     "season_out": false
-    }
-   ]
-  },
-  "Utah": {
-   "conf": "Big 12",
-   "report_id": "10003788",
-   "report": "Game Day",
-   "published": "2026-12-04",
-   "posted": "17:30:00",
-   "game_date": "2026-12-04",
-   "game_time": "19:00:00",
-   "location": "Arlington , TX",
-   "opponent": "Texas Tech",
-   "players": [
-    {
-     "name": "Karson Kaufusi",
-     "pos": "DT",
-     "number": "51",
-     "status": "Game Time Decision",
-     "season_out": false
-    },
-    {
-     "name": "Logan Castor",
-     "pos": "LS",
-     "number": "65",
-     "status": "Game Time Decision",
-     "season_out": false
-    }
-   ]
-  }
- }
+ "teams": {}
 }
