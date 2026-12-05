@@ -4645,15 +4645,15 @@
     },
     "UTSA": {
      "rk": 1,
-     "name": "Will Henderson III",
-     "pos": "RB",
+     "name": "David Amador II",
+     "pos": "WR",
      "opp": "UNT",
-     "log": "UTSA|5223167",
-     "kind": "scrim",
-     "avg": 89.8,
-     "proj": 104.8,
+     "log": "UTSA|4917054",
+     "kind": "rec",
+     "avg": 39.9,
+     "proj": 50.0,
      "v": "board",
-     "at": "2026-12-05T09:08Z"
+     "at": "2026-12-05T21:20Z"
     }
    }
   }
