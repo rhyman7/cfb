@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-05T21:19:20.395233+00:00",
+ "generatedAt": "2026-12-06T02:27:22.507487+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -143,62 +143,7 @@
   "Wisconsin": "2026-11-24",
   "Wyoming": "2026-11-28"
  },
- "reports": {
-  "Buffalo": {
-   "conf": "MAC",
-   "report": "Game Day",
-   "published": "2026-12-05",
-   "posted": "11:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "Toledo",
-   "listed": 4
-  },
-  "Georgia": {
-   "conf": "SEC",
-   "report": "Game Day",
-   "published": "2026-12-05",
-   "posted": "13:30:00",
-   "game_date": "2026-12-05",
-   "opponent": "Texas",
-   "listed": 6
-  },
-  "Miami": {
-   "conf": "ACC",
-   "report": "Game Day",
-   "published": "2026-12-05",
-   "posted": "10:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "Wake Forest",
-   "listed": 5
-  },
-  "Texas": {
-   "conf": "SEC",
-   "report": "Game Day",
-   "published": "2026-12-05",
-   "posted": "13:30:00",
-   "game_date": "2026-12-05",
-   "opponent": "Georgia",
-   "listed": 5
-  },
-  "Toledo": {
-   "conf": "MAC",
-   "report": "Game Day",
-   "published": "2026-12-05",
-   "posted": "11:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "Buffalo",
-   "listed": 13
-  },
-  "Wake Forest": {
-   "conf": "ACC",
-   "report": "Game Day",
-   "published": "2026-12-05",
-   "posted": "10:00:00",
-   "game_date": "2026-12-05",
-   "opponent": "Miami",
-   "listed": 7
-  }
- },
+ "reports": {},
  "players": {
   "AFA|5238868": {
    "s": "O",
