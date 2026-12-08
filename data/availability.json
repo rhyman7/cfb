@@ -1,38 +1,38 @@
 {
  "season": 2026,
- "fetched": "2026-12-06T07:50:38Z",
+ "fetched": "2026-12-08T11:52:57Z",
  "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
- "today": "2026-12-06",
+ "today": "2026-12-08",
  "failed": [],
  "conferences": {
   "SEC": {
-   "reports": 1,
-   "teams": 2,
+   "reports": 0,
+   "teams": 0,
    "live": 0
   },
   "ACC": {
-   "reports": 1,
-   "teams": 2,
+   "reports": 0,
+   "teams": 0,
    "live": 0
   },
   "Big 12": {
-   "reports": 1,
-   "teams": 2,
+   "reports": 0,
+   "teams": 0,
    "live": 0
   },
   "Big Ten": {
-   "reports": 1,
-   "teams": 2,
+   "reports": 0,
+   "teams": 0,
    "live": 0
   },
   "MAC": {
-   "reports": 1,
-   "teams": 2,
+   "reports": 0,
+   "teams": 0,
    "live": 0
   },
   "American": {
-   "reports": 1,
-   "teams": 2,
+   "reports": 0,
+   "teams": 0,
    "live": 0
   }
  },
