@@ -1,10 +1,10 @@
 {
  "season": 2026,
- "week": 14,
+ "week": 15,
  "league": "cfb",
- "title": "CFB Week 14 Matchup Report",
- "dataGeneratedAt": "2026-12-09T14:37:00.916131+00:00",
- "generatedAt": "2026-12-11T10:24:48Z",
+ "title": "CFB Week 15 Matchup Report",
+ "dataGeneratedAt": "2026-12-11T14:37:14.459881+00:00",
+ "generatedAt": "2026-12-11T14:39:47Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,28 +19,27 @@
  ],
  "slate": {
   "best": [
-   12,
-   13,
-   14,
-   15,
-   16
+   3,
+   4,
+   5,
+   6
   ],
   "td": [
-   17,
-   18,
-   19,
-   20
+   7,
+   8,
+   9,
+   10
   ],
   "floors": [
-   21,
-   22
+   11,
+   12
   ]
  },
  "games": [
   {
-   "id": "401869535",
-   "label": "JVST @ LIB",
-   "file": "CFB_Week14_JVST-LIB_packet",
+   "id": "401862844",
+   "label": "NAVY vs ARMY",
+   "file": "CFB_Week15_NAVY-ARMY_packet",
    "pages": {
     "report": [
      2
@@ -51,201 +50,11 @@
     ],
     "epa": [
      0
-    ],
-    "value": [
-     0
     ]
    },
-   "missing": []
-  },
-  {
-   "id": "401869546",
-   "label": "LT @ GASO",
-   "file": "CFB_Week14_LT-GASO_packet",
-   "pages": {
-    "report": [
-     3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     1
-    ],
-    "value": [
-     1
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401869533",
-   "label": "TTU vs UTAH",
-   "file": "CFB_Week14_TTU-UTAH_packet",
-   "pages": {
-    "report": [
-     4
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
-     2
-    ],
-    "value": [
-     3
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401869542",
-   "label": "SDSU @ BOIS",
-   "file": "CFB_Week14_SDSU-BOIS_packet",
-   "pages": {
-    "report": [
-     5
-    ],
-    "matchup": [
-     6,
-     7
-    ],
-    "epa": [
-     3
-    ],
-    "value": [
-     2
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874049",
-   "label": "NDSU @ UNM",
-   "file": "CFB_Week14_NDSU-UNM_packet",
-   "pages": {
-    "report": [
-     6
-    ],
-    "matchup": [
-     8,
-     9
-    ],
-    "epa": [
-     4
-    ],
-    "value": [
-     4
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401858318",
-   "label": "WAKE vs MIA",
-   "file": "CFB_Week14_WAKE-MIA_packet",
-   "pages": {
-    "report": [
-     7
-    ],
-    "matchup": [
-     10,
-     11
-    ],
-    "epa": [
-     5
-    ],
-    "value": [
-     6
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401869536",
-   "label": "TOL vs BUFF",
-   "file": "CFB_Week14_TOL-BUFF_packet",
-   "pages": {
-    "report": [
-     8
-    ],
-    "matchup": [
-     12,
-     13
-    ],
-    "epa": [
-     6
-    ],
-    "value": [
-     5
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401869545",
-   "label": "TEX vs UGA",
-   "file": "CFB_Week14_TEX-UGA_packet",
-   "pages": {
-    "report": [
-     9
-    ],
-    "matchup": [
-     14,
-     15
-    ],
-    "epa": [
-     7
-    ],
-    "value": [
-     7
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401869532",
-   "label": "UNT @ UTSA",
-   "file": "CFB_Week14_UNT-UTSA_packet",
-   "pages": {
-    "report": [
-     10
-    ],
-    "matchup": [
-     16,
-     17
-    ],
-    "epa": [
-     8
-    ],
-    "value": [
-     9
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401869534",
-   "label": "IU vs UCLA",
-   "file": "CFB_Week14_IU-UCLA_packet",
-   "pages": {
-    "report": [
-     11
-    ],
-    "matchup": [
-     18,
-     19
-    ],
-    "epa": [
-     9
-    ],
-    "value": [
-     8
-    ]
-   },
-   "missing": []
+   "missing": [
+    "Value board"
+   ]
   }
  ]
 }
