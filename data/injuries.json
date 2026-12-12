@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-12T10:36:06.552036+00:00",
+ "generatedAt": "2026-12-12T14:39:08.428500+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -12043,6 +12043,17 @@
    "team": "Wake Forest",
    "pos": "TE",
    "note": "ACC availability report, Game Day (Dec 5)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "Leg",
+   "date": "2026-12-09",
+   "src": "Field Level Media",
+   "name": "Stephen Nnadozie",
+   "team": "Army",
+   "pos": "DB",
+   "note": "Leg · Field Level Media, Dec 9 · right leg injury vs Rice"
   }
  ]
 }
