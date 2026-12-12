@@ -4683,9 +4683,37 @@
      "log": "ARMY|5150297",
      "kind": "pass",
      "avg": 52.2,
-     "proj": null,
-     "v": "rank",
-     "at": "2026-12-11T14:47Z"
+     "proj": 94.1,
+     "v": "board",
+     "at": "2026-12-12T07:04Z",
+     "lad": {
+      "fd": [
+       [
+        59.5,
+        -114
+       ]
+      ]
+     }
+    },
+    "NAVY": {
+     "rk": 2,
+     "name": "Jackson Gutierrez",
+     "pos": "QB",
+     "opp": "ARMY",
+     "log": "NAVY|5220473",
+     "kind": "pass",
+     "avg": 111.8,
+     "proj": 120.6,
+     "v": "board",
+     "at": "2026-12-12T07:04Z",
+     "lad": {
+      "fd": [
+       [
+        85.5,
+        -114
+       ]
+      ]
+     }
     }
    }
   }
