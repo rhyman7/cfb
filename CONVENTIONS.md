@@ -135,8 +135,8 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   href="/site.css?v=…">` right after `style.css` (the site bar would add it anyway; the link stops
   the title showing unstyled for a moment, and its `?v=` is the one in `site-bar.js`);
   `<main id="app" class="wgb-page">`; first the title block (`wgb-title`: `wgb-eyebrow`
-  "Matchups · College", the page's `h1.wgb-h1` such as "College matchups, Week 13", one sentence in `wgb-lede`, and the
-  `wgb-how` link to How to Read Matchups); then **one controls row**,
+  "Stats · CFB" (Learn pages: "Learn · CFB"; Dec 12, 2026, the two-part site), the page's `h1.wgb-h1` such as "College matchups, Week 13", one sentence in `wgb-lede`; no "New here?"
+  link, since the bar's Learn tab holds How to read matchups (Ryan's call, Dec 12, 2026)); then **one controls row**,
   `<div id="pageControls" class="wgb-controls page-controls no-print">`, holding everything that
   used to sit in the top bar's third row or beside the title.
 - **No header row of its own on screen.** The page keeps its `<header class="topbar">` in the
@@ -704,3 +704,11 @@ of each page stays in it, and print is pixel-identical to before (checked agains
   defense, every team on one SRS line, a two-team picker for the rough point spread (from
   `data/data.json`), and the last section folded.
 
+## The two-part site (Dec 12, 2026)
+
+The site is split into Stats and Value Boards (rhyman7.github.io CONVENTIONS.md, "The two-part bar").
+This dashboard is on the Stats side: its pages' eyebrows read "Stats · CFB" ("Learn · CFB" on the
+explainers) and carry no "New here?" link. On This week's game cards the two sides of the +EDGE
+win-chance bar must be told apart: `egBars()` in `edge.js` gives the home side its other colour (or
+grey) when the two teams' bar colours are too close (`egClose`, RGB distance under 90). The cards'
+numbers are unchanged.
