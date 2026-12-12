@@ -107,7 +107,8 @@ function egGameCard(g) {
     strip = `<div class="eg-strip"><div class="eg-row"><span>+EDGE win chance</span><span><b>${escapeHtml(A.abbr)} ${egPct(aw, 0)}</b> · <b>${escapeHtml(H.abbr)} ${egPct(hw, 0)}</b></span></div>
       <div class="wgb-split" aria-hidden="true"><i style="width:${(aw * 100).toFixed(1)}%;background:var(--a)"></i><i style="flex:1;background:var(--h)"></i></div>
       <div class="eg-row"><span>${bg ? `+EDGE line <b>${escapeHtml(boardSpreadText(g, bg))}</b>` : ""}</span><span>${ln && ln.total != null ? `Total <b>${ln.total}</b>` : ""}</span></div></div>`;
-    strip = strip.replace("var(--a)", egBar(A.ck)).replace("var(--h)", egBar(H.ck));
+    const bars = egBars(A.ck, H.ck);
+    strip = strip.replace("var(--a)", bars[0]).replace("var(--h)", bars[1]);
   } else if (!started && ln && ln.total != null) {
     strip = `<div class="eg-strip"><div class="eg-row"><span>${bg ? `+EDGE line <b>${escapeHtml(boardSpreadText(g, bg))}</b>` : "Market line"}</span><span>Total <b>${ln.total}</b></span></div></div>`;
   }
@@ -122,6 +123,23 @@ function egGameCard(g) {
 }
 // A team's colour for a bar on navy: its readable ink, so a near-black primary shows.
 function egBar(key) { return teamColors(key).ink; }
+// The two sides of a win-chance bar must be told apart (Dec 12, 2026: HOU and WAS both came out dark
+// red). When the two inks are too close, the home side takes its other colour, made readable on the
+// card; if that is still close, a neutral grey.
+function egBars(akey, hkey) {
+  const a = egBar(akey);
+  let h = egBar(hkey);
+  if (egClose(a, h)) {
+    const pair = TEAM_COLORS[hkey] || [], other = pair[1] ? tcReadable(pair[1], TC_PANEL, 3, 1) : null;
+    h = other && !egClose(a, other) ? other : "#9ba3b8";
+  }
+  return [a, h];
+}
+function egClose(x, y) {
+  const rgb = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ""); const n = m ? parseInt(m[1], 16) : 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const p = rgb(x), q = rgb(y);
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 90;
+}
 
 /* ---------------- The matchup page ---------------- */
 const EG_SECTIONS = [["breakdown", "Overview"], ["eg-ovd", "Matchup"], ["eg-players", "Players"], ["eg-usage", "Usage"], ["eg-prices", "+EDGE prices"], ["eg-more", "More"]];
