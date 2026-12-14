@@ -4,14 +4,15 @@ Source: sportsdataverse/cfbfastR-cfb-data on GitHub (ESPN-derived game box
 scores, committed as parquet and refreshed several times a day). Everything is
 downloaded from raw.githubusercontent.com — no API key needed.
 
-Scope: all FBS teams, 2026 regular season (season_type 2), completed games.
+Scope: all FBS teams, 2026 regular season (season_type 2), completed games. The week strip also
+has the postseason (bowls and the playoff, season_type 3) as week 20; its games are not in the stats.
 Everything is rebuilt from scratch from the current season's files each run,
 with one exception: `lineOpen` on this week's games (the line at the week's
 first build) is carried over from the existing output file when it covers the
 same season and week, so the site can show how far the line has moved.
 
 Next to data.json the build also writes the files behind the site's week strip:
-    data/season.json      every regular-season week: game count, first/last game day, game ids
+    data/season.json      every week (regular season, then week 20 = postseason): game count, first/last game day, game ids
     data/epa.json         opponent-adjusted EPA ratings for the EPA page (scripts/epa_ratings.py),
                           written when play-by-play is available
     data/weeks/<N>.json   that week's games, in the same shape as data.json's weekGames.
@@ -281,13 +282,41 @@ def apply_qb_starters(games, starters, team_rows, notes):
     return used
 
 
+# Bowls and the College Football Playoff (ESPN season type 3, which ESPN numbers week 1) are all
+# filed as week 20, the number the value board uses for the postseason (fb-value-board's
+# cfbmodel.config.POSTSEASON_WEEK), so this site's week matches the board's feed. The site shows
+# week 20 as two tabs, Bowls and Playoff. Season stats stay regular season only.
+POSTSEASON_WEEK = 20
+PLAYOFF_NOTE = "College Football Playoff"
+PLAYOFF_ROUNDS = (("national championship", "National Championship"), ("semifinal", "Semifinal"),
+                  ("quarterfinal", "Quarterfinal"), ("first round", "First Round"))
+
+
+def in_scope(full):
+    """Regular-season and postseason games, the postseason moved to week 20."""
+    x = full[full["season_type"].isin([2, 3])].copy()
+    x.loc[x["season_type"] == 3, "week"] = POSTSEASON_WEEK
+    return x
+
+
+def postseason_round(r):
+    """None for a regular-season game; "Bowl", or the playoff round, for a postseason one."""
+    if int(r["season_type"]) != 3:
+        return None
+    note = r.get("notes_headline") if isinstance(r.get("notes_headline"), str) else ""
+    if note.startswith(PLAYOFF_NOTE):
+        low = note.lower()
+        return next((name for key, name in PLAYOFF_ROUNDS if key in low), "Playoff")
+    return "Bowl"
+
+
 def week_games(full, id_to_name, team_rows, poll, lines, qbs, week=None, records=None):
     """Games for the current week: the first regular-season week that still has
     an unplayed game (or the final week once everything is complete).
 
     With `week`, that week's games instead; `records` ({team name: "2-1"}) then replaces
     the current records, for a finished week shown as it stood."""
-    reg = full[full["season_type"] == 2].copy()
+    reg = in_scope(full)
     if reg.empty:
         return None, []
     if week is None:
@@ -299,6 +328,10 @@ def week_games(full, id_to_name, team_rows, poll, lines, qbs, week=None, records
         tid = int(r[f"{pfx}_id"])
         key = id_to_name.get(tid)
         rank = poll.get(tid)
+        if tid < 0:
+            # a playoff slot not filled yet (ESPN's "TBD", team id -1 or -2)
+            return {"name": "TBD", "key": None, "rank": None, "record": "", "conference": "", "score": None,
+                    "abbr": "TBD", "qb": None, "tbd": True}
         if key:
             rec = team_rows[key]["record"]
             record = f"{rec['w']}-{rec['l']}" + (f"-{rec['t']}" if rec["t"] else "")
@@ -341,6 +374,8 @@ def week_games(full, id_to_name, team_rows, poll, lines, qbs, week=None, records
             "city": ", ".join(x for x in [r.get("venue_address_city"), r.get("venue_address_state")] if isinstance(x, str)),
             "tv": tv if isinstance(tv, str) else "",
             "note": r.get("notes_headline") if isinstance(r.get("notes_headline"), str) else "",
+            # postseason only: "Bowl", or the playoff round ("First Round" ... "National Championship")
+            "round": postseason_round(r),
             "indoor": bool(r.get("venue_indoor")) if pd.notna(r.get("venue_indoor")) else None,
             # home team's spread: negative = home favored
             "spread": half(ln.get("spread")),
@@ -348,8 +383,9 @@ def week_games(full, id_to_name, team_rows, poll, lines, qbs, week=None, records
             "away": side(r, "away"),
             "home": side(r, "home"),
         })
-    # keep games involving at least one FBS team (the FBS schedule already does)
-    games = [x for x in games if x["away"]["key"] or x["home"]["key"]]
+    # keep games involving at least one FBS team (the FBS schedule already does), and every
+    # playoff game, even one whose teams aren't set yet
+    games = [x for x in games if x["away"]["key"] or x["home"]["key"] or (x["round"] not in (None, "Bowl"))]
     return week, games
 
 
@@ -762,7 +798,7 @@ def build(season, cache, prev_path=None):
     qbs = {int(t): str(d.iloc[-1]["athlete_name"]) for t, d in qb_src.groupby("team_id") if len(d)}
     ml = load("matchup_line", season, cache)
     lines = {int(r.game_id): {"spread": r.spread, "over_under": r.over_under}
-             for r in ml[ml["season_type"].astype(str).isin(["2", "regular"])].itertuples()}
+             for r in ml[ml["season_type"].astype(str).isin(["2", "regular", "3", "postseason"])].itertuples()}
     cur_week, games = week_games(full, id_to_name, team_rows, poll, lines, qbs)
     starters = load_qb_starters(season, cur_week, notes)
     if apply_qb_starters(games, starters, team_rows, notes):
@@ -809,8 +845,8 @@ def build(season, cache, prev_path=None):
             z = sh.get(int(r["log"].split("|", 1)[1]))
             if z:
                 r["cs"] = z["cs"]
-    # --- every regular-season week's games, for the week strip (written by write_weeks) ---
-    reg_weeks = sorted(int(w) for w in full.loc[full["season_type"] == 2, "week"].unique())
+    # --- every week's games (week 20 = the postseason), for the week strip (written by write_weeks) ---
+    reg_weeks = sorted(int(w) for w in in_scope(full)["week"].unique())
     weeks = {}
     for w in reg_weeks:
         if w == cur_week:

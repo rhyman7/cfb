@@ -51,9 +51,9 @@ async function initEpa() {
   CUR = Math.max(0, GAMES.findIndex(x => x.id === want));
 
   const epaTitle = document.getElementById("epaTitle");
-  if (epaTitle) epaTitle.textContent = `College EPA, Week ${SITE.week()}`;
+  if (epaTitle) epaTitle.textContent = `College EPA, ${epaWeekName(SITE.week())}`;
   document.getElementById("epaWeek").textContent =
-    `Week ${SITE.week()} · ratings through Week ${EPA.throughWeek}` + (EPA.week !== SITE.week() ? ` (built for Week ${EPA.week})` : "");
+    `${epaWeekName(SITE.week())} · ratings through Week ${EPA.throughWeek}` + (EPA.week !== SITE.week() ? ` (built for ${epaWeekName(EPA.week)})` : "");
   document.getElementById("epaFacts").innerHTML = [
     `<span><b>${EPA.playsUsed.toLocaleString()}</b> plays used of ${EPA.playsAll.toLocaleString()}</span>`,
     `<span><b>${EPA.gamesUsed}</b> games</span>`,
@@ -231,7 +231,7 @@ function choose(i) {
 // Print all: every game, one per landscape page, before the board and the ratings
 function drawPrintGames() {
   document.getElementById("epaPrintGames").innerHTML = GAMES.map(x =>
-    `<section class="ep-print-game"><div class="mh-week">Week ${SITE.week()} · EPA matchup</div>${gameBlock(x)}</section>`).join("");
+    `<section class="ep-print-game"><div class="mh-week">${epaWeekName(SITE.week())} · EPA matchup</div>${gameBlock(x)}</section>`).join("");
 }
 
 /* ---------- weekly board ---------- */
@@ -351,3 +351,6 @@ async function showEpaPdf(el) {
   el.title = `PDF built ${new Date(m.generatedAt).toLocaleString()}`;
   el.hidden = false;
 }
+
+// "Week 7", or "Bowls & Playoff" for the postseason (app.js weekName)
+function epaWeekName(w) { return typeof weekName === "function" ? weekName(w, null) : `Week ${w}`; }

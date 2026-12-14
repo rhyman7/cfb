@@ -519,9 +519,16 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   the season schedule CSV from `cfbfastR-cfb-raw` (upcoming games, AP ranks). The file list is
   `FILES` at the top of `scripts/build_data.py`. Lines: ESPN in the browser, the cfbfastR
   consensus line (rounded to the half point) in the weekly data.
-- **Scope:** every FBS team, the current season's **regular season only** (ESPN season type 2,
-  which includes conference championships and Army–Navy, excludes bowls and the CFP), completed
-  games only. Stats are built from scratch each run.
+- **Scope:** every FBS team. Stats: the current season's **regular season only** (ESPN season
+  type 2, which includes conference championships and Army–Navy, excludes bowls and the CFP),
+  completed games only. **Postseason** (Dec 14, 2026): bowls and the CFP (season type 3, ESPN
+  week 1) are on the schedule as **week 20**, the value board's postseason number, so the site's
+  week matches the board's feed. The site shows week 20 as two tabs, **Bowls** and **Playoff**
+  (`?set=playoff`; the Playoff tab groups games by round). Each game has `round` ("Bowl" or the
+  playoff round; null in the regular season). An unset playoff side is `{name: "TBD", tbd: true}`;
+  its matchup page shows only the header. Live scores and lines ask ESPN for season type 3, week 1.
+  Code: `POSTSEASON_WEEK`/`in_scope()` in `scripts/build_data.py`, `POST_WEEK`/`weekName()`/
+  `weekTabs()`/`renderPlayoff()` in `app.js`, `espnWeekQuery()` in `live.js`. Stats are built from scratch each run.
 - **Build:** `python scripts/build_data.py` from the repo root writes `data/data.json`,
   `data/epa.json` (via `scripts/epa_ratings.py`, when play-by-play downloads),
   `data/season.json` and the `data/weeks/<N>.json` that changed. `scripts/situational.py`

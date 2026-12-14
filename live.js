@@ -79,7 +79,7 @@ function setLiveNote(text) {
 function refreshLines(ids, onChange) {
   const wk = DATA.weekGames || [];
   if (wk.length && wk.every(g => g.completed)) return;   // a finished week keeps its closing line
-  espnJson(`scoreboard?groups=80&seasontype=2&week=${DATA.currentWeek}&limit=400`).then(sb => {
+  espnJson(`scoreboard?groups=80&${espnWeekQuery()}&limit=400`).then(sb => {
     let changed = false;
     (sb.events || []).forEach(ev => {
       const id = String(ev.id);
@@ -123,7 +123,7 @@ function startLiveWeek(games, rerender) {
       return;
     }
     try {
-      const sb = await espnJson(`scoreboard?groups=80&seasontype=2&week=${DATA.currentWeek}&limit=400`);
+      const sb = await espnJson(`scoreboard?groups=80&${espnWeekQuery()}&limit=400`);
       (sb.events || []).forEach(ev => {
         const id = String(ev.id);
         if (!ids.has(id)) return;
@@ -417,4 +417,10 @@ function pastBoxScore(espnId) {
     }).catch(err => { delete BOX_CACHE[espnId]; throw err; });
   }
   return BOX_CACHE[espnId];
+}
+
+// ESPN's scoreboard week: the regular season is season type 2 by week; the postseason (this site's
+// week 20, app.js POST_WEEK) is season type 3, where ESPN files every bowl and playoff game as week 1
+function espnWeekQuery() {
+  return DATA.currentWeek === 20 ? "seasontype=3&week=1" : `seasontype=2&week=${DATA.currentWeek}`;
 }

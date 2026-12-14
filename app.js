@@ -13,8 +13,21 @@ let INJ = null;         // data/injuries.json (Covers.com injury designations), 
 function weekMode() {
   return VIEW_WEEK == null || VIEW_WEEK === LIVE_WEEK ? "current" : VIEW_WEEK < LIVE_WEEK ? "past" : "upcoming";
 }
-function weekHref(week) {
-  return week === LIVE_WEEK ? "index.html" : `index.html?week=${week}`;
+function weekHref(week, set) {
+  const q = [week === LIVE_WEEK ? "" : `week=${week}`, week === POST_WEEK && set === "playoff" ? "set=playoff" : ""].filter(Boolean);
+  return "index.html" + (q.length ? "?" + q.join("&") : "");
+}
+// Week 20 is the postseason (scripts/build_data.py POSTSEASON_WEEK, the value board's number too).
+// The site shows it as two tabs: Bowls (?set absent) and Playoff (?set=playoff), the playoff
+// grouped by round. A game's `round` is "Bowl" or the playoff round; null in the regular season.
+const POST_WEEK = 20;
+function isPlayoff(g) { return !!(g && g.round && g.round !== "Bowl"); }
+function viewSet() { return new URLSearchParams(location.search).get("set") === "playoff" ? "playoff" : "bowls"; }
+function gameSet(g) { return isPlayoff(g) ? "playoff" : "bowls"; }
+// "Week 7", or for week 20 "Bowls" / "Playoff" (no set: "Bowls & Playoff")
+function weekName(w, set) {
+  if (w !== POST_WEEK) return `Week ${w}`;
+  return set === "playoff" ? "Playoff" : set === "bowls" ? "Bowls" : "Bowls & Playoff";
 }
 // The week a link asks for: ?week=N on the slate, or the week a matchup's game id belongs to.
 function wantedWeek() {
@@ -224,6 +237,17 @@ function injurySourceNote(t, all) {
   return `From the team's Covers.com injury page, checked ${escapeHtml(shortDate(INJ.checked[t.team]))}${all.some(e => e.src !== "Covers") ? ", plus news reports where noted" : ""}. Non-conference and most Group of Five games have no official report, so this is incomplete.`;
 }
 
+// One week's link on the strip, or for week 20 two: Bowls and Playoff. `sel` is the set shown
+// ("bowls" / "playoff") when this week is the one on screen, else null.
+function weekTabs(w, state, sel, dates, what) {
+  const tab = (set, label, pre) => {
+    const on = sel != null && (w.week !== POST_WEEK || sel === set);
+    return `<a href="${weekHref(w.week, set)}" class="wk ${state}${w.week === POST_WEEK ? " wk-post" : ""}${on ? " sel" : ""}"${on ? ' aria-current="page"' : ""} title="${escapeHtml(`${weekName(w.week, set)}${dates}: ${what}`)}">${pre ? `<span class="wk-pre">${pre}</span>` : ""}${label}</a>`;
+  };
+  if (w.week !== POST_WEEK) return tab(null, w.week, "Week ");
+  return tab("bowls", "Bowls") + tab("playoff", "Playoff");
+}
+
 // A page on the shared frame (a #pageControls row under its title; rhyman7.github.io's DESIGN.md)
 // has no header row of its own, so the week control is built into that row: on a computer a
 // stepper (previous week, a list of every week, next week), on a phone the week strip.
@@ -232,30 +256,37 @@ function initWeekPicker(host) {
   const page = document.body.dataset.page;
   const shown = page === "week" || page === "matchup" ? VIEW_WEEK : null;
   const cur = shown != null ? shown : LIVE_WEEK;
-  const weeks = SEASON.weeks.map(w => w.week);
+  // week 20 is two stops, Bowls then Playoff; a stop is "N" or "20p"
+  const shownSet = page === "matchup" ? gameSet((DATA.weekGames || []).find(g => g.id === new URLSearchParams(location.search).get("game"))) : viewSet();
+  const stops = [].concat(...SEASON.weeks.map(w => w.week === POST_WEEK ? [String(w.week), w.week + "p"] : [String(w.week)]));
+  const stopOf = (w, set) => w === POST_WEEK && set === "playoff" ? w + "p" : String(w);
+  const stopWeek = st => parseInt(st, 10), stopSet = st => (st.endsWith("p") ? "playoff" : "bowls");
+  const stopHref = st => weekHref(stopWeek(st), stopSet(st));
+  const stopName = st => weekName(stopWeek(st), stopSet(st));
+  const curStop = stopOf(cur, shownSet);
   const day = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const what = w => (w === LIVE_WEEK ? "this week" : w < LIVE_WEEK ? "final scores" : "schedule");
-  const at = weeks.indexOf(cur), prev = at > 0 ? weeks[at - 1] : null, next = at >= 0 && at < weeks.length - 1 ? weeks[at + 1] : null;
+  const at = stops.indexOf(curStop), prev = at > 0 ? stops[at - 1] : null, next = at >= 0 && at < stops.length - 1 ? stops[at + 1] : null;
   const arrow = d => `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"></path></svg>`;
-  const step = (w, label, d) => w == null
+  const step = (st, label, d) => st == null
     ? `<span class="wp-step off" aria-hidden="true">${arrow(d)}</span>`
-    : `<a class="wp-step" href="${weekHref(w)}" aria-label="${label} week, Week ${w}" title="Week ${w}: ${what(w)}">${arrow(d)}</a>`;
+    : `<a class="wp-step" href="${stopHref(st)}" aria-label="${label} week, ${stopName(st)}" title="${stopName(st)}: ${what(stopWeek(st))}">${arrow(d)}</a>`;
   const box = document.createElement("div");
   box.className = "weekbox no-print";
   box.innerHTML = `<div class="weekpick" role="group" aria-label="Week">${step(prev, "Previous", "M15 5l-7 7 7 7")}<select class="wp-sel" aria-label="Week">${
-    weeks.map(w => `<option value="${w}"${w === cur ? " selected" : ""}>Week ${w}${w === LIVE_WEEK ? " (now)" : ""}</option>`).join("")
+    stops.map(st => `<option value="${st}"${st === curStop ? " selected" : ""}>${stopName(st)}${stopWeek(st) === LIVE_WEEK ? " (now)" : ""}</option>`).join("")
   }</select>${step(next, "Next", "M9 5l7 7-7 7")}</div>` +
     `<div class="weeknav" role="navigation" aria-label="Weeks">` + SEASON.weeks.map(w => {
       const state = w.week === LIVE_WEEK ? "now" : w.week < LIVE_WEEK ? "past" : "next";
       const dates = w.from && w.to ? `, ${w.from === w.to ? day(w.from) : day(w.from) + " to " + day(w.to)}` : "";
-      return `<a href="${weekHref(w.week)}" class="wk ${state}${w.week === shown ? " sel" : ""}"${w.week === shown ? ' aria-current="page"' : ""} title="${escapeHtml(`Week ${w.week}${dates}: ${what(w.week)}`)}"><span class="wk-pre">Week </span>${w.week}</a>`;
+      return weekTabs(w, state, shown === w.week ? shownSet : null, dates, what(w.week));
     }).join("") + `</div>`;
   // where it goes: the page's own slot, else after the back link, else first in the row
   const slot = host.querySelector(":scope > .week-slot"), back = host.querySelector(":scope > .back-link");
   if (slot) slot.replaceWith(box); else if (back) back.insertAdjacentElement("afterend", box); else host.insertAdjacentElement("afterbegin", box);
   const sel = box.querySelector(".wp-sel");
-  sel.addEventListener("change", () => { location.href = weekHref(+sel.value); });
-  window.addEventListener("pageshow", () => { sel.value = String(cur); });   // back from another week: show this one again
+  sel.addEventListener("change", () => { location.href = stopHref(sel.value); });
+  window.addEventListener("pageshow", () => { sel.value = curStop; });   // back from another week: show this one again
   // the phone strip scrolls sideways and starts on the week in view
   const strip = box.querySelector(".weeknav"), focus = strip.querySelector(".sel") || strip.querySelector(".now");
   const fit = () => { if (focus && strip.clientWidth) strip.scrollLeft = focus.offsetLeft - strip.offsetLeft - (strip.clientWidth - focus.offsetWidth) / 2; };
@@ -278,11 +309,12 @@ function initWeekNav() {
   el.className = "weeknav no-print";
   el.setAttribute("role", "navigation");
   el.setAttribute("aria-label", "Weeks");
+  const shownSet = page === "matchup" ? gameSet((DATA.weekGames || []).find(g => g.id === new URLSearchParams(location.search).get("game"))) : viewSet();
   el.innerHTML = `<span class="wk-label">Week</span>` + SEASON.weeks.map(w => {
     const state = w.week === LIVE_WEEK ? "now" : w.week < LIVE_WEEK ? "past" : "next";
     const what = state === "now" ? "this week" : state === "past" ? "final scores" : "schedule";
     const dates = w.from && w.to ? `, ${w.from === w.to ? day(w.from) : day(w.from) + " to " + day(w.to)}` : "";
-    return `<a href="${weekHref(w.week)}" class="wk ${state}${w.week === shown ? " sel" : ""}"${w.week === shown ? ' aria-current="page"' : ""} title="${escapeHtml(`Week ${w.week}${dates}: ${what}`)}"><span class="wk-pre">Week </span>${w.week}</a>`;
+    return weekTabs(w, state, shown === w.week ? shownSet : null, dates, what);
   }).join("");
   // the strip and the search box travel together, so the last week stays beside the search
   const tools = document.createElement("div");
@@ -351,17 +383,20 @@ function rankTag(rank) {
 /* ---------------- Week slate (index.html) ---------------- */
 
 function initWeek() {
-  const games = DATA.weekGames || [];
+  const post = DATA.currentWeek === POST_WEEK, set = viewSet();
+  const games = (DATA.weekGames || []).filter(g => !post || gameSet(g) === set);
   const mode = weekMode(), count = `${games.length} game${games.length === 1 ? "" : "s"}`;
   document.getElementById("weekTitle").textContent =
-    DATA.currentWeek ? `College matchups, Week ${DATA.currentWeek}` : "College matchups, this week";
+    post ? (set === "playoff" ? "College Football Playoff" : "College bowl games")
+    : DATA.currentWeek ? `College matchups, Week ${DATA.currentWeek}` : "College matchups, this week";
+  if (post) document.title = `${set === "playoff" ? "College Football Playoff" : "College bowl games"} · +EDGE`;
   // index.html?week=N (week strip): a finished week's final scores, where each row opens
   // that game's box score, or a later week's schedule as plain rows
   document.getElementById("weekSub").textContent =
     mode === "past" ? `${count}, final scores. Pick a game for its box score.`
-    : mode === "upcoming" ? (games.length ? `${count} on the schedule. Full matchups open when Week ${DATA.currentWeek} is the current week.` : "")
-    : `${count}. Pick a game to see both teams' stats, injuries and the betting line. Stats run through Week ${DATA.throughWeek}.`;
-  if (mode !== "current") {
+    : mode === "upcoming" ? (games.length ? `${count} on the schedule. Full matchups open when ${post ? "the bowls are" : `Week ${DATA.currentWeek} is`} the current week.` : "")
+    : `${count}. Pick a game to see both teams' stats, injuries and the betting line. Stats run through Week ${DATA.throughWeek}${post ? " (regular season)" : ""}.`;
+  if (mode !== "current" && !post) {
     document.title = `College matchups, Week ${DATA.currentWeek} · +EDGE`;
   }
   if (!games.length) {
@@ -410,6 +445,7 @@ function renderWeek(games) {
   // live games get their own group at the top
   const groups = [];
   const live = shown.filter(g => (liveFor(g) || {}).state === "in");
+  if (shown.every(isPlayoff)) return renderPlayoff(shown, live, list);
   if (live.length) groups.push({ label: "Live now", live: true, games: live });
   // Thursday/Friday games are grouped by day; every other day is split by kickoff hour.
   const byLabel = new Map();
@@ -458,6 +494,35 @@ function renderWeek(games) {
       <h2 class="day-label">${grp.live ? '<span class="live-dot"></span>' : ""}${escapeHtml(grp.label)}${grp.games.length > 1 ? ` <span class="day-count">${grp.games.length} games</span>` : ""}</h2>
       <div class="eg-cards">${grp.games.map(g => egGameCard(g)).join("")}</div>
     </section>`).join("") + `</div><div class="eg-print-only">${rows}</div>`;
+    return;
+  }
+  list.innerHTML = rows;
+}
+
+// A postseason game's name: the bowl ("Union Home Mortgage Gasparilla Bowl") or the playoff game
+// ("College Football Playoff Quarterfinal at the Rose Bowl ...")
+function postName(g) { return g.note || (isPlayoff(g) ? `College Football Playoff ${g.round}` : "Bowl game"); }
+
+// The Playoff tab: one group per round in bracket order (games by kickoff inside it), live games
+// first. Rows and +EDGE cards as on any other slate.
+const PLAYOFF_ORDER = ["First Round", "Quarterfinal", "Semifinal", "National Championship", "Playoff"];
+function renderPlayoff(shown, live, list) {
+  const day = d => new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const groups = live.length ? [{ label: "Live now", live: true, games: live }] : [];
+  PLAYOFF_ORDER.forEach(r => {
+    const gs = shown.filter(g => g.round === r && !live.includes(g)).sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+    if (!gs.length) return;
+    const a = day(gs[0].start), b = day(gs[gs.length - 1].start);
+    groups.push({ label: `${r === "Quarterfinal" || r === "Semifinal" ? r + "s" : r} · ${a === b ? a : a + " to " + b}`, games: gs });
+  });
+  const head = grp => `<h2 class="day-label">${grp.live ? '<span class="live-dot"></span>' : ""}${escapeHtml(grp.label)}${grp.games.length > 1 ? ` <span class="day-count">${grp.games.length} games</span>` : ""}</h2>`;
+  const rows = `
+    <div class="board-cols" aria-hidden="true"><span>Away</span><span></span><span>Home</span><span>Spread</span><span>Total</span><span>Implied score</span><span>Where</span></div>`
+    + groups.map(grp => `<section class="day-group">${head(grp)}${grp.games.map(g => gameRow(g, grp)).join("")}</section>`).join("");
+  if (typeof EDGE !== "undefined" && EDGE && typeof egGameCard === "function") {
+    list.innerHTML = `<div class="eg-cards-wrap">` + groups.map(grp =>
+      `<section class="day-group">${head(grp)}<div class="eg-cards">${grp.games.map(g => egGameCard(g)).join("")}</div></section>`).join("")
+      + `</div><div class="eg-print-only">${rows}</div>`;
     return;
   }
   list.innerHTML = rows;
@@ -579,8 +644,9 @@ function initMatchup() {
   const mode = weekMode();
   if (mode !== "current") {
     const back = document.querySelector(".back-link");
-    back.href = weekHref(VIEW_WEEK);
-    back.textContent = `Week ${VIEW_WEEK} games`;
+    const bg = (DATA.weekGames || []).find(x => x.id === id);
+    back.href = weekHref(VIEW_WEEK, gameSet(bg));
+    back.textContent = `${weekName(VIEW_WEEK, gameSet(bg))} games`;
     document.getElementById("printBothBtn").hidden = true;   // printing is for this week's matchups
     document.body.classList.remove("mprint");
   }
@@ -592,10 +658,10 @@ function initMatchup() {
   }
 
   const tag = s => `${s.rank ? "#" + s.rank + " " : ""}${s.abbr || s.name}`;
-  document.title = `${tag(g.away)} ${g.neutral ? "vs" : "@"} ${tag(g.home)}${mode === "current" ? "" : ", Week " + VIEW_WEEK} · College · +EDGE`;
+  document.title = `${tag(g.away)} ${g.neutral ? "vs" : "@"} ${tag(g.home)}${mode === "current" ? "" : ", " + weekName(VIEW_WEEK, gameSet(g))} · College · +EDGE`;
   // the page title names the game by school (the header under it has the records and ranks)
   const pageTitle = document.getElementById("pageTitle");
-  if (pageTitle) pageTitle.textContent = `${g.away.name} ${g.neutral ? "vs" : "at"} ${g.home.name}, Week ${g.week || VIEW_WEEK}`;
+  if (pageTitle) pageTitle.textContent = `${g.away.name} ${g.neutral ? "vs" : "at"} ${g.home.name}, ${g.round ? postName(g) : "Week " + (g.week || VIEW_WEEK)}`;
 
   if (mode !== "current") {
     // another week (week strip): the game header, then the box score (finished) or a pointer
@@ -603,9 +669,18 @@ function initMatchup() {
     const team = s => (s.key ? DATA.teams[s.key] : null) || null;
     head.innerHTML = renderHero(g, team(g.away), team(g.home));
     document.getElementById("edges").innerHTML = mode === "past" ? ""
-      : `<div class="empty-note">The full matchup opens when Week ${VIEW_WEEK} is the current week.</div>`;
+      : `<div class="empty-note">The full matchup opens when ${VIEW_WEEK === POST_WEEK ? "the bowls are" : `Week ${VIEW_WEEK} is`} the current week.</div>`;
     teamCards.innerHTML = "";
     if (mode === "past" && typeof startLiveMatchup === "function") startLiveMatchup(g);
+    return;
+  }
+  if (g.away.tbd || g.home.tbd) {
+    // a playoff game whose teams aren't both set yet: the header and a note, no stats
+    const team = s => (s.key ? DATA.teams[s.key] : null) || null;
+    head.innerHTML = renderHero(g, team(g.away), team(g.home));
+    document.getElementById("edges").innerHTML =
+      `<div class="empty-note">The full matchup opens once both teams are set (the earlier round decides the TBD side). <a href="${weekHref(POST_WEEK, "playoff")}">See the playoff</a>.</div>`;
+    teamCards.innerHTML = "";
     return;
   }
 
@@ -660,7 +735,7 @@ async function initPrintAll() {
   const games = ids.length ? ids.map(id => all.find(g => g.id === id)).filter(Boolean) : all;
   const wrap = document.getElementById("printAll");
   const status = document.getElementById("printStatus");
-  document.title = `Week ${DATA.currentWeek} matchups (${games.length}) · CFB Matchups`;
+  document.title = `${weekName(DATA.currentWeek, null)} matchups (${games.length}) · CFB Matchups`;
 
   if (!games.length) {
     status.textContent = "No games to print.";
@@ -717,7 +792,7 @@ function renderHero(g, away, home) {
   const line = spreadText(g), total = heroTotalText(g), imp = impliedText(g), move = lineMoveText(g);
 
   return `
-  <div class="mh-week${g.note ? " has-note" : ""}">Week ${g.week}${g.note ? ", " + escapeHtml(g.note) : ""}</div>
+  <div class="mh-week${g.note ? " has-note" : ""}">${g.round ? escapeHtml(postName(g)) : `Week ${g.week}${g.note ? ", " + escapeHtml(g.note) : ""}`}</div>
   <div class="game-hero">
     ${heroTeam(g.away, away, g.neutral ? "Team 1" : "Away", final ? g.away.score : null, final ? g.home.score : null, "away")}
     <div class="hero-mid">
@@ -1673,7 +1748,7 @@ function oppContext(logKey, statKey, pos) {
   const team = teamOfLog(logKey);
   if (!team) return "";
   const g = weekGameFor(team.team);
-  if (!g) return `${escapeHtml(team.abbr)} has no game in Week ${LIVE_WEEK || DATA.currentWeek}.`;
+  if (!g) return `${escapeHtml(team.abbr)} has no game in ${weekName(LIVE_WEEK || DATA.currentWeek, null)}.`;
   const isAway = g.away.key === team.team;
   const oppSide = isAway ? g.home : g.away;
   const where = `${isAway && !g.neutral ? "@" : "vs"} ${escapeHtml(oppSide.abbr)}`;
@@ -1797,7 +1872,7 @@ function initPlayerSearch() {
 
 function initEdges() {
   const all = (DATA.weekGames || []).slice().sort((a, b) => new Date(a.start) - new Date(b.start) || a.id.localeCompare(b.id));
-  document.getElementById("edgesTitle").textContent = DATA.currentWeek ? `College weekly edges, Week ${DATA.currentWeek}` : "College weekly edges";
+  document.getElementById("edgesTitle").textContent = DATA.currentWeek ? `College weekly edges, ${weekName(DATA.currentWeek, null)}` : "College weekly edges";
   document.getElementById("edgesSub").textContent =
     `Every game's line, pace and matchup numbers on one board, then the players projected above their average. ${all.length} game${all.length === 1 ? "" : "s"}. Team stats through Week ${DATA.throughWeek}.`;
   const confSel = document.getElementById("confFilter"), ranked = document.getElementById("rankedOnly");
@@ -1907,7 +1982,7 @@ const PROP_BOARDS = [
 // up in testing; a raw "allowed" split overstates it (and in college it mostly reflects the
 // schedule), so it stays only as context. College props aren't priced, so there's no line here.
 function propBoards(games) {
-  if (!BOARD) return `<div class="empty-note">The value board's projections aren't available right now, so the prop tables are hidden. They come back once its feed for Week ${escapeHtml(String(LIVE_WEEK))} loads.</div>`;
+  if (!BOARD) return `<div class="empty-note">The value board's projections aren't available right now, so the prop tables are hidden. They come back once its feed for ${escapeHtml(weekName(LIVE_WEEK, null))} loads.</div>`;
   const opp = {};  // team name -> { t: opponent team, at }
   for (const g of games) {
     if (g.completed || !g.away.key || !g.home.key || !DATA.teams[g.away.key] || !DATA.teams[g.home.key]) continue;  // FBS vs FBS, not played yet

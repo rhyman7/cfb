@@ -119,7 +119,8 @@ ESPN team and player box scores. The Passing table's **Pass Yds / Comp** column 
 completion (`ypc`).
 
 **Week strip.** Just left of the search box, the top bar lists every regular-season
-week, right-aligned so the last week sits beside the search. The current week is
+week, then the postseason as two tabs, **Bowls** and **Playoff** (week 20 in the data; the
+Playoff tab groups its games by round), right-aligned so the last week sits beside the search. The current week is
 outlined and the week on screen is filled in. A finished week (`index.html?week=N`)
 shows that week's games with final scores, and each team's record and AP rank going
 into it; a row opens `matchup.html?game=<id>` with the game header and the full box
@@ -229,15 +230,17 @@ the day's high for games with no kickoff time yet. Indoor stadiums show
 "Indoors". Forecasts only reach 16 days out, and if either service is down
 the card simply leaves that part out.
 
-The "current week" is the first regular-season week that still has an
-unplayed game, so after Monday's rebuild the slate shows the coming week.
+The "current week" is the first week that still has an unplayed game
+(week 20, the postseason, once the regular season is over), so after Monday's rebuild the slate shows the coming week.
 AP ranks come from ESPN's schedule (each team's current poll rank on its
 next game, so teams on a bye are covered).
 
 ## Scope
 
 - All FBS teams (138 in 2026)
-- 2026 **regular season** only (bowls/CFP excluded), completed games only
+- Stats: 2026 **regular season** only (bowls/CFP excluded), completed games only.
+  The schedule also has the postseason (bowls and the CFP) as week 20, shown as the
+  Bowls and Playoff tabs; their results don't feed the stats
 
 ## Data source
 
