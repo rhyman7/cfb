@@ -1,10 +1,10 @@
 {
  "season": 2026,
- "week": 15,
+ "week": 20,
  "league": "cfb",
- "title": "CFB Week 15 Matchup Report",
- "dataGeneratedAt": "2026-12-11T14:46:03.312765+00:00",
- "generatedAt": "2026-12-13T07:33:45Z",
+ "title": "CFB Week 20 Matchup Report",
+ "dataGeneratedAt": "2026-12-14T15:34:05.860690+00:00",
+ "generatedAt": "2026-12-14T15:44:55Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,27 +19,28 @@
  ],
  "slate": {
   "best": [
-   3,
-   4,
-   5,
-   6
+   49,
+   50,
+   51,
+   52,
+   53
   ],
   "td": [
-   7,
-   8,
-   9,
-   10
+   54,
+   55,
+   56,
+   57
   ],
   "floors": [
-   11,
-   12
+   58,
+   59
   ]
  },
  "games": [
   {
-   "id": "401862844",
-   "label": "NAVY vs ARMY",
-   "file": "CFB_Week15_NAVY-ARMY_packet",
+   "id": "401874403",
+   "label": "KENN vs TLSA",
+   "file": "CFB_Week20_KENN-TLSA_packet",
    "pages": {
     "report": [
      2
@@ -50,9 +51,955 @@
     ],
     "epa": [
      0
+    ],
+    "value": [
+     0
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874404",
+   "label": "BUFF vs UNT",
+   "file": "CFB_Week20_BUFF-UNT_packet",
+   "pages": {
+    "report": [
+     3
+    ],
+    "matchup": [
+     2,
+     3
+    ],
+    "epa": [
+     1
+    ],
+    "value": [
+     1
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401932016",
+   "label": "USA vs FRES",
+   "file": "CFB_Week20_USA-FRES_packet",
+   "pages": {
+    "report": [
+     4
+    ],
+    "matchup": [
+     4,
+     5
+    ],
+    "epa": [
+     2
+    ],
+    "value": [
+     2
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874405",
+   "label": "CONN @ FAU",
+   "file": "CFB_Week20_CONN-FAU_packet",
+   "pages": {
+    "report": [
+     5
+    ],
+    "matchup": [
+     6,
+     7
+    ],
+    "epa": [
+     3
+    ],
+    "value": [
+     3
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874406",
+   "label": "CIN vs ALA",
+   "file": "CFB_Week20_CIN-ALA_packet",
+   "pages": {
+    "report": [
+     6
+    ],
+    "matchup": [
+     8,
+     9
+    ],
+    "epa": [
+     4
+    ],
+    "value": [
+     4
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874295",
+   "label": "IU @ BYU",
+   "file": "CFB_Week20_IU-BYU_packet",
+   "pages": {
+    "report": [
+     7
+    ],
+    "matchup": [
+     10,
+     11
+    ],
+    "epa": [
+     5
+    ],
+    "value": [
+     5
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874296",
+   "label": "IOWA @ TENN",
+   "file": "CFB_Week20_IOWA-TENN_packet",
+   "pages": {
+    "report": [
+     8
+    ],
+    "matchup": [
+     12,
+     13
+    ],
+    "epa": [
+     6
+    ],
+    "value": [
+     6
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874297",
+   "label": "BOIS @ TEX",
+   "file": "CFB_Week20_BOIS-TEX_packet",
+   "pages": {
+    "report": [
+     9
+    ],
+    "matchup": [
+     14,
+     15
+    ],
+    "epa": [
+     7
+    ],
+    "value": [
+     7
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874298",
+   "label": "TTU @ MIA",
+   "file": "CFB_Week20_TTU-MIA_packet",
+   "pages": {
+    "report": [
+     10
+    ],
+    "matchup": [
+     16,
+     17
+    ],
+    "epa": [
+     8
+    ],
+    "value": [
+     8
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874407",
+   "label": "APP vs MTSU",
+   "file": "CFB_Week20_APP-MTSU_packet",
+   "pages": {
+    "report": [
+     11
+    ],
+    "matchup": [
+     18,
+     19
+    ],
+    "epa": [
+     9
+    ],
+    "value": [
+     9
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874408",
+   "label": "WMU vs TXST",
+   "file": "CFB_Week20_WMU-TXST_packet",
+   "pages": {
+    "report": [
+     12
+    ],
+    "matchup": [
+     20,
+     21
+    ],
+    "epa": [
+     10
+    ],
+    "value": [
+     10
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874409",
+   "label": "DEL vs M-OH",
+   "file": "CFB_Week20_DEL-M-OH_packet",
+   "pages": {
+    "report": [
+     13
+    ],
+    "matchup": [
+     22,
+     23
+    ],
+    "epa": [
+     11
+    ],
+    "value": [
+     11
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874410",
+   "label": "TOL vs GASO",
+   "file": "CFB_Week20_TOL-GASO_packet",
+   "pages": {
+    "report": [
+     14
+    ],
+    "matchup": [
+     24,
+     25
+    ],
+    "epa": [
+     12
+    ],
+    "value": [
+     12
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874411",
+   "label": "ASU vs WASH",
+   "file": "CFB_Week20_ASU-WASH_packet",
+   "pages": {
+    "report": [
+     15
+    ],
+    "matchup": [
+     26,
+     27
+    ],
+    "epa": [
+     13
+    ],
+    "value": [
+     13
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874412",
+   "label": "UL vs JVST",
+   "file": "CFB_Week20_UL-JVST_packet",
+   "pages": {
+    "report": [
+     16
+    ],
+    "matchup": [
+     28,
+     29
+    ],
+    "epa": [
+     14
+    ],
+    "value": [
+     14
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874413",
+   "label": "UTSA vs AFA",
+   "file": "CFB_Week20_UTSA-AFA_packet",
+   "pages": {
+    "report": [
+     17
+    ],
+    "matchup": [
+     30,
+     31
+    ],
+    "epa": [
+     15
+    ],
+    "value": [
+     15
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401915245",
+   "label": "STAN vs ORST",
+   "file": "CFB_Week20_STAN-ORST_packet",
+   "pages": {
+    "report": [
+     18
+    ],
+    "matchup": [
+     32,
+     33
+    ],
+    "epa": [
+     16
+    ],
+    "value": [
+     16
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874414",
+   "label": "LIB vs UNM",
+   "file": "CFB_Week20_LIB-UNM_packet",
+   "pages": {
+    "report": [
+     19
+    ],
+    "matchup": [
+     34,
+     35
+    ],
+    "epa": [
+     17
+    ],
+    "value": [
+     17
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874415",
+   "label": "WYO vs TULN",
+   "file": "CFB_Week20_WYO-TULN_packet",
+   "pages": {
+    "report": [
+     20
+    ],
+    "matchup": [
+     36,
+     37
+    ],
+    "epa": [
+     18
+    ],
+    "value": [
+     18
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874416",
+   "label": "SDSU vs UNLV",
+   "file": "CFB_Week20_SDSU-UNLV_packet",
+   "pages": {
+    "report": [
+     21
+    ],
+    "matchup": [
+     38,
+     39
+    ],
+    "epa": [
+     19
+    ],
+    "value": [
+     19
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874417",
+   "label": "UVA vs NU",
+   "file": "CFB_Week20_UVA-NU_packet",
+   "pages": {
+    "report": [
+     22
+    ],
+    "matchup": [
+     40,
+     41
+    ],
+    "epa": [
+     20
+    ],
+    "value": [
+     20
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874418",
+   "label": "JMU vs PITT",
+   "file": "CFB_Week20_JMU-PITT_packet",
+   "pages": {
+    "report": [
+     23
+    ],
+    "matchup": [
+     42,
+     43
+    ],
+    "epa": [
+     21
+    ],
+    "value": [
+     21
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874419",
+   "label": "ILL vs UNC",
+   "file": "CFB_Week20_ILL-UNC_packet",
+   "pages": {
+    "report": [
+     24
+    ],
+    "matchup": [
+     44,
+     45
+    ],
+    "epa": [
+     22
+    ],
+    "value": [
+     22
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874420",
+   "label": "MRSH vs CMU",
+   "file": "CFB_Week20_MRSH-CMU_packet",
+   "pages": {
+    "report": [
+     25
+    ],
+    "matchup": [
+     46,
+     47
+    ],
+    "epa": [
+     23
+    ],
+    "value": [
+     23
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874422",
+   "label": "MINN vs UCF",
+   "file": "CFB_Week20_MINN-UCF_packet",
+   "pages": {
+    "report": [
+     26
+    ],
+    "matchup": [
+     48,
+     49
+    ],
+    "epa": [
+     24
+    ],
+    "value": [
+     24
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874423",
+   "label": "ARMY vs VT",
+   "file": "CFB_Week20_ARMY-VT_packet",
+   "pages": {
+    "report": [
+     27
+    ],
+    "matchup": [
+     50,
+     51
+    ],
+    "epa": [
+     25
+    ],
+    "value": [
+     25
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401915453",
+   "label": "DUKE vs ARIZ",
+   "file": "CFB_Week20_DUKE-ARIZ_packet",
+   "pages": {
+    "report": [
+     28
+    ],
+    "matchup": [
+     52,
+     53
+    ],
+    "epa": [
+     26
+    ],
+    "value": [
+     26
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874424",
+   "label": "ECU vs SC",
+   "file": "CFB_Week20_ECU-SC_packet",
+   "pages": {
+    "report": [
+     29
+    ],
+    "matchup": [
+     54,
+     55
+    ],
+    "epa": [
+     27
+    ],
+    "value": [
+     27
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874425",
+   "label": "OKST vs CLEM",
+   "file": "CFB_Week20_OKST-CLEM_packet",
+   "pages": {
+    "report": [
+     30
+    ],
+    "matchup": [
+     56,
+     57
+    ],
+    "epa": [
+     28
+    ],
+    "value": [
+     28
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874426",
+   "label": "HOU vs ORE",
+   "file": "CFB_Week20_HOU-ORE_packet",
+   "pages": {
+    "report": [
+     31
+    ],
+    "matchup": [
+     58,
+     59
+    ],
+    "epa": [
+     29
+    ],
+    "value": [
+     29
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874427",
+   "label": "LOU vs AUB",
+   "file": "CFB_Week20_LOU-AUB_packet",
+   "pages": {
+    "report": [
+     32
+    ],
+    "matchup": [
+     60,
+     61
+    ],
+    "epa": [
+     30
+    ],
+    "value": [
+     30
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874428",
+   "label": "PSU vs UK",
+   "file": "CFB_Week20_PSU-UK_packet",
+   "pages": {
+    "report": [
+     33
+    ],
+    "matchup": [
+     62,
+     63
+    ],
+    "epa": [
+     31
+    ],
+    "value": [
+     31
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874299",
+   "label": "TBD vs UTAH",
+   "file": "CFB_Week20_TBD-UTAH_packet",
+   "pages": {
+    "report": [
+     34
+    ],
+    "matchup": [
+     64,
+     65
     ]
    },
    "missing": [
+    "EPA",
+    "Value board"
+   ]
+  },
+  {
+   "id": "401874429",
+   "label": "FLA vs NEB",
+   "file": "CFB_Week20_FLA-NEB_packet",
+   "pages": {
+    "report": [
+     35
+    ],
+    "matchup": [
+     66,
+     67
+    ],
+    "epa": [
+     32
+    ],
+    "value": [
+     32
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874396",
+   "label": "SMU vs UCLA",
+   "file": "CFB_Week20_SMU-UCLA_packet",
+   "pages": {
+    "report": [
+     36
+    ],
+    "matchup": [
+     68,
+     69
+    ],
+    "epa": [
+     33
+    ],
+    "value": [
+     33
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874430",
+   "label": "USC vs MISS",
+   "file": "CFB_Week20_USC-MISS_packet",
+   "pages": {
+    "report": [
+     37
+    ],
+    "matchup": [
+     70,
+     71
+    ],
+    "epa": [
+     34
+    ],
+    "value": [
+     34
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874431",
+   "label": "BAY vs MIZ",
+   "file": "CFB_Week20_BAY-MIZ_packet",
+   "pages": {
+    "report": [
+     38
+    ],
+    "matchup": [
+     72,
+     73
+    ],
+    "epa": [
+     35
+    ],
+    "value": [
+     35
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874320",
+   "label": "TBD vs ND",
+   "file": "CFB_Week20_TBD-ND_packet",
+   "pages": {
+    "report": [
+     39
+    ],
+    "matchup": [
+     74,
+     75
+    ]
+   },
+   "missing": [
+    "EPA",
+    "Value board"
+   ]
+  },
+  {
+   "id": "401874342",
+   "label": "TBD vs UGA",
+   "file": "CFB_Week20_TBD-UGA_packet",
+   "pages": {
+    "report": [
+     40
+    ],
+    "matchup": [
+     76,
+     77
+    ]
+   },
+   "missing": [
+    "EPA",
+    "Value board"
+   ]
+  },
+  {
+   "id": "401874321",
+   "label": "TBD vs WAKE",
+   "file": "CFB_Week20_TBD-WAKE_packet",
+   "pages": {
+    "report": [
+     41
+    ],
+    "matchup": [
+     78,
+     79
+    ]
+   },
+   "missing": [
+    "EPA",
+    "Value board"
+   ]
+  },
+  {
+   "id": "401874432",
+   "label": "OU vs WIS",
+   "file": "CFB_Week20_OU-WIS_packet",
+   "pages": {
+    "report": [
+     42
+    ],
+    "matchup": [
+     80,
+     81
+    ],
+    "epa": [
+     36
+    ],
+    "value": [
+     36
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874433",
+   "label": "MEM vs LT",
+   "file": "CFB_Week20_MEM-LT_packet",
+   "pages": {
+    "report": [
+     43
+    ],
+    "matchup": [
+     82,
+     83
+    ],
+    "epa": [
+     37
+    ],
+    "value": [
+     37
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401923399",
+   "label": "OHIO vs NDSU",
+   "file": "CFB_Week20_OHIO-NDSU_packet",
+   "pages": {
+    "report": [
+     44
+    ],
+    "matchup": [
+     84,
+     85
+    ],
+    "epa": [
+     38
+    ],
+    "value": [
+     38
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874395",
+   "label": "ISU vs LSU",
+   "file": "CFB_Week20_ISU-LSU_packet",
+   "pages": {
+    "report": [
+     45
+    ],
+    "matchup": [
+     86,
+     87
+    ],
+    "epa": [
+     39
+    ],
+    "value": [
+     39
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874300",
+   "label": "TBD vs TBD",
+   "file": "CFB_Week20_TBD-TBD_packet",
+   "pages": {
+    "report": [
+     46
+    ],
+    "matchup": [
+     88,
+     89
+    ]
+   },
+   "missing": [
+    "EPA",
+    "Value board"
+   ]
+  },
+  {
+   "id": "401874301",
+   "label": "TBD vs TBD",
+   "file": "CFB_Week20_TBD-TBD_packet",
+   "pages": {
+    "report": [
+     47
+    ],
+    "matchup": [
+     90,
+     91
+    ]
+   },
+   "missing": [
+    "EPA",
+    "Value board"
+   ]
+  },
+  {
+   "id": "401874322",
+   "label": "TBD vs TBD",
+   "file": "CFB_Week20_TBD-TBD_packet",
+   "pages": {
+    "report": [
+     48
+    ],
+    "matchup": [
+     92,
+     93
+    ]
+   },
+   "missing": [
+    "EPA",
     "Value board"
    ]
   }
