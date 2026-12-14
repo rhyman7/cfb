@@ -616,7 +616,9 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   changes page code; data-only commits don't start it. A red run on a pull request means don't
   merge. If a page is added, renamed or removed, or an element it checks is renamed, update
   `smoke.json` in the same change. The counts are set for the season; out of season, lower any
-  that an empty schedule would trip. `scripts/smoke.py` is the same file in rhyman7/nfl,
+  that an empty schedule would trip. The Weekly Edges prop tables pass with 1 row or their
+  "feed isn't available" note (Dec 14, 2026): late in a week the value board's feed holds only
+  the players still to play, and a playoff week has few games. `scripts/smoke.py` is the same file in rhyman7/nfl,
   rhyman7/cfb, rhyman7/fb-value-board and rhyman7.github.io: change it in all four.
 - Serve the repo root locally (`python -m http.server 8000`) and load the pages you touched at
   desktop and phone widths with no console errors. ESPN and Open-Meteo may be unreachable in a
