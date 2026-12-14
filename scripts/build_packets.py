@@ -95,6 +95,12 @@ def main():
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
     report_html, ids, title = build_report.build(ROOT, tmp, a.font_css, vb=a.value_board)
+    if not ids:
+        # no games left on the slate (the regular season is over; bowls and the CFP are out of the
+        # dashboard's scope): keep the last packets as they are instead of failing
+        print(f"No unplayed games for week {week}; game packets left as they are")
+        shutil.rmtree(tmp, ignore_errors=True)
+        return
     pages = {gid: {} for gid in ids}
     slate = {}   # report.pdf pages of the whole-slate rankings: "best", "td", "floors" and "bye"
 
