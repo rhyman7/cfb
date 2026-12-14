@@ -42,6 +42,18 @@ FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fami
 
 
 # ---------------------------------------------------------------- formatting
+# NFL playoff weeks (19-22) and the college postseason (20) by name, as the sites show them
+NFL_ROUNDS = {19: "Wild Card", 20: "Divisional", 21: "Conference", 22: "Super Bowl"}
+
+
+def week_label(league, week):
+    if league == "nfl" and week in NFL_ROUNDS:
+        return NFL_ROUNDS[week]
+    if league == "cfb" and week == 20:
+        return "Bowls & Playoff"
+    return f"Week {week}"
+
+
 def num(x):
     return f"{x:.2f}".rstrip("0").rstrip(".")
 
@@ -1228,7 +1240,7 @@ def bye_page(d, D, games, COL, league_name):
         or '<tr><td></td><td colspan="5" class="dimc">No post-bye games yet this season.</td></tr>'
     season = d.get("season", "")
     return f'''<section class="tdsec" id="bye">
-  <div class="kicker">{league_name} Week {D.week} · {season}</div>
+  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {season}</div>
   <h1 class="h1s">Coming Off a Bye</h1>
   <p class="lede">How teams do in their first game after a bye week, straight up and against the spread: this season so far, the last 10 seasons and since {B["since"]}. Regular season only, against nflverse closing lines. Information, not a bet.</p>
   <div class="bygrid"><div>
@@ -1294,7 +1306,7 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
     L = D.league.upper()
     games = D.games
     NG = len(games)
-    title_txt = f"{L} Week {D.week} Matchup Report"
+    title_txt = f"{L} {week_label(D.league, D.week)} Matchup Report"
 
     def vs(g):
         return "vs" if g["neutral"] else "@"
@@ -1449,7 +1461,7 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
     league_name = "College football" if L == "CFB" else "NFL"
     half = TDN // 2 if L == "CFB" else TDN
     td_html = f'''<section class="tdsec" id="td">
-  <div class="kicker">{league_name} Week {D.week} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
   <h1 class="h1s">Most Likely to Score a TD</h1>
   <p class="lede">{f"The {TDN} likeliest rushing or receiving TD scorers across all {NG} games, by the value board's anytime-TD chance (passing TDs don't count). Each game page lists its top three under Touchdown watch." if R.F is not None else f'The {TDN} players with the best chance of a rushing or receiving touchdown, ranked across all {NG} games. Passing TDs do not count for quarterbacks. Each game page lists its own top three under "Touchdown watch".'}</p>
   {td_table(alltd[:half], 1)}
@@ -1463,7 +1475,7 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
         "so this list is ranked by how soft the opposing defense is. That version has little record of finding players who beat their average "
         f"(about 44% against {BEST_BAR}% for other regulars); the value board version runs about 56%.</p>")
     best_html = f'''<section class="tdsec" id="best">
-  <div class="kicker">{league_name} Week {D.week} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
   <h1 class="h1s">Best Overall Matchups</h1>
   <p class="lede">The strongest good spots across all {NG} games, ranked by production times {"how far the value board projects him above his season average" if R.F is not None else "how soft the opposing defense is at his position"}. One player per team, and only players who have played nearly every game.{" Under each player is his ladder at DraftKings and FanDuel: the main line, then the next three rungs down, with the price on the over." if any_lad else ""}</p>
   {fb_note}
@@ -1479,7 +1491,7 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
         return (f'<div class="flcol"><h3 class="flh">{E(head)}</h3><table class="tdt flt"><thead><tr><th></th><th>Player</th><th>Team</th>'
                 f'<th class="r">Floor</th><th class="r">Games</th></tr></thead><tbody>{body}</tbody></table></div>')
     floors_html = (f'''<section class="tdsec flsec" id="floors">
-  <div class="kicker">{league_name} Week {D.week} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
   <h1 class="h1s">Highest Floors</h1>
   <p class="lede">The {FLOOR_N} highest every-game floors at each position across this week's games, from the value board: the yards he has reached in every game he has played this season (current team only, a quarterback's starts only, injury-shortened games left out; 3+ games). Players the board has ruled out are left out. Games: how many games the floor covers. Information, not a bet.</p>
   <div class="flgrid">{"".join(floor_table(*x) for x in FLOOR_LISTS[:3])}</div>
@@ -1526,9 +1538,9 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
 {font_css or FONT_LINK}
 <style>{css}</style></head><body>
 <header class="cover">
-  <div class="kicker">{league_name} Week {D.week} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
   <h1>{E(title_txt)}</h1>
-  <p class="lede">Who is set up for a good game, and who is not, in all {NG} games of Week {D.week}{", from " + rng if rng else ""}. After the game pages come {"three rankings" if floors else "two rankings"} across the whole slate: the best overall matchups, the players most likely to score a touchdown{" and the highest every-game floors at each position" if floors else ""}{", then how teams coming off a bye week have done" if bye_html else ""}.</p>
+  <p class="lede">Who is set up for a good game, and who is not, in all {NG} games of {week_label(D.league, D.week)}{", from " + rng if rng else ""}. After the game pages come {"three rankings" if floors else "two rankings"} across the whole slate: the best overall matchups, the players most likely to score a touchdown{" and the highest every-game floors at each position" if floors else ""}{", then how teams coming off a bye week have done" if bye_html else ""}.</p>
   <div class="notes"><h2>How to read this</h2><ul>
     <li><b>Method.</b> Each player's per-game production is compared with how the opposing defense ranks against his position (backs, receivers, tight ends) and against the pass. Ranks are out of {D.NT}; #1 is the stingiest defense.</li>
     <li><b>Source.</b> Every number comes from the {L} dashboard ({site}), with stats through Week {D.through}{f" and lines as of {gen.strftime('%b')} {gen.day}" if gen else ""}. The report is built automatically after each data update.</li>

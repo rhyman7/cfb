@@ -528,7 +528,9 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   playoff round; null in the regular season). An unset playoff side is `{name: "TBD", tbd: true}`;
   its matchup page shows only the header. Live scores and lines ask ESPN for season type 3, week 1.
   Code: `POSTSEASON_WEEK`/`in_scope()` in `scripts/build_data.py`, `POST_WEEK`/`weekName()`/
-  `weekTabs()`/`renderPlayoff()` in `app.js`, `espnWeekQuery()` in `live.js`. Stats are built from scratch each run.
+  `weekTabs()`/`renderPlayoff()` in `app.js`, `espnWeekQuery()` in `live.js`.
+  The Weekly Matchup Report names week 20 "Bowls & Playoff" (`week_label()` in
+  `scripts/build_report.py`, the same file as the nfl repo's). Stats are built from scratch each run.
 - **Build:** `python scripts/build_data.py` from the repo root writes `data/data.json`,
   `data/epa.json` (via `scripts/epa_ratings.py`, when play-by-play downloads),
   `data/season.json` and the `data/weeks/<N>.json` that changed. `scripts/situational.py`
