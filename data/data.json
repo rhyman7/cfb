@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T14:37:08.416432+00:00",
+ "generatedAt": "2026-12-15T14:45:28.598862+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76067,7 +76067,7 @@
     "conference": "American",
     "score": null,
     "abbr": "TLSA",
-    "qb": "Baylor Hayes"
+    "qb": "Dexter Williams II"
    },
    "lineOpen": {
     "spread": null,
@@ -77113,7 +77113,7 @@
     "conference": "Big Ten",
     "score": null,
     "abbr": "MINN",
-    "qb": "Drake Lindsey"
+    "qb": "Max Shikenjanski"
    },
    "home": {
     "name": "UCF",
@@ -77289,7 +77289,7 @@
     "conference": "Big 12",
     "score": null,
     "abbr": "OKST",
-    "qb": "Drew Mestemaker"
+    "qb": "Broderick Vehrs"
    },
    "home": {
     "name": "Clemson",
@@ -77642,7 +77642,7 @@
     "conference": "Big 12",
     "score": null,
     "abbr": "BAY",
-    "qb": "DJ Lagway"
+    "qb": "Nate Bennett"
    },
    "home": {
     "name": "Missouri",
@@ -77652,7 +77652,7 @@
     "conference": "SEC",
     "score": null,
     "abbr": "MIZ",
-    "qb": "Austin Simmons"
+    "qb": "Matt Zollers"
    },
    "lineOpen": {
     "spread": null,
@@ -80058,7 +80058,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "overrides/qb_starters.json is for Week 15, not Week 20: not applied",
+  "starting QBs for 84 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 4 of 47 Week 20 games from the week's first build"
  ],
  "leagueAverage": {
