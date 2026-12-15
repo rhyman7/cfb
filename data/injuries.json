@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-15T14:44:47.210795+00:00",
+ "generatedAt": "2026-12-15T14:47:20.394700+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [
   "Air Force",
@@ -545,6 +545,18 @@
    "stale": true,
    "playedSince": 14,
    "player": "Terrance Shelton Jr."
+  },
+  "BUFF|5151369": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "Ankle",
+   "date": "2026-12-14",
+   "src": "SportsBettingDime opt-out tracker",
+   "name": "Messiah Burch",
+   "team": "Buffalo",
+   "pos": "RB",
+   "note": "Ankle · SportsBettingDime opt-out tracker, Dec 14 · bowl/CFP availability tracker, Dec 14",
+   "player": "Messiah Burch"
   },
   "BUFF|5328086": {
    "s": "O",
@@ -1101,6 +1113,18 @@
    "stale": true,
    "playedSince": 13,
    "player": "Hank Brown"
+  },
+  "IOWA|5093886": {
+   "s": "O",
+   "status": "Out",
+   "injury": "Upper body (season)",
+   "date": "2026-12-14",
+   "src": "SportsBettingDime opt-out tracker",
+   "name": "Kamari Moulton",
+   "team": "Iowa",
+   "pos": "RB",
+   "note": "Upper body (season) · SportsBettingDime opt-out tracker, Dec 14 · bowl/CFP availability tracker, Dec 14",
+   "player": "Kamari Moulton"
   },
   "IOWA|5155048": {
    "s": "Q",
@@ -2059,17 +2083,15 @@
    "player": "Peter Clarke"
   },
   "TEX|4871053": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-19",
-   "src": "Covers",
-   "name": "H. Smothers",
+   "s": "O",
+   "status": "Out",
+   "injury": "Knee",
+   "date": "2026-12-14",
+   "src": "SportsBettingDime opt-out tracker",
+   "name": "Hollywood Smothers",
    "team": "Texas",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Oct 19",
-   "stale": true,
-   "playedSince": 9,
+   "note": "Knee · SportsBettingDime opt-out tracker, Dec 14 · bowl/CFP availability tracker, Dec 14",
    "player": "Hollywood Smothers"
   },
   "TLSA|5223788": {
@@ -2282,6 +2304,18 @@
    "note": "Undisclosed · Covers, Oct 2 · out for an undetermined time",
    "player": "Troy Omeire"
   },
+  "UNT|4801307": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "Game-time decision",
+   "date": "2026-12-14",
+   "src": "SportsBettingDime opt-out tracker",
+   "name": "Tayven Jackson",
+   "team": "North Texas",
+   "pos": "QB",
+   "note": "Game-time decision · SportsBettingDime opt-out tracker, Dec 14 · bowl/CFP availability tracker, Dec 14",
+   "player": "Tayven Jackson"
+  },
   "UNT|5159360": {
    "s": "Q",
    "status": "Questionable",
@@ -2295,6 +2329,18 @@
    "stale": true,
    "playedSince": 14,
    "player": "James Tyre"
+  },
+  "UNT|5215310": {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-14",
+   "src": "SportsBettingDime opt-out tracker",
+   "name": "Chaston Ditta",
+   "team": "North Texas",
+   "pos": "QB",
+   "note": "Undisclosed · SportsBettingDime opt-out tracker, Dec 14 · bowl/CFP availability tracker, Dec 14",
+   "player": "Chaston Ditta"
   },
   "USC|5159076": {
    "s": "Q",
