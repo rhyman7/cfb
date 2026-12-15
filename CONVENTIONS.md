@@ -535,7 +535,8 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   `data/epa.json` (via `scripts/epa_ratings.py`, when play-by-play downloads),
   `data/season.json` and the `data/weeks/<N>.json` that changed. `scripts/situational.py`
   is called from it. Run with the default `--out` so it can keep this week's `lineOpen`.
-- **The data update is a daily scheduled task** (9:35 AM ET, August–December) following
+- **The data update is a daily scheduled task** (9:35 AM ET, August through the national championship in late January;
+  widened from August–December on Dec 15, 2026 for the bowls and the CFP) following
   **WEEKLY_PROMPT.md**, which lists the steps and the checks before publishing: it rebuilds
   the data, refreshes the injury tags (`data/injuries.json`) and the starting-QB list, and
   reports injury, QB and weather news. **WEEKLY_PROMPT.md is the task's instructions** (Nov
