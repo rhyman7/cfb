@@ -610,6 +610,12 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
 
 ## Testing a change
 
+- **Report spread test (Dec 15, 2026, open item D12).** `python -m pytest tests -q` builds the
+  matchup report (`scripts/build_report.py`) from a copy of this repo, with no network, and checks
+  that every upcoming game's Spread cell names the favored team: the NFL file stores spreads
+  + = home favored, the college file - = home favored, and the report prints "<favored> -<points>".
+  It also flips one stored sign and checks the favorite flips. The Smoke test Action runs it first.
+  `tests/test_report_spread.py` is the same file in rhyman7/nfl and rhyman7/cfb: change both.
 - **Smoke test (added Nov 25, 2026).** `python scripts/smoke.py` loads the pages listed in
   `smoke.json` in headless Chromium, from this checkout, and fails on a script error, a missing
   script or stylesheet, a table with too few rows, or "undefined"/"NaN" showing on a page. The
