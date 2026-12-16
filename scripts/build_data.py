@@ -35,6 +35,7 @@ import os
 import sys
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -387,6 +388,54 @@ def week_games(full, id_to_name, team_rows, poll, lines, qbs, week=None, records
     # playoff game, even one whose teams aren't set yet
     games = [x for x in games if x["away"]["key"] or x["home"]["key"] or (x["round"] not in (None, "Bowl"))]
     return week, games
+
+
+BOARD_FEED_URL = "https://rhyman7.github.io/fb-value-board/docs/feed/cfb.json"
+REPO = Path(__file__).resolve().parent.parent
+
+
+def board_lines(games, season, week, notes, path=None, url=BOARD_FEED_URL):
+    """Fill a game's missing spread or total from the value board's market line (Dec 16, 2026): cfbfastR's
+    matchup_line has no lines for bowls, so the printed matchup page and the packets showed none. The
+    board's feed (docs/feed/cfb.json: games keyed by ESPN id, mkt_spread with + = home favored, mkt_total)
+    is read from a checkout next to this repo, else from the live site; it counts only for the same season
+    and week. A line cfbfastR has is never replaced; filled games carry lineSource "board". Returns the
+    number of games filled; a feed that can't be read changes nothing."""
+    feed = None
+    for src in ([path] if path else [REPO.parent / "fb-value-board" / "docs" / "feed" / "cfb.json"]) + [url]:
+        try:
+            if isinstance(src, Path):
+                f = json.loads(src.read_text(encoding="utf-8"))
+            elif src:
+                with urllib.request.urlopen(src, timeout=30) as r:
+                    f = json.loads(r.read().decode("utf-8"))
+            else:
+                continue
+        except Exception:  # noqa: BLE001
+            continue
+        if f.get("season") == season and f.get("week") == week:
+            feed = f
+            break
+    if not feed:
+        return 0
+    n = 0
+    for x in games:
+        if x.get("completed"):
+            continue
+        fg = (feed.get("games") or {}).get(str(x["id"])) or {}
+        filled = False
+        if x.get("spread") is None and fg.get("mkt_spread") is not None:
+            x["spread"] = half(-float(fg["mkt_spread"]))
+            filled = True
+        if x.get("total") is None and fg.get("mkt_total") is not None:
+            x["total"] = half(float(fg["mkt_total"]))
+            filled = True
+        if filled:
+            x["lineSource"] = "board"
+            n += 1
+    if n:
+        notes.append(f"lines for {n} Week {week} games from the value board's market line (cfbfastR has none for them)")
+    return n
 
 
 def betting_trends(g, lines, results, fbs_ids):
@@ -800,6 +849,7 @@ def build(season, cache, prev_path=None):
     lines = {int(r.game_id): {"spread": r.spread, "over_under": r.over_under}
              for r in ml[ml["season_type"].astype(str).isin(["2", "regular", "3", "postseason"])].itertuples()}
     cur_week, games = week_games(full, id_to_name, team_rows, poll, lines, qbs)
+    board_lines(games, season, cur_week, notes)
     starters = load_qb_starters(season, cur_week, notes)
     if apply_qb_starters(games, starters, team_rows, notes):
         notes.append(f"starting QBs for {len(starters)} teams applied from overrides/qb_starters.json")

@@ -623,6 +623,13 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   market line (`mkt_spread`, + = home favored, flipped; `mkt_total`) for the matchup report and the
   packets. A line the data file has is never replaced. The live pages are unchanged (they fill lines
   from ESPN). Tested in `tests/test_report_spread.py`.
+- **Bowl lines in the data file (Dec 16, 2026).** cfbfastR's `matchup_line` has none for bowls, so
+  `scripts/build_data.py` (`board_lines`) fills a this-week game's missing spread or total from the value
+  board's feed (`docs/feed/cfb.json` from a checkout next to this repo, else
+  https://rhyman7.github.io/fb-value-board/docs/feed/cfb.json; same season and week only; `mkt_spread`
+  flipped to the home team's line). A cfbfastR line is never replaced; filled games carry
+  `"lineSource": "board"` and the build notes say how many. The printed matchup page and the packets
+  read the data file, so they show the line too. Tested in `tests/test_board_lines.py`.
 - **Smoke test (added Nov 25, 2026).** `python scripts/smoke.py` loads the pages listed in
   `smoke.json` in headless Chromium, from this checkout, and fails on a script error, a missing
   script or stylesheet, a table with too few rows, or "undefined"/"NaN" showing on a page. The
