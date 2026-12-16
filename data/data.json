@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T14:37:12.609608+00:00",
+ "generatedAt": "2026-12-16T14:52:27.638280+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76463,7 +76463,7 @@
     "conference": "CUSA",
     "score": null,
     "abbr": "MTSU",
-    "qb": "Roman Gagliano"
+    "qb": "Peter Costelli"
    },
    "lineOpen": {
     "spread": null,
@@ -80058,7 +80058,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "starting QBs for 84 teams applied from overrides/qb_starters.json",
+  "starting QBs for 80 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 4 of 47 Week 20 games from the week's first build"
  ],
  "leagueAverage": {
