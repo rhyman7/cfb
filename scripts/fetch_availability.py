@@ -38,7 +38,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HDI = "https://app.hdintelligence.com/api/"
-CONFERENCES = {"SEC": "SEC", "ACC": "ACC", "B12": "Big 12", "B10": "Big Ten", "MAC": "MAC", "American": "American"}
+CONFERENCES = {"SEC": "SEC", "ACC": "ACC", "B12": "Big 12", "B10": "Big Ten", "MAC": "MAC", "American": "American",
+               "CFP": "CFP"}
+# "CFP" (Dec 16, 2026, fix G4 in fb-value-board): the College Football Playoff's own reports, from the same
+# vendor calls with organization "CFP" (initial report three days out, daily updates, final 90 minutes
+# before kickoff). Bowls outside the Playoff are reported only where a conference does (the MAC).
 # the vendor's team names where they differ from the site's (the MAC's "Miami" is the RedHawks)
 RENAME = {("MAC", "Miami"): "Miami (OH)"}
 NAME_RE = re.compile(r"^\s*([A-Z/]{1,4})\s*#(\d+)\s+(.*?)\s*$")
@@ -162,7 +166,7 @@ def main():
     out = {
         "season": data.get("season"),
         "fetched": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": "Conference availability reports (SEC, ACC, Big 12, Big Ten) via app.hdintelligence.com",
+        "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
         "today": today.isoformat(),
         "failed": failed,
         "conferences": summary,

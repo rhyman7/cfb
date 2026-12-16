@@ -570,7 +570,9 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   availability** Action (`fetch-availability.yml`, evenings Monday to Friday, hourly 3-6 pm ET
   Tuesday to Friday for weeknight Game Day reports, and hourly on Saturdays, Aug-Jan) runs `scripts/fetch_availability.py`, which reads all six leagues from the
   vendor app that serves them (app.hdintelligence.com, public JSON, no key; the MAC's "Miami" is
-  renamed to the site's "Miami (OH)") into
+  renamed to the site's "Miami (OH)"), and since Dec 16, 2026 the College Football Playoff's own reports
+  (organization `CFP`, read as conference `CFP`; every Playoff team reports three days out, daily, and
+  90 minutes before kickoff; bowls outside the Playoff only where a conference reports them) into
   `data/availability.json`: each team's newest report while its game is still ahead, with the
   conference's own statuses ("Exempt" rows, deep-roster players exempt from reporting, dropped).
   The Action then runs `scripts/injuries.py` with no Covers files and commits both files. (2)
