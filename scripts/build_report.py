@@ -1297,6 +1297,16 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
             lo = g["lineOpen"] or {}
             if o.get("at") and (not lo.get("at") or o["at"] < lo["at"]):
                 g["lineOpen"] = dict(spread=None if o.get("spread") is None else -o["spread"], total=o.get("total"), at=o["at"])
+    if feed:
+        # No line in the dashboard's file (cfbfastR has none for bowls, Dec 2026): use the value board's market
+        # line (its feed's mkt_spread / mkt_total, the line the board prices against; + = home favored, so
+        # flipped to the report's - = home favored). Lines the dashboard has are never replaced.
+        for g in D.games:
+            fg = (feed.get("games") or {}).get(str(g["id"])) or {}
+            if g.get("spread") is None and fg.get("mkt_spread") is not None:
+                g["spread"] = -fg["mkt_spread"]
+            if g.get("total") is None and fg.get("mkt_total") is not None:
+                g["total"] = fg["mkt_total"]
     R = Report(D, feed, epa, cap)
     floors = load_floors(vb or Path(root).parent / "fb-value-board", D.league, d.get("season"), D.week,
                          {g[s]["abbr"] for g in D.games for s in ("away", "home")})

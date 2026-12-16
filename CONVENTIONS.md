@@ -618,6 +618,11 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   + = home favored, the college file - = home favored, and the report prints "<favored> -<points>".
   It also flips one stored sign and checks the favorite flips. The Smoke test Action runs it first.
   `tests/test_report_spread.py` is the same file in rhyman7/nfl and rhyman7/cfb: change both.
+- **Report lines from the value board (Dec 16, 2026).** When this site's data file has no spread or total
+  for a game (cfbfastR posts none for bowls), `scripts/build_report.py` takes the value board feed's
+  market line (`mkt_spread`, + = home favored, flipped; `mkt_total`) for the matchup report and the
+  packets. A line the data file has is never replaced. The live pages are unchanged (they fill lines
+  from ESPN). Tested in `tests/test_report_spread.py`.
 - **Smoke test (added Nov 25, 2026).** `python scripts/smoke.py` loads the pages listed in
   `smoke.json` in headless Chromium, from this checkout, and fails on a script error, a missing
   script or stylesheet, a table with too few rows, or "undefined"/"NaN" showing on a page. The
