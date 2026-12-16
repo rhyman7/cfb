@@ -94,3 +94,33 @@ def test_flipping_the_stored_sign_flips_the_favorite(tmp_path):
     home_fav = (g["spread"] < 0) if "weekGames" in flipped else (g["spread"] > 0)
     assert home_fav != games[0][1]
     check(flipped, build(root, tmp_path / "out"), [(g, home_fav)])
+
+
+def test_missing_line_comes_from_the_value_board_feed(tmp_path):
+    """Dec 16, 2026: a game with no line in the dashboard's file (cfbfastR has none for bowls) takes the value
+    board's market line from its feed (mkt_spread, + = home favored), and a line the file has is kept."""
+    d = json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))
+    games = upcoming(d)
+    if len(games) < 2:
+        pytest.skip("fewer than two upcoming games with a line this week")
+    root = copy_repo(tmp_path)
+    rows = d["weekGames"] if "weekGames" in d else d["schedule"]["games"]
+    blank, keep = games[0][0]["id"], games[1][0]["id"]
+    for g in rows:
+        if g["id"] == blank:
+            g["spread"], g["total"] = None, None
+    (root / "data" / "data.json").write_text(json.dumps(d), encoding="utf-8")
+    D = br.Data(d)
+    feed = {"season": d.get("season"), "week": D.week, "players": {"ZZZ|nobody": {"pos": "WR"}},
+            "games": {str(blank): {"mkt_spread": 7.0, "mkt_total": 50.5}, str(keep): {"mkt_spread": 30.0, "mkt_total": 99.5}}}
+    vb = tmp_path / "vb"
+    (vb / "docs" / "feed").mkdir(parents=True)
+    league = "cfb" if "weekGames" in d else "nfl"
+    (vb / "docs" / "feed" / f"{league}.json").write_text(json.dumps(feed), encoding="utf-8")
+    br.build(root=root, out=tmp_path / "out", vb=vb, wx_fetch=False)
+    html_text = (tmp_path / "out" / "report.html").read_text(encoding="utf-8")
+    names = abbrs(d)
+    assert spread_cell(html_text, blank) == f"{names[blank][1]} {MINUS}7"      # home favored by 7
+    kept = games[1]
+    away, home = names[keep]
+    assert spread_cell(html_text, keep) == f"{home if kept[1] else away} {MINUS}{br.num(abs(kept[0]['spread']))}"
