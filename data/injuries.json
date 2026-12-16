@@ -1,20 +1,8 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-16T14:53:29.440043+00:00",
+ "generatedAt": "2026-12-16T17:57:53.630366+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
- "teamsRead": [
-  "Alabama",
-  "BYU",
-  "Boise State",
-  "Cincinnati",
-  "Fresno State",
-  "Iowa",
-  "Miami",
-  "South Alabama",
-  "Tennessee",
-  "Texas",
-  "Texas Tech"
- ],
+ "teamsRead": [],
  "checked": {
   "Air Force": "2026-12-15",
   "Akron": "2026-11-24",
@@ -26,7 +14,7 @@
   "Arkansas State": "2026-11-28",
   "Army": "2026-12-15",
   "Auburn": "2026-12-15",
-  "BYU": "2026-12-16",
+  "BYU": "2026-12-15",
   "Ball State": "2026-11-28",
   "Baylor": "2026-12-15",
   "Boise State": "2026-12-16",
@@ -155,7 +143,26 @@
   "Wisconsin": "2026-12-15",
   "Wyoming": "2026-12-15"
  },
- "reports": {},
+ "reports": {
+  "BYU": {
+   "conf": "CFP",
+   "report": "Initial",
+   "published": "2026-12-15",
+   "posted": "19:10:00",
+   "game_date": "2026-12-18",
+   "opponent": "Indiana",
+   "listed": 5
+  },
+  "Indiana": {
+   "conf": "CFP",
+   "report": "Initial",
+   "published": "2026-12-15",
+   "posted": "19:10:00",
+   "game_date": "2026-12-18",
+   "opponent": "BYU",
+   "listed": 4
+  }
+ },
  "players": {
   "AFA|5238868": {
    "s": "O",
@@ -555,32 +562,28 @@
    "note": "Knee · Covers, Oct 6 · out for the season",
    "player": "Elijah Holmes"
   },
-  "BYU|4918126": {
-   "s": "O",
-   "status": "Out",
-   "injury": "Ankle",
-   "date": "2026-10-07",
-   "src": "Covers",
-   "name": "L. Martin",
+  "BYU|5130407": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Roger Saleapaga II",
    "team": "BYU",
-   "pos": "RB",
-   "note": "Ankle · Covers, Oct 7 · no timetable for return",
-   "stale": true,
-   "playedSince": 13,
-   "player": "LJ Martin"
+   "pos": "TE",
+   "note": "CFP availability report, Initial (Dec 15)",
+   "player": "Roger Saleapaga II"
   },
   "BYU|5219689": {
    "s": "O",
    "status": "Out",
    "injury": "",
-   "date": "2026-09-20",
-   "src": "Covers",
-   "name": "S. Moa",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Sione Moa",
    "team": "BYU",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Sep 20 · no timetable for return",
-   "stale": true,
-   "playedSince": 11,
+   "note": "CFP availability report, Initial (Dec 15)",
    "player": "Sione Moa"
   },
   "CAL|4908552": {
@@ -1146,20 +1149,6 @@
    "stale": true,
    "playedSince": 13,
    "player": "L.J. Phillips Jr."
-  },
-  "IU|5142140": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "Forearm",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "K. Martin",
-   "team": "Indiana",
-   "pos": "RB",
-   "note": "Forearm · Covers, Oct 17",
-   "stale": true,
-   "playedSince": 14,
-   "player": "Khobie Martin"
   },
   "JMU|5214955": {
    "s": "O",
@@ -9271,39 +9260,6 @@
   {
    "s": "Q",
    "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-18",
-   "src": "Covers",
-   "name": "J. Nye",
-   "team": "BYU",
-   "pos": "TE",
-   "note": "Undisclosed · Covers, Oct 18"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-18",
-   "src": "Covers",
-   "name": "A. Gentry",
-   "team": "BYU",
-   "pos": "OG",
-   "note": "Undisclosed · Covers, Oct 18"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-18",
-   "src": "Covers",
-   "name": "B. Laga",
-   "team": "BYU",
-   "pos": "K",
-   "note": "Undisclosed · Covers, Oct 18"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
    "injury": "Ankle",
    "date": "2026-10-19",
    "src": "Covers",
@@ -9475,17 +9431,6 @@
    "name": "AK Dear",
    "team": "Alabama",
    "pos": "RB",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-15",
-   "src": "Covers opt-out tracker",
-   "name": "Tei Nacua",
-   "team": "BYU",
-   "pos": "WR",
    "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
   },
   {
@@ -9784,6 +9729,83 @@
    "team": "LSU",
    "pos": "WR",
    "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Bodie Schoonover",
+   "team": "BYU",
+   "pos": "DE",
+   "note": "CFP availability report, Initial (Dec 15)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Vincent Tautua",
+   "team": "BYU",
+   "pos": "DE",
+   "note": "CFP availability report, Initial (Dec 15)"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Will Zundel",
+   "team": "BYU",
+   "pos": "TE",
+   "note": "CFP availability report, Initial (Dec 15)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "A.J. Harris",
+   "team": "Indiana",
+   "pos": "DB",
+   "note": "CFP availability report, Initial (Dec 15)"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Drew Clausen",
+   "team": "Indiana",
+   "pos": "LS",
+   "note": "CFP availability report, Initial (Dec 15) · out for the season"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Joe Brunner",
+   "team": "Indiana",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 15) · out for the season"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-15",
+   "src": "CFP report",
+   "name": "Bray Lynch",
+   "team": "Indiana",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 15) · out for the season"
   }
  ]
 }
