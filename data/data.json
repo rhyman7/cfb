@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T14:45:28.598862+00:00",
+ "generatedAt": "2026-12-16T14:37:12.609608+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76038,9 +76038,9 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/15 - 5:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Cramton Bowl",
    "city": "Montgomery, AL",
    "tv": "ESPN",
@@ -76055,7 +76055,7 @@
     "rank": null,
     "record": "6-6",
     "conference": "CUSA",
-    "score": null,
+    "score": 23,
     "abbr": "KENN",
     "qb": "Landon Varnes"
    },
@@ -76065,14 +76065,14 @@
     "rank": null,
     "record": "7-5",
     "conference": "American",
-    "score": null,
+    "score": 29,
     "abbr": "TLSA",
-    "qb": "Dexter Williams II"
+    "qb": "Baylor Hayes"
    },
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76082,9 +76082,9 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/15 - 9:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Ford Center At The Star",
    "city": "Frisco, TX",
    "tv": "ESPN",
@@ -76099,7 +76099,7 @@
     "rank": null,
     "record": "9-4",
     "conference": "MAC",
-    "score": null,
+    "score": 35,
     "abbr": "BUFF",
     "qb": "Jason Wright"
    },
@@ -76109,14 +76109,14 @@
     "rank": null,
     "record": "8-5",
     "conference": "American",
-    "score": null,
+    "score": 44,
     "abbr": "UNT",
     "qb": "James Tyre"
    },
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76204,7 +76204,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76248,7 +76248,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76267,7 +76267,7 @@
    "note": "College Football Playoff First Round Game",
    "round": "First Round",
    "indoor": false,
-   "spread": 0.0,
+   "spread": 1.0,
    "total": 44.0,
    "away": {
     "name": "Indiana",
@@ -76399,8 +76399,8 @@
    "note": "College Football Playoff First Round Game",
    "round": "First Round",
    "indoor": false,
-   "spread": -7.0,
-   "total": 64.5,
+   "spread": -7.5,
+   "total": 62.0,
    "away": {
     "name": "Texas Tech",
     "key": "Texas Tech",
@@ -76468,7 +76468,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76512,7 +76512,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76556,7 +76556,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76600,7 +76600,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76644,7 +76644,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76688,7 +76688,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76732,7 +76732,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76776,7 +76776,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76820,7 +76820,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76864,7 +76864,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76908,7 +76908,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76952,7 +76952,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -76996,7 +76996,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77040,7 +77040,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77084,7 +77084,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77128,7 +77128,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77172,7 +77172,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77216,7 +77216,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77260,7 +77260,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77304,7 +77304,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77348,7 +77348,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77392,7 +77392,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77436,7 +77436,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77481,7 +77481,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77525,7 +77525,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77569,7 +77569,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77613,7 +77613,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77657,7 +77657,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77702,7 +77702,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77747,7 +77747,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77792,7 +77792,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77836,7 +77836,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77880,7 +77880,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77924,7 +77924,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -77968,7 +77968,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -78014,7 +78014,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -78060,7 +78060,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   },
   {
@@ -78106,7 +78106,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-15"
+    "at": "2026-12-16"
    }
   }
  ],
