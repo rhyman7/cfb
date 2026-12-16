@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
       - name: Report tests (spread sign, D12)
         run: |
-          pip install pytest
+          pip install pytest -r requirements.txt
           python -m pytest tests -q
       - name: Install Chromium
         run: |
