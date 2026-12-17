@@ -291,3 +291,34 @@
   .eg-wrap, .eg-jump, .eg-chart, .eg-cards-wrap, .eg-tiles, .eg-epa-grid, #eg-map, #eg-board, #eg-props { display: none !important; }
   html.edge-look, html.edge-look body { background: #fff !important; color-scheme: normal; }
 }
+
+/* ---- Stat radars on the matchup page (radar.js; Master tracker M40, Dec 17, 2026). Screen only. ---- */
+@media screen {
+  #eg-radar { --rd-def: #c9ccd2; --rd-def-fill: rgba(201, 204, 210, 0.16); --rd-player: #f59e0b; --rd-player-fill: rgba(245, 158, 11, 0.32); }
+  .rd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; margin-top: 10px; }
+  .rd-card { background: var(--wgb-panel, #111830); border: 1px solid var(--wgb-border, #28324f); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .rd-head { font-size: 15px; margin-bottom: 8px; }
+  .rd-head b { font-weight: 700; }
+  .rd-sub { color: var(--wgb-dim, #9ba3b8); font-size: 13px; }
+  .rd-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .rd-ctl .wgb-seg > button { font-size: 13px; padding: 0 12px; }
+  .rd-pick select { height: 44px; max-width: 100%; font: inherit; font-size: 16px; color: var(--wgb-text, #f4f5f7); background: var(--wgb-bg, #0a0f1e);
+    border: 1px solid var(--wgb-border, #28324f); border-radius: 999px; padding: 0 12px; }
+  .rd-svg { display: block; width: 100%; touch-action: manipulation; }
+  .rd-ring { stroke: var(--wgb-border, #28324f); }
+  .rd-lab { fill: var(--wgb-dim, #9ba3b8); font-size: 11.5px; }
+  .rd-hit { cursor: pointer; }
+  .rd-hit:focus-visible { outline: none; stroke: var(--wgb-text, #f4f5f7); stroke-width: 2; }
+  .rd-tip { min-height: 38px; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--wgb-bg, #0a0f1e); font-size: 13px; }
+  .rd-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 12px; color: var(--wgb-dim, #9ba3b8); }
+  .rd-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 2px solid; margin-right: 6px; vertical-align: -2px; }
+  .rd-leg i.rd-def { background: var(--rd-def-fill); border: 1px solid var(--rd-def); }
+  .rd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rd-table th { color: var(--wgb-dim, #9ba3b8); font-weight: 500; text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--wgb-border, #28324f); }
+  .rd-table td { text-align: right; padding: 7px 4px; border-bottom: 1px solid var(--wgb-border, #28324f); white-space: nowrap; }
+  .rd-table th:first-child, .rd-table td:first-child { text-align: left; white-space: normal; }
+  .rd-dim { color: var(--wgb-dim, #9ba3b8); }
+  .rd-t { display: inline-block; min-width: 34px; text-align: center; border-radius: 10px; padding: 0 6px; font-size: 12px; font-weight: 700; color: #111; }
+  .rd-t.hi { background: #f59e0b; } .rd-t.mid { background: #9ba3b8; } .rd-t.lo { background: #60a5fa; }
+}
+@media print { #eg-radar { display: none !important; } }
