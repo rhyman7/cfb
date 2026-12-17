@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-16T17:57:53.630366+00:00",
+ "generatedAt": "2026-12-17T01:27:35.594462+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -144,23 +144,59 @@
   "Wyoming": "2026-12-15"
  },
  "reports": {
-  "BYU": {
+  "Boise State": {
    "conf": "CFP",
    "report": "Initial",
-   "published": "2026-12-15",
+   "published": "2026-12-16",
    "posted": "19:10:00",
-   "game_date": "2026-12-18",
-   "opponent": "Indiana",
+   "game_date": "2026-12-19",
+   "opponent": "Texas",
+   "listed": 4
+  },
+  "Iowa": {
+   "conf": "CFP",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "opponent": "Tennessee",
    "listed": 5
   },
-  "Indiana": {
+  "Miami": {
    "conf": "CFP",
    "report": "Initial",
-   "published": "2026-12-15",
+   "published": "2026-12-16",
    "posted": "19:10:00",
-   "game_date": "2026-12-18",
-   "opponent": "BYU",
+   "game_date": "2026-12-19",
+   "opponent": "Texas Tech",
    "listed": 4
+  },
+  "Tennessee": {
+   "conf": "CFP",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "opponent": "Iowa",
+   "listed": 8
+  },
+  "Texas": {
+   "conf": "CFP",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "opponent": "Boise State",
+   "listed": 6
+  },
+  "Texas Tech": {
+   "conf": "CFP",
+   "report": "Initial",
+   "published": "2026-12-16",
+   "posted": "19:10:00",
+   "game_date": "2026-12-19",
+   "opponent": "Miami",
+   "listed": 6
   }
  },
  "players": {
@@ -495,34 +531,6 @@
    "pos": "QB",
    "note": "MAC availability report, Game Day (Nov 28)",
    "player": "Jay Kastantin"
-  },
-  "BOIS|5157187": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-11",
-   "src": "Covers",
-   "name": "C. Bates",
-   "team": "Boise State",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 11",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Cam Bates"
-  },
-  "BOIS|5290573": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-11",
-   "src": "Covers",
-   "name": "R. Jones",
-   "team": "Boise State",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 11",
-   "stale": true,
-   "playedSince": 14,
-   "player": "Rasean Jones"
   },
   "BUFF|5150003": {
    "s": "Q",
@@ -1110,45 +1118,17 @@
    "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker",
    "player": "Michael Clayton II"
   },
-  "IOWA|5089314": {
-   "s": "O",
-   "status": "Out",
-   "injury": "Shoulder",
-   "date": "2026-10-20",
-   "src": "Covers",
-   "name": "H. Brown",
-   "team": "Iowa",
-   "pos": "QB",
-   "note": "Shoulder · Covers, Oct 20",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Hank Brown"
-  },
   "IOWA|5093886": {
    "s": "O",
-   "status": "Out",
-   "injury": "Upper body (season)",
-   "date": "2026-12-14",
-   "src": "SportsBettingDime opt-out tracker",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
    "name": "Kamari Moulton",
    "team": "Iowa",
    "pos": "RB",
-   "note": "Upper body (season) · SportsBettingDime opt-out tracker, Dec 14 · bowl/CFP availability tracker, Dec 14",
+   "note": "CFP availability report, Initial (Dec 16) · out for the season",
    "player": "Kamari Moulton"
-  },
-  "IOWA|5155048": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "Ankle",
-   "date": "2026-10-20",
-   "src": "Covers",
-   "name": "L. Phillips Jr.",
-   "team": "Iowa",
-   "pos": "RB",
-   "note": "Ankle · Covers, Oct 20",
-   "stale": true,
-   "playedSince": 13,
-   "player": "L.J. Phillips Jr."
   },
   "JMU|5214955": {
    "s": "O",
@@ -2290,28 +2270,76 @@
    "note": "Undisclosed · American report, Nov 14",
    "player": "Peter Clarke"
   },
+  "TENN|4870683": {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Ethan Davis",
+   "team": "Tennessee",
+   "pos": "TE",
+   "note": "CFP availability report, Initial (Dec 16)",
+   "player": "Ethan Davis"
+  },
+  "TENN|5079580": {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Mike Matthews",
+   "team": "Tennessee",
+   "pos": "WR",
+   "note": "CFP availability report, Initial (Dec 16)",
+   "player": "Mike Matthews"
+  },
+  "TENN|5141361": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Justin Baker",
+   "team": "Tennessee",
+   "pos": "RB",
+   "note": "CFP availability report, Initial (Dec 16)",
+   "player": "Justin Baker"
+  },
+  "TENN|5141598": {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Daune Morris",
+   "team": "Tennessee",
+   "pos": "RB",
+   "note": "CFP availability report, Initial (Dec 16)",
+   "player": "Daune Morris"
+  },
   "TENN|5158973": {
    "s": "O",
    "status": "Out",
-   "injury": "Knee (surgery)",
-   "date": "2026-12-10",
-   "src": "QB check (bowl previews)",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
    "name": "Faizon Brandon",
    "team": "Tennessee",
    "pos": "QB",
-   "note": "Knee (surgery) · QB check (bowl previews), Dec 10 · knee surgery; MacIntyre starts",
+   "note": "CFP availability report, Initial (Dec 16)",
    "player": "Faizon Brandon"
   },
   "TEX|4871053": {
    "s": "O",
    "status": "Out",
-   "injury": "Knee",
-   "date": "2026-12-14",
-   "src": "SportsBettingDime opt-out tracker",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
    "name": "Hollywood Smothers",
    "team": "Texas",
    "pos": "RB",
-   "note": "Knee · SportsBettingDime opt-out tracker, Dec 14 · bowl/CFP availability tracker, Dec 14",
+   "note": "CFP availability report, Initial (Dec 16)",
    "player": "Hollywood Smothers"
   },
   "TLSA|5223788": {
@@ -2364,19 +2392,29 @@
    "playedSince": 12,
    "player": "Goose Crowder"
   },
-  "TTU|5193580": {
-   "s": "O",
-   "status": "Out",
-   "injury": "Ankle",
-   "date": "2026-10-05",
-   "src": "Covers",
-   "name": "C. Dickey",
+  "TTU|4773919": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Thomas Castellanos",
    "team": "Texas Tech",
-   "pos": "RB",
-   "note": "Ankle · Covers, Oct 5 · no timetable for return",
-   "stale": true,
-   "playedSince": 14,
-   "player": "Cameron Dickey"
+   "pos": "QB",
+   "note": "CFP availability report, Initial (Dec 16)",
+   "player": "Thomas Castellanos"
+  },
+  "TTU|5079691": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Malcolm Simmons",
+   "team": "Texas Tech",
+   "pos": "WR",
+   "note": "CFP availability report, Initial (Dec 16)",
+   "player": "Malcolm Simmons"
   },
   "TULN|5091890": {
    "s": "O",
@@ -9162,17 +9200,6 @@
    "s": "O",
    "status": "Out",
    "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "B. Brady",
-   "team": "Tennessee",
-   "pos": "LS",
-   "note": "Undisclosed · Covers, Oct 17 · will miss an extended period"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "",
    "date": "2026-09-30",
    "src": "Covers",
    "name": "W. Moe Jr.",
@@ -9203,39 +9230,6 @@
    "note": "Knee · Covers, Oct 19 · out for the season"
   },
   {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "J. Jones",
-   "team": "Texas Tech",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-18",
-   "src": "Covers",
-   "name": "O. Ruskavich",
-   "team": "Miami",
-   "pos": "TE",
-   "note": "Undisclosed · Covers, Oct 18"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Upper Body",
-   "date": "2026-09-21",
-   "src": "Covers",
-   "name": "J. Moore",
-   "team": "Miami",
-   "pos": "WR",
-   "note": "Upper Body · Covers, Sep 21"
-  },
-  {
    "s": "O",
    "status": "Out",
    "injury": "Lower Body",
@@ -9245,72 +9239,6 @@
    "team": "Miami",
    "pos": "RB",
    "note": "Lower Body · Covers, Sep 21 · out for the season"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "",
-   "date": "2026-08-11",
-   "src": "Covers",
-   "name": "L. Gilbert",
-   "team": "Miami",
-   "pos": "TE",
-   "note": "Undisclosed · Covers, Aug 11"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "Ankle",
-   "date": "2026-10-19",
-   "src": "Covers",
-   "name": "C. Simmons",
-   "team": "Texas",
-   "pos": "DL",
-   "note": "Ankle · Covers, Oct 19"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "Illness",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "D. McCutcheon",
-   "team": "Texas",
-   "pos": "WR",
-   "note": "Illness · Covers, Oct 17"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Knee",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "T. Goosby",
-   "team": "Texas",
-   "pos": "OG",
-   "note": "Knee · Covers, Oct 17 · no timetable for return"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "Z. Williams",
-   "team": "Texas",
-   "pos": "DL",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "K. Lockett",
-   "team": "Texas",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
   },
   {
    "s": "Q",
@@ -9431,61 +9359,6 @@
    "name": "AK Dear",
    "team": "Alabama",
    "pos": "RB",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-15",
-   "src": "Covers opt-out tracker",
-   "name": "Kamryn Jones",
-   "team": "Boise State",
-   "pos": "WR",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-15",
-   "src": "Covers opt-out tracker",
-   "name": "Kaden Anderson",
-   "team": "Boise State",
-   "pos": "TE",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-15",
-   "src": "Covers opt-out tracker",
-   "name": "Cole McConathy II",
-   "team": "Miami",
-   "pos": "TE",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-15",
-   "src": "Covers opt-out tracker",
-   "name": "Cam Vaughn",
-   "team": "Miami",
-   "pos": "WR",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-15",
-   "src": "Covers opt-out tracker",
-   "name": "Tristian Gentry",
-   "team": "Texas Tech",
-   "pos": "WR",
    "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 15 · listed out on Covers bowl opt-out tracker"
   },
   {
@@ -9806,6 +9679,270 @@
    "team": "Indiana",
    "pos": "OL",
    "note": "CFP availability report, Initial (Dec 15) · out for the season"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Demetrius Freeney",
+   "team": "Boise State",
+   "pos": "CB",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Josiah Alanis",
+   "team": "Boise State",
+   "pos": "S",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Carson Rasmussen",
+   "team": "Boise State",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Mikaio Edward",
+   "team": "Boise State",
+   "pos": "DL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "KJ Parker",
+   "team": "Iowa",
+   "pos": "WR",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Tyler Brown",
+   "team": "Iowa",
+   "pos": "DB",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "P",
+   "status": "Probable",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Jacob Wallace",
+   "team": "Iowa",
+   "pos": "DB",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Brody Schaffer",
+   "team": "Iowa",
+   "pos": "WR",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Joshua Moore",
+   "team": "Miami",
+   "pos": "WR",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "CharMar Brown",
+   "team": "Miami",
+   "pos": "RB",
+   "note": "CFP availability report, Initial (Dec 16) · out for the season"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Romanas \"OJ\" Frederique Jr.",
+   "team": "Miami",
+   "pos": "DB",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "P",
+   "status": "Probable",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Luka Gilbert",
+   "team": "Miami",
+   "pos": "TE",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Tyree Weathersby",
+   "team": "Tennessee",
+   "pos": "DL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Nic Moore",
+   "team": "Tennessee",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Wendell Moe Jr.",
+   "team": "Tennessee",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Kobe Black",
+   "team": "Texas",
+   "pos": "DB",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Laurence Seymore III",
+   "team": "Texas",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Trevor Goosby",
+   "team": "Texas",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Nick Townsend",
+   "team": "Texas",
+   "pos": "TE",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Hero Kanu",
+   "team": "Texas",
+   "pos": "DL",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Jalen Jones",
+   "team": "Texas Tech",
+   "pos": "WR",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Donte Lee Jr.",
+   "team": "Texas Tech",
+   "pos": "WR",
+   "note": "CFP availability report, Initial (Dec 16) · out for the season"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Kaegan Ash",
+   "team": "Texas Tech",
+   "pos": "LB",
+   "note": "CFP availability report, Initial (Dec 16)"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-16",
+   "src": "CFP report",
+   "name": "Hunter Zambrano",
+   "team": "Texas Tech",
+   "pos": "OL",
+   "note": "CFP availability report, Initial (Dec 16) · out for the season"
   }
  ]
 }
