@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T14:52:27.638280+00:00",
+ "generatedAt": "2026-12-17T14:36:54.994359+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -76126,9 +76126,9 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/16 - 7:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Hiram Bithorn Stadium",
    "city": "San Juan",
    "tv": "CBSSN",
@@ -76143,7 +76143,7 @@
     "rank": null,
     "record": "7-5",
     "conference": "Sun Belt",
-    "score": null,
+    "score": 7,
     "abbr": "USA",
     "qb": "Bishop Davenport"
    },
@@ -76153,14 +76153,14 @@
     "rank": null,
     "record": "6-6",
     "conference": "Pac-12",
-    "score": null,
+    "score": 38,
     "abbr": "FRES",
     "qb": "Jayden Mandal"
    },
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -76179,8 +76179,8 @@
    "note": "CURE Auto Insurance Boca Raton Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 2.5,
+   "total": 66.5,
    "away": {
     "name": "UConn",
     "key": "UConn",
@@ -76201,10 +76201,11 @@
     "abbr": "FAU",
     "qb": "Caden Veltkamp"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 2.5,
+    "total": 66.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76223,8 +76224,8 @@
    "note": "Union Home Mortgage Gasparilla Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -15.0,
+   "total": 54.5,
    "away": {
     "name": "Cincinnati",
     "key": "Cincinnati",
@@ -76245,10 +76246,11 @@
     "abbr": "ALA",
     "qb": "Keelon Russell"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -15.0,
+    "total": 54.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76268,7 +76270,7 @@
    "round": "First Round",
    "indoor": false,
    "spread": 1.0,
-   "total": 44.0,
+   "total": 43.5,
    "away": {
     "name": "Indiana",
     "key": "Indiana",
@@ -76399,7 +76401,7 @@
    "note": "College Football Playoff First Round Game",
    "round": "First Round",
    "indoor": false,
-   "spread": -7.5,
+   "spread": -8.0,
    "total": 62.0,
    "away": {
     "name": "Texas Tech",
@@ -76443,8 +76445,8 @@
    "note": "Myrtle Beach Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 6.5,
+   "total": 53.0,
    "away": {
     "name": "App State",
     "key": "App State",
@@ -76465,10 +76467,11 @@
     "abbr": "MTSU",
     "qb": "Peter Costelli"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 6.5,
+    "total": 53.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76487,8 +76490,8 @@
    "note": "Famous Idaho Potato Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -13.5,
+   "total": 55.5,
    "away": {
     "name": "Western Michigan",
     "key": "Western Michigan",
@@ -76509,10 +76512,11 @@
     "abbr": "TXST",
     "qb": "Brad Jackson"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -13.5,
+    "total": 55.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76531,8 +76535,8 @@
    "note": "Sanders Grossman Law Puerto Rico Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 3.0,
+   "total": 56.0,
    "away": {
     "name": "Delaware",
     "key": "Delaware",
@@ -76553,10 +76557,11 @@
     "abbr": "M-OH",
     "qb": "Drew Bellisari"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 3.0,
+    "total": 56.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76575,8 +76580,8 @@
    "note": "StaffDNA Cure Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -10.0,
+   "total": 52.5,
    "away": {
     "name": "Toledo",
     "key": "Toledo",
@@ -76597,10 +76602,11 @@
     "abbr": "GASO",
     "qb": "Max Johnson"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -10.0,
+    "total": 52.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76619,8 +76625,8 @@
    "note": "Radiance Technologies Independence Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -6.5,
+   "total": 50.0,
    "away": {
     "name": "Arizona State",
     "key": "Arizona State",
@@ -76641,10 +76647,11 @@
     "abbr": "WASH",
     "qb": "Demond Williams Jr."
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -6.5,
+    "total": 50.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76663,8 +76670,8 @@
    "note": "AWM New Orleans Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": null,
-   "total": null,
+   "spread": 3.0,
+   "total": 50.5,
    "away": {
     "name": "Louisiana",
     "key": "Louisiana",
@@ -76685,10 +76692,11 @@
     "abbr": "JVST",
     "qb": "Caden Creel"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 3.0,
+    "total": 50.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76707,8 +76715,8 @@
    "note": "Lockheed Martin Armed Forces Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -8.5,
+   "total": 53.5,
    "away": {
     "name": "UTSA",
     "key": "UTSA",
@@ -76729,10 +76737,11 @@
     "abbr": "AFA",
     "qb": "Evan Medders"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -8.5,
+    "total": 53.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76751,8 +76760,8 @@
    "note": "San Diego County Credit Union Poinsettia Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -2.5,
+   "total": 66.0,
    "away": {
     "name": "Stanford",
     "key": "Stanford",
@@ -76773,10 +76782,11 @@
     "abbr": "ORST",
     "qb": "Maalik Murphy"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -2.5,
+    "total": 66.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76795,8 +76805,8 @@
    "note": "Frisco Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": null,
-   "total": null,
+   "spread": 3.0,
+   "total": 44.0,
    "away": {
     "name": "Liberty",
     "key": "Liberty",
@@ -76817,10 +76827,11 @@
     "abbr": "UNM",
     "qb": "Luke Moga"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 3.0,
+    "total": 44.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76839,8 +76850,8 @@
    "note": "Isleta New Mexico Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 2.5,
+   "total": 45.5,
    "away": {
     "name": "Wyoming",
     "key": "Wyoming",
@@ -76861,10 +76872,11 @@
     "abbr": "TULN",
     "qb": "Trace Johnson"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 2.5,
+    "total": 45.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76883,8 +76895,8 @@
    "note": "Sheraton Hawaiʻi Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -2.5,
+   "total": 51.5,
    "away": {
     "name": "San Diego State",
     "key": "San Diego State",
@@ -76905,10 +76917,11 @@
     "abbr": "UNLV",
     "qb": "Jackson Arnold"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -2.5,
+    "total": 51.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76927,8 +76940,8 @@
    "note": "Bad Boy Mowers Pinstripe Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -1.0,
+   "total": 42.5,
    "away": {
     "name": "Virginia",
     "key": "Virginia",
@@ -76949,10 +76962,11 @@
     "abbr": "NU",
     "qb": "Nicco Marchiol"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -1.0,
+    "total": 42.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -76971,8 +76985,8 @@
    "note": "Wasabi Fenway Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 3.5,
+   "total": 51.5,
    "away": {
     "name": "James Madison",
     "key": "James Madison",
@@ -76993,10 +77007,11 @@
     "abbr": "PITT",
     "qb": "Corey Dailey"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 3.5,
+    "total": 51.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77015,8 +77030,8 @@
    "note": "Duke's Mayo Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -6.5,
+   "total": 48.0,
    "away": {
     "name": "Illinois",
     "key": "Illinois",
@@ -77037,10 +77052,11 @@
     "abbr": "UNC",
     "qb": "Travis Burgess"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -6.5,
+    "total": 48.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77059,8 +77075,8 @@
    "note": "68 Ventures Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 3.5,
+   "total": 49.0,
    "away": {
     "name": "Marshall",
     "key": "Marshall",
@@ -77081,10 +77097,11 @@
     "abbr": "CMU",
     "qb": "Jadyn Glasser"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 3.5,
+    "total": 49.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77103,8 +77120,8 @@
    "note": "Cactus Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -3.5,
+   "total": 41.5,
    "away": {
     "name": "Minnesota",
     "key": "Minnesota",
@@ -77125,10 +77142,11 @@
     "abbr": "UCF",
     "qb": "Alonza Barnett III"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -3.5,
+    "total": 41.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77147,8 +77165,8 @@
    "note": "Freedom Mortgage Military Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -3.5,
+   "total": 49.5,
    "away": {
     "name": "Army",
     "key": "Army",
@@ -77169,10 +77187,11 @@
     "abbr": "VT",
     "qb": "Ethan Grunkemeyer"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -3.5,
+    "total": 49.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77191,8 +77210,8 @@
    "note": "The Onion Holiday Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -5.5,
+   "total": 51.0,
    "away": {
     "name": "Duke",
     "key": "Duke",
@@ -77213,10 +77232,11 @@
     "abbr": "ARIZ",
     "qb": "Noah Fifita"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -5.5,
+    "total": 51.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77235,8 +77255,8 @@
    "note": "JLab Birmingham Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -14.0,
+   "total": 45.5,
    "away": {
     "name": "East Carolina",
     "key": "East Carolina",
@@ -77257,10 +77277,11 @@
     "abbr": "SC",
     "qb": "LaNorris Sellers"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -14.0,
+    "total": 45.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77279,8 +77300,8 @@
    "note": "Pop-Tarts Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -2.0,
+   "total": 51.5,
    "away": {
     "name": "Oklahoma State",
     "key": "Oklahoma State",
@@ -77301,10 +77322,11 @@
     "abbr": "CLEM",
     "qb": "Trent Pearman"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -2.0,
+    "total": 51.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77323,8 +77345,8 @@
    "note": "Valero Alamo Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": null,
-   "total": null,
+   "spread": -4.0,
+   "total": 55.5,
    "away": {
     "name": "Houston",
     "key": "Houston",
@@ -77345,10 +77367,11 @@
     "abbr": "ORE",
     "qb": "Dylan Raiola"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -4.0,
+    "total": 55.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77367,8 +77390,8 @@
    "note": "TaxSlayer Gator Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -7.0,
+   "total": 50.0,
    "away": {
     "name": "Louisville",
     "key": "Louisville",
@@ -77389,10 +77412,11 @@
     "abbr": "AUB",
     "qb": "Byrum Brown"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -7.0,
+    "total": 50.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77411,8 +77435,8 @@
    "note": "Liberty Mutual Music City Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -3.0,
+   "total": 46.5,
    "away": {
     "name": "Penn State",
     "key": "Penn State",
@@ -77433,10 +77457,11 @@
     "abbr": "UK",
     "qb": "Kenny Minchey"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -3.0,
+    "total": 46.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77481,7 +77506,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -77500,8 +77525,8 @@
    "note": "ReliaQuest Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 2.5,
+   "total": 47.0,
    "away": {
     "name": "Florida",
     "key": "Florida",
@@ -77522,10 +77547,11 @@
     "abbr": "NEB",
     "qb": "Anthony Colandrea"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 2.5,
+    "total": 47.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77544,8 +77570,8 @@
    "note": "Old El Paso Sun Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -4.5,
+   "total": 49.0,
    "away": {
     "name": "SMU",
     "key": "SMU",
@@ -77566,10 +77592,11 @@
     "abbr": "UCLA",
     "qb": "Ty Dieffenbach"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -4.5,
+    "total": 49.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77588,8 +77615,8 @@
    "note": "Las Vegas Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": null,
-   "total": null,
+   "spread": 1.0,
+   "total": 61.5,
    "away": {
     "name": "USC",
     "key": "USC",
@@ -77610,10 +77637,11 @@
     "abbr": "MISS",
     "qb": "Trinidad Chambliss"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 1.0,
+    "total": 61.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77632,8 +77660,8 @@
    "note": "Kinder's Texas Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": null,
-   "total": null,
+   "spread": -3.0,
+   "total": 42.0,
    "away": {
     "name": "Baylor",
     "key": "Baylor",
@@ -77654,10 +77682,11 @@
     "abbr": "MIZ",
     "qb": "Matt Zollers"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -3.0,
+    "total": 42.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77702,7 +77731,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -77747,7 +77776,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -77792,7 +77821,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -77811,8 +77840,8 @@
    "note": "Ethos Citrus Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 4.0,
+   "total": 37.5,
    "away": {
     "name": "Oklahoma",
     "key": "Oklahoma",
@@ -77833,10 +77862,11 @@
     "abbr": "WIS",
     "qb": "Colton Joseph"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 4.0,
+    "total": 37.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77855,8 +77885,8 @@
    "note": "SERVPRO First Responder Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 7.5,
+   "total": 56.0,
    "away": {
     "name": "Memphis",
     "key": "Memphis",
@@ -77877,10 +77907,11 @@
     "abbr": "LT",
     "qb": "Blake Baker"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": 7.5,
+    "total": 56.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77899,8 +77930,8 @@
    "note": "Snoop Dogg Arizona Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -10.5,
+   "total": 44.5,
    "away": {
     "name": "Ohio",
     "key": "Ohio",
@@ -77921,10 +77952,11 @@
     "abbr": "NDSU",
     "qb": "Nathan Hayes"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -10.5,
+    "total": 44.5,
+    "at": "2026-12-17"
    }
   },
   {
@@ -77943,8 +77975,8 @@
    "note": "AutoZone Liberty Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": -6.5,
+   "total": 52.0,
    "away": {
     "name": "Iowa State",
     "key": "Iowa State",
@@ -77965,10 +77997,11 @@
     "abbr": "LSU",
     "qb": "Sam Leavitt"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-16"
+    "spread": -6.5,
+    "total": 52.0,
+    "at": "2026-12-17"
    }
   },
   {
@@ -78014,7 +78047,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -78060,7 +78093,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   },
   {
@@ -78106,7 +78139,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    }
   }
  ],
@@ -80058,6 +80091,7 @@
  },
  "hasTargets": true,
  "notes": [
+  "lines for 33 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QBs for 80 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 4 of 47 Week 20 games from the week's first build"
  ],
