@@ -237,6 +237,22 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
 
 ## Matchup page
 
+- **Stat radars (Dec 17, 2026; Master tracker M40, mockup approved by Ryan).** `radar.js` (the
+  same file on the NFL and CFB sites; every data difference is picked by which field exists, never
+  by a site flag) draws `<section id="eg-radar">` in the +EDGE look, between Matchup and Players,
+  with a **Radars** jump chip (`EG_SECTIONS` and `initEdgeGame()` in `edge.js`). Two cards, each
+  Radar or Table:
+  - **Matchup:** one team's offense (switch) against the other's defense, Passing or Rushing, as
+    percentile ranks among every team in `DATA.teams` (100 = 1st; a defense ranked by what it allows,
+    so higher is better; sack rate flipped for the offense). Spokes: `RADAR_SETS`.
+  - **Player:** a pick list of both teams' top QB, two backs, three WRs and a TE; per-game
+    percentiles among the same position in every team's Passing, Rushing or Receiving table
+    (`RADAR_PLAYER`; interceptions flipped). The radar needs 3+ games in his game log
+    (`RADAR_MIN_GAMES`), otherwise the table only. Percentile tags: 75+, 26-74, 25 and under.
+  - Screen only (`no-print` wrap and a print rule in `edge.css`): printed matchups, packets and PDFs
+    are unchanged. Display only: it reads `data.json`, no model or betting logic. A failure hides
+    the section and never breaks the page.
+
 - **Game breakdown (Nov 28, 2026).** `breakdown.js` and `breakdown.css` build the plain-English
   breakdown in `<section id="breakdown">`, above Head to Head (the first tab, **Breakdown**, on a
   phone, where the page now opens; the plain-English read and the line panel start open and the

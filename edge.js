@@ -142,7 +142,7 @@ function egClose(x, y) {
 }
 
 /* ---------------- The matchup page ---------------- */
-const EG_SECTIONS = [["breakdown", "Overview"], ["eg-ovd", "Matchup"], ["eg-players", "Players"], ["eg-usage", "Usage"], ["eg-prices", "+EDGE prices"], ["eg-more", "More"]];
+const EG_SECTIONS = [["breakdown", "Overview"], ["eg-ovd", "Matchup"], ["eg-radar", "Radars"], ["eg-players", "Players"], ["eg-usage", "Usage"], ["eg-prices", "+EDGE prices"], ["eg-more", "More"]];
 
 async function initEdgeGame(g) {
   document.body.classList.add("eg-on");
@@ -155,6 +155,7 @@ async function initEdgeGame(g) {
   wrap.className = "eg-wrap no-print";
   wrap.innerHTML = `
     <section id="eg-ovd" class="wgb-panel eg-sec"></section>
+    <section id="eg-radar" class="wgb-panel eg-sec"></section>
     <section id="eg-players" class="wgb-panel eg-sec"></section>
     <section id="eg-usage" class="wgb-panel eg-sec"></section>
     <section id="eg-prices" class="wgb-panel eg-sec" hidden></section>
@@ -185,6 +186,7 @@ async function initEdgeGame(g) {
 
   egFolds();
   try { egOvd(away, home); } catch (e) { document.getElementById("eg-ovd").hidden = true; }
+  try { if (typeof egRadar === "function") egRadar(g, away, home); else document.getElementById("eg-radar").hidden = true; } catch (e) { document.getElementById("eg-radar").hidden = true; }   // radar.js (M40)
   try { egPlayers(g, away, home); } catch (e) { document.getElementById("eg-players").hidden = true; }
   try { egUsage(away, home); } catch (e) { document.getElementById("eg-usage").hidden = true; }
   drawJump();
