@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T14:36:54.994359+00:00",
+ "generatedAt": "2026-12-17T14:44:58.587488+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -80093,7 +80093,7 @@
  "notes": [
   "lines for 33 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QBs for 80 teams applied from overrides/qb_starters.json",
-  "lineOpen kept for 4 of 47 Week 20 games from the week's first build"
+  "lineOpen kept for 37 of 47 Week 20 games from the week's first build"
  ],
  "leagueAverage": {
   "rushTdG": 1.7,
