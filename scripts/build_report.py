@@ -13,6 +13,8 @@ from the shape of data.json.
 Writes (into --out, default pdf/):
   report.html          the report, ready for headless Chrome (landscape letter)
   report-games.json    the game ids in report order, for build_packets.py
+In the college postseason (week 20) there are two reports, Bowls and Playoff, each with only its own
+games and teams: the first with games is report.*, the second report-playoff.* (Dec 18, 2026).
 With --pdf it also renders report.pdf (needs playwright + chromium).
 
 Run from the repo root:  python scripts/build_report.py [--pdf] [--out DIR]
@@ -46,12 +48,42 @@ FONT_LINK = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fami
 NFL_ROUNDS = {19: "Wild Card", 20: "Divisional", 21: "Conference", 22: "Super Bowl"}
 
 
-def week_label(league, week):
+# The college postseason is two reports, like the site's two tabs (Ryan, Dec 18, 2026): Bowls and
+# Playoff. Each holds only its own games and its own teams' players; nothing is shared between them.
+CFB_POST_WEEK = 20
+PARTS = {"bowls": "Bowls", "playoff": "Playoff"}
+
+
+def week_label(league, week, part=None):
     if league == "nfl" and week in NFL_ROUNDS:
         return NFL_ROUNDS[week]
-    if league == "cfb" and week == 20:
-        return "Bowls & Playoff"
+    if league == "cfb" and week == CFB_POST_WEEK:
+        return PARTS.get(part, "Bowls & Playoff")
     return f"Week {week}"
+
+
+def part_games(games, part):
+    """The games of one postseason report. A Playoff game joins once both of its teams are set."""
+    if part is None:
+        return list(games)
+    out = []
+    for g in games:
+        mine = "bowls" if g.get("round") in (None, "Bowl") else "playoff"
+        if mine == part and not (g["away"].get("tbd") or g["home"].get("tbd")):
+            out.append(g)
+    return out
+
+
+def report_parts(D):
+    """[None] for an ordinary week (one report). For the college postseason, the parts with a game to print."""
+    if not (D.league == "cfb" and D.week == CFB_POST_WEEK):
+        return [None]
+    return [p for p in PARTS if part_games(D.games, p)] or [None]
+
+
+def is_playoff(league, week, part=None):
+    """A playoff report: the season-record pages (every team's past picks) are left out of it."""
+    return part == "playoff" or (league == "nfl" and week in NFL_ROUNDS)
 
 
 def num(x):
@@ -101,7 +133,7 @@ FLOOR_LISTS = [("QB", "pass", "QB passing yards"), ("QB", "rush", "QB rushing ya
 FLOOR_N = 15
 
 
-def load_floors(vb, league, season, week, teams):
+def load_floors(vb, league, season, week, teams, strict=False):
     """The value board's every-game floors (players[].floor in docs/data.json, docs/cfb/data.json)
     for this week's players, as {(pos, key): [rows]} with the FLOOR_N highest first, or None.
     Players the board has ruled out (its teams' out lists, or an Out/Doubtful/IR status) are left out."""
@@ -124,7 +156,9 @@ def load_floors(vb, league, season, week, teams):
 
     week_ps = [p for p in P if str(p.get("game") or "").startswith(pre) and p.get("floor")]
     mine = [p for p in week_ps if p.get("team") in teams]
-    week_ps = mine or week_ps   # the board's team codes should match the report's; if none do, use the whole week
+    # the board's team codes should match the report's; if none do, use the whole week. A postseason
+    # part (strict) never falls back: its lists hold its own teams or nothing.
+    week_ps = mine if strict else (mine or week_ps)
     # quarterbacks: only each team's projected starter (most projected pass attempts), as the report's listed QB
     qb1 = {}
     for p in week_ps:
@@ -562,7 +596,7 @@ class Data:
         if self.league == "cfb":
             x = g[s]
             return dict(key=x.get("key") if x.get("key") in self.T else None, name=x["name"], abbr=x.get("abbr") or x["name"][:4].upper(),
-                        rank=x.get("rank"), record=x.get("record") or "", qb=x.get("qb") or "")
+                        rank=x.get("rank"), record=x.get("record") or "", qb=x.get("qb") or "", tbd=bool(x.get("tbd")))
         name = g[s]
         t = self.T.get(name)
         r = t["record"] if t else {}
@@ -579,7 +613,7 @@ class Data:
                                 spread=g.get("spread"), total=g.get("total"), lineOpen=g.get("lineOpen") or {},
                                 venue=g.get("venue") or "", city=g.get("city") or "", indoor=bool(g.get("indoor")),
                                 neutral=bool(g.get("neutral")), flag="Conference game" if g.get("conferenceGame") else "",
-                                tv=g.get("tv") or ""))
+                                tv=g.get("tv") or "", round=g.get("round")))
         else:
             for g in self.d["schedule"]["games"]:
                 if g.get("awayScore") is not None:
@@ -593,7 +627,7 @@ class Data:
                                 venue=g.get("stadium") or "", city=g.get("city") or "",
                                 indoor=bool(g.get("indoor")) or g.get("roof") in ("dome", "closed"),
                                 neutral=bool(g.get("neutral")), flag="Division game" if g.get("divisional") else "", tv="",
-                                lat=g.get("lat"), lon=g.get("lon")))
+                                lat=g.get("lat"), lon=g.get("lon"), round=g.get("round")))
         return out
 
 
@@ -1256,12 +1290,15 @@ def bye_page(d, D, games, COL, league_name):
 </section>'''
 
 
-def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
-    """Write report.html and report-games.json into `out`; return (path, game ids, title)."""
+def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json, part=None, name="report"):
+    """Write <name>.html and <name>-games.json into `out`; return (path, game ids, title).
+    `part` ("bowls" or "playoff", from report_parts()) builds one of the college postseason's two reports."""
     out = Path(out or root / "pdf")
     out.mkdir(parents=True, exist_ok=True)
     d = json.loads((root / "data" / "data.json").read_text(encoding="utf-8"))
     D = Data(d)
+    D.games = part_games(D.games, part)
+    playoff = is_playoff(D.league, D.week, part)
     D.load_injuries(root / "data" / "injuries.json")
     feed = load_feed(vb or Path(root).parent / "fb-value-board", D.league, d.get("season"), D.week)
     tracker = load_tracker(vb or Path(root).parent / "fb-value-board", D.league, d.get("season"))
@@ -1309,14 +1346,15 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
                 g["total"] = fg["mkt_total"]
     R = Report(D, feed, epa, cap)
     floors = load_floors(vb or Path(root).parent / "fb-value-board", D.league, d.get("season"), D.week,
-                         {g[s]["abbr"] for g in D.games for s in ("away", "home")})
+                         {g[s]["abbr"] for g in D.games for s in ("away", "home")}, strict=part is not None)
     print(f"  report: value board feed {'used' if feed else 'not found, raw matchups'}; adjusted EPA {'used' if epa else 'not found'}")
     COL = team_colors(root, D.league)
     WX = kickoff_wx(D.games, wx_fetch) if wx_fetch is not False else {}
     L = D.league.upper()
     games = D.games
     NG = len(games)
-    title_txt = f"{L} {week_label(D.league, D.week)} Matchup Report"
+    WL = week_label(D.league, D.week, part)
+    title_txt = f"{L} {WL} Matchup Report"
 
     def vs(g):
         return "vs" if g["neutral"] else "@"
@@ -1470,22 +1508,23 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
 
     league_name = "College football" if L == "CFB" else "NFL"
     half = TDN // 2 if L == "CFB" else TDN
+    NTD = min(TDN, len(alltd))   # a playoff slate can have fewer scorers than the list holds
     td_html = f'''<section class="tdsec" id="td">
-  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {WL} · {d.get("season", "")}</div>
   <h1 class="h1s">Most Likely to Score a TD</h1>
-  <p class="lede">{f"The {TDN} likeliest rushing or receiving TD scorers across all {NG} games, by the value board's anytime-TD chance (passing TDs don't count). Each game page lists its top three under Touchdown watch." if R.F is not None else f'The {TDN} players with the best chance of a rushing or receiving touchdown, ranked across all {NG} games. Passing TDs do not count for quarterbacks. Each game page lists its own top three under "Touchdown watch".'}</p>
+  <p class="lede">{f"The {NTD} likeliest rushing or receiving TD scorers across all {NG} games, by the value board's anytime-TD chance (passing TDs don't count). Each game page lists its top three under Touchdown watch." if R.F is not None else f'The {NTD} players with the best chance of a rushing or receiving touchdown, ranked across all {NG} games. Passing TDs do not count for quarterbacks. Each game page lists its own top three under "Touchdown watch".'}</p>
   {td_table(alltd[:half], 1)}
 </section>''' + (f'''
 <section class="tdsec">
   <h2 class="h2s">Most Likely to Score a TD, continued</h2>
   {td_table(alltd[half:TDN], half + 1)}
-</section>''' if half < TDN else "")
+</section>''' if half < NTD else "")
     fb_note = "" if R.F is not None else (
         '<p class="tdw ambw bo-fb"><span class="tdl ambl">Fallback version</span> The value board\'s projections weren\'t available for this build, '
         "so this list is ranked by how soft the opposing defense is. That version has little record of finding players who beat their average "
         f"(about 44% against {BEST_BAR}% for other regulars); the value board version runs about 56%.</p>")
     best_html = f'''<section class="tdsec" id="best">
-  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {WL} · {d.get("season", "")}</div>
   <h1 class="h1s">Best Overall Matchups</h1>
   <p class="lede">The strongest good spots across all {NG} games, ranked by production times {"how far the value board projects him above his season average" if R.F is not None else "how soft the opposing defense is at his position"}. One player per team, and only players who have played nearly every game.{" Under each player is his ladder at DraftKings and FanDuel: the main line, then the next three rungs down, with the price on the over." if any_lad else ""}</p>
   {fb_note}
@@ -1501,9 +1540,9 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
         return (f'<div class="flcol"><h3 class="flh">{E(head)}</h3><table class="tdt flt"><thead><tr><th></th><th>Player</th><th>Team</th>'
                 f'<th class="r">Floor</th><th class="r">Games</th></tr></thead><tbody>{body}</tbody></table></div>')
     floors_html = (f'''<section class="tdsec flsec" id="floors">
-  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {WL} · {d.get("season", "")}</div>
   <h1 class="h1s">Highest Floors</h1>
-  <p class="lede">The {FLOOR_N} highest every-game floors at each position across this week's games, from the value board: the yards he has reached in every game he has played this season (current team only, a quarterback's starts only, injury-shortened games left out; 3+ games). Players the board has ruled out are left out. Games: how many games the floor covers. Information, not a bet.</p>
+  <p class="lede">{f"The {FLOOR_N} highest" if all(len(floors.get((p_, k_)) or []) >= FLOOR_N for p_, k_, _ in FLOOR_LISTS) else f"The highest (up to {FLOOR_N})"} every-game floors at each position across {"these" if part else "this week's"} games, from the value board: the yards he has reached in every game he has played this season (current team only, a quarterback's starts only, injury-shortened games left out; 3+ games). Players the board has ruled out are left out. Games: how many games the floor covers. Information, not a bet.</p>
   <div class="flgrid">{"".join(floor_table(*x) for x in FLOOR_LISTS[:3])}</div>
 </section>
 <section class="tdsec flsec">
@@ -1539,6 +1578,14 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
     else:
         inj_note = ("<li><b>No injury data.</b> Players who missed their team's last game are left out and named in the game read. "
                     "Schedule strength is not adjusted for.</li>")
+    scope_txt = {"bowls": f"all {NG} bowl games still to play", "playoff": f"the {NG} Playoff game{'' if NG == 1 else 's'} with both teams set"}.get(
+        part, f"all {NG} games of {WL}")
+    part_note = {
+        "bowls": "<li><b>Bowls only.</b> Only bowl games and players on bowl teams. The Playoff has its own report.</li>",
+        "playoff": "<li><b>Playoff only.</b> Only Playoff games with both teams set, and only players on those teams. The bowls have their own report. "
+                   "The season-record pages (Best Overall record, Best Overall on the ladder, Touchdown tracker) are left out.</li>",
+    }.get(part, "<li><b>Playoffs.</b> Only this round's teams. The season-record pages (Best Overall record, Best Overall on the ladder, "
+                "Touchdown tracker) are left out of playoff reports.</li>" if playoff else "")
     def _d(g):
         dt = when(g)[0]; return f'{dt.strftime("%A")}, {dt.strftime("%b")} {dt.day}'
     rng = f"{_d(games[0])} through {_d(games[-1])}" if games else ""
@@ -1548,14 +1595,15 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
 {font_css or FONT_LINK}
 <style>{css}</style></head><body>
 <header class="cover">
-  <div class="kicker">{league_name} {week_label(D.league, D.week)} · {d.get("season", "")}</div>
+  <div class="kicker">{league_name} {WL} · {d.get("season", "")}</div>
   <h1>{E(title_txt)}</h1>
-  <p class="lede">Who is set up for a good game, and who is not, in all {NG} games of {week_label(D.league, D.week)}{", from " + rng if rng else ""}. After the game pages come {"three rankings" if floors else "two rankings"} across the whole slate: the best overall matchups, the players most likely to score a touchdown{" and the highest every-game floors at each position" if floors else ""}{", then how teams coming off a bye week have done" if bye_html else ""}.</p>
+  <p class="lede">Who is set up for a good game, and who is not, in {scope_txt}{", from " + rng if rng else ""}. After the game pages come {"three rankings" if floors else "two rankings"} across the whole slate: the best overall matchups, the players most likely to score a touchdown{" and the highest every-game floors at each position" if floors else ""}{", then how teams coming off a bye week have done" if bye_html else ""}.</p>
   <div class="notes"><h2>How to read this</h2><ul>
     <li><b>Method.</b> Each player's per-game production is compared with how the opposing defense ranks against his position (backs, receivers, tight ends) and against the pass. Ranks are out of {D.NT}; #1 is the stingiest defense.</li>
     <li><b>Source.</b> Every number comes from the {L} dashboard ({site}), with stats through Week {D.through}{f" and lines as of {gen.strftime('%b')} {gen.day}" if gen else ""}. The report is built automatically after each data update.</li>
     <li><b>Lines.</b> {"Every game has a spread and total in the data." if nlines == NG else f"{nlines} of the {NG} games have a spread and total so far; the rest show No line yet, and their team points in the TD ranking are estimates (est.)."}</li>
     {inj_note}
+    {part_note}
     <li><b>Green names.</b> Players on this week's Best Overall Matchups list are highlighted in green wherever they appear in the report, with their spot on the list beside them under Good spots. Under Touchdown watch, green marks players on the Most Likely to Score a TD list instead, with their spot on that list.</li>
   </ul></div>
 </header>
@@ -1563,17 +1611,17 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json):
 {"".join(cards)}
 {best_html}
 {best_track_html(best_log, top, league_name)}
-{best_record_html(best_log, league_name, D.week)}
-{best_ladder_html(best_log, D.league, league_name)}
+{"" if playoff else best_record_html(best_log, league_name, D.week)}
+{"" if playoff else best_ladder_html(best_log, D.league, league_name)}
 {td_html}
-{tracker_html(tracker, league_name, D.week) if tracker else ""}
+{tracker_html(tracker, league_name, D.week) if tracker and not playoff else ""}
 {floors_html}
 {bye_html}
 </body></html>'''
-    (out / "report.html").write_text(doc, encoding="utf-8")
+    (out / f"{name}.html").write_text(doc, encoding="utf-8")
     ids = [g["id"] for g in games]
-    (out / "report-games.json").write_text(json.dumps({"league": D.league, "week": D.week, "season": d.get("season"), "games": ids, "title": title_txt}, indent=1), encoding="utf-8")
-    return out / "report.html", ids, title_txt
+    (out / f"{name}-games.json").write_text(json.dumps({"league": D.league, "week": D.week, "season": d.get("season"), "part": part, "games": ids, "title": title_txt}, indent=1), encoding="utf-8")
+    return out / f"{name}.html", ids, title_txt
 
 
 def render_pdf(html_path, pdf_path, footer, browser=None):
@@ -1601,8 +1649,11 @@ if __name__ == "__main__":
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--font-css", default=None, help="replacement <link>/<style> for the Archivo font (offline builds)")
     a = ap.parse_args()
-    path, ids, title = build(ROOT, a.out, a.font_css)
-    print(f"wrote {path} ({len(ids)} games)")
-    if a.pdf:
-        render_pdf(path, Path(a.out) / "report.pdf", title)
-        print("wrote", Path(a.out) / "report.pdf")
+    # one report, or the college postseason's two: report.* first, then report-<part>.*
+    for i, part in enumerate(report_parts(Data(json.loads((ROOT / "data" / "data.json").read_text(encoding="utf-8"))))):
+        name = "report" if i == 0 else f"report-{part}"
+        path, ids, title = build(ROOT, a.out, a.font_css, part=part, name=name)
+        print(f"wrote {path} ({len(ids)} games)")
+        if a.pdf:
+            render_pdf(path, Path(a.out) / f"{name}.pdf", title)
+            print("wrote", Path(a.out) / f"{name}.pdf")
