@@ -14,11 +14,13 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 
 ## How changes get made
 
-- **Pull requests, merged after checks.** Don't push hand edits straight to `main`: `main`
-  is the live site. Open a pull request (one topic per PR), run the checks in "Testing a
-  change", and merge it yourself once they pass (squash, delete the branch). Then tell Ryan in
-  a line or two what went live, with the PR link. If a check fails, don't merge: fix it, or
-  leave the PR open and tell Ryan why.
+- **Pull requests, merged by Ryan (Dec 18, 2026).** Don't push hand edits straight to `main`:
+  `main` is the live site. Open a pull request (one topic per PR), run the checks in "Testing a
+  change", and leave it for Ryan to merge: his merge is the approval. Tell him in a line or two
+  what it changes, with the PR link, and say so if a check fails. The one exception is a
+  scheduled task, which merges its own data-file pull requests under its task file once the
+  checks pass. Until Dec 18, 2026 this bullet said "merge it yourself"; in practice Ryan merged,
+  and bb-value-board's rule already said so.
 - **Branches.** The repo deletes a pull request's branch when it merges (Settings, Nov 3,
   2026). For leftovers, run the **Delete merged branches** Action (`delete-merged-branches.yml`)
   by hand: dry run first (the default), then untick it. It only deletes branches with nothing
@@ -32,8 +34,9 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
 - **Ask first** if anything is unclear or a change could break the live site.
 - **Keep the landing page in step.** If the look or the page names change, check that
   rhyman7.github.io still matches (same graphite palette, Archivo, same page names and order).
-- **Out of scope here:** prediction and betting-model work belongs in the separate CFB/NFL
-  Model project, not in this repo.
+- **Out of scope here:** prediction and betting-model work belongs in rhyman7/fb-value-board (football) and
+  rhyman7/bb-value-board (basketball); one claude.ai Project, "CFB/NFL Model", covers every repo.
+  Not in this repo.
 - **What does commit straight to `main`** (automated, not hand edits): the weekly data
   update (`data/`, plus this week's starting QBs in `overrides/qb_starters.json`; see WEEKLY_PROMPT.md) and the **Build PDFs** Action (`pdf/`).
   Everything else goes through a PR.
@@ -44,9 +47,9 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   "(Value Board check)") and nothing in `data/`, so the game headers pick it up on the daily
   update's next build. The daily update still rewrites the whole list each run; it sees the
   correction as the previous check.
-- **Task merges are pre-approved.** `.claude/settings.json` lets Claude sessions, including the
-  scheduled tasks, merge their own PRs (`gh api -X PUT repos/rhyman7/cfb/pulls/<n>/merge`)
-  without stopping to ask. The checks above still decide whether a PR is merged. Keep it in
+- **Task merges are pre-approved (scheduled tasks only, Dec 18, 2026).** `.claude/settings.json` lets a
+  scheduled task merge its own data-file PRs (`gh api -X PUT repos/rhyman7/cfb/pulls/<n>/merge`)
+  without stopping to ask. A chat session does not use it: Ryan merges those. The checks above still decide whether a PR is merged. Keep it in
   step with the same file in `rhyman7/nfl` and `rhyman7/fb-value-board`.
 
 ## Site structure
