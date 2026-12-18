@@ -4790,39 +4790,27 @@
      }
     },
     "ALA": {
-     "rk": 20,
+     "rk": 17,
      "name": "Daniel Hill",
      "pos": "RB",
      "opp": "CIN",
      "log": "ALA|5079506",
      "kind": "scrim",
      "avg": 64.9,
-     "proj": 79.9,
+     "proj": 79.8,
      "v": "board",
-     "at": "2026-12-18T14:47Z",
+     "at": "2026-12-18T16:45Z",
      "lad": {
       "fd": [
        [
-        58.5,
+        63.5,
         -114
-       ],
-       [
-        49.5,
-        -174
-       ],
-       [
-        39.5,
-        -275
-       ],
-       [
-        29.5,
-        -500
        ]
       ]
      }
     },
     "TENN": {
-     "rk": 14,
+     "rk": 2,
      "name": "Braylon Staley",
      "pos": "WR",
      "opp": "IOWA",
@@ -4831,7 +4819,27 @@
      "avg": 36.2,
      "proj": 47.3,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z",
+     "lad": {
+      "fd": [
+       [
+        38.5,
+        -118
+       ],
+       [
+        29.5,
+        -200
+       ],
+       [
+        24.5,
+        -280
+       ],
+       [
+        19.5,
+        -420
+       ]
+      ]
+     }
     },
     "TEX": {
      "rk": 1,
@@ -4843,22 +4851,62 @@
      "avg": 60.7,
      "proj": 78.8,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z",
+     "lad": {
+      "fd": [
+       [
+        65.5,
+        -114
+       ],
+       [
+        59.5,
+        -146
+       ],
+       [
+        49.5,
+        -230
+       ],
+       [
+        39.5,
+        -380
+       ]
+      ]
+     }
     },
     "MIA": {
-     "rk": 18,
+     "rk": 3,
      "name": "Cooper Barkate",
      "pos": "WR",
      "opp": "TTU",
      "log": "MIA|4804878",
      "kind": "rec",
      "avg": 61.5,
-     "proj": 70.0,
+     "proj": 70.1,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z",
+     "lad": {
+      "fd": [
+       [
+        49.5,
+        -114
+       ],
+       [
+        39.5,
+        -182
+       ],
+       [
+        29.5,
+        -320
+       ],
+       [
+        24.5,
+        -450
+       ]
+      ]
+     }
     },
     "APP": {
-     "rk": 3,
+     "rk": 2,
      "name": "Jaquari Lewis",
      "pos": "RB",
      "opp": "MTSU",
@@ -4867,10 +4915,10 @@
      "avg": 71.8,
      "proj": 94.0,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "DEL": {
-     "rk": 16,
+     "rk": 14,
      "name": "Sean Wilson",
      "pos": "WR",
      "opp": "M-OH",
@@ -4879,10 +4927,10 @@
      "avg": 71.9,
      "proj": 79.4,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "GASO": {
-     "rk": 4,
+     "rk": 3,
      "name": "Josh Dallas",
      "pos": "WR",
      "opp": "TOL",
@@ -4891,10 +4939,10 @@
      "avg": 50.8,
      "proj": 61.6,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "WASH": {
-     "rk": 7,
+     "rk": 6,
      "name": "Dezmen Roebuck",
      "pos": "WR",
      "opp": "ASU",
@@ -4903,22 +4951,22 @@
      "avg": 60.7,
      "proj": 67.9,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "UL": {
-     "rk": 12,
+     "rk": 11,
      "name": "Steven Blanco",
      "pos": "RB",
      "opp": "JVST",
      "log": "UL|5194804",
      "kind": "scrim",
      "avg": 51.0,
-     "proj": 64.7,
+     "proj": 64.8,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "STAN": {
-     "rk": 2,
+     "rk": 1,
      "name": "Micah Ford",
      "pos": "RB",
      "opp": "ORST",
@@ -4927,10 +4975,10 @@
      "avg": 117.1,
      "proj": 128.6,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "CMU": {
-     "rk": 8,
+     "rk": 7,
      "name": "Nick Woodford",
      "pos": "RB",
      "opp": "MRSH",
@@ -4939,10 +4987,10 @@
      "avg": 58.5,
      "proj": 78.9,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "MINN": {
-     "rk": 10,
+     "rk": 9,
      "name": "Darius Taylor",
      "pos": "RB",
      "opp": "UCF",
@@ -4951,10 +4999,10 @@
      "avg": 65.0,
      "proj": 75.4,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "UCF": {
-     "rk": 19,
+     "rk": 16,
      "name": "Josh Derry",
      "pos": "WR",
      "opp": "MINN",
@@ -4963,22 +5011,22 @@
      "avg": 78.9,
      "proj": 86.9,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "ARMY": {
-     "rk": 6,
+     "rk": 5,
      "name": "Cale Hellums",
      "pos": "QB",
      "opp": "VT",
      "log": "ARMY|5150297",
      "kind": "pass",
      "avg": 53.5,
-     "proj": 90.5,
+     "proj": 90.7,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "CLEM": {
-     "rk": 9,
+     "rk": 8,
      "name": "Bryant Wesco Jr.",
      "pos": "WR",
      "opp": "OKST",
@@ -4987,10 +5035,10 @@
      "avg": 47.8,
      "proj": 58.0,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "PSU": {
-     "rk": 15,
+     "rk": 13,
      "name": "Benjamin Brahmer",
      "pos": "TE",
      "opp": "UK",
@@ -4999,10 +5047,10 @@
      "avg": 33.3,
      "proj": 38.9,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "NEB": {
-     "rk": 17,
+     "rk": 15,
      "name": "Luke Lindenmeyer",
      "pos": "TE",
      "opp": "FLA",
@@ -5011,10 +5059,10 @@
      "avg": 37.4,
      "proj": 41.9,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "USC": {
-     "rk": 13,
+     "rk": 12,
      "name": "Waymond Jordan",
      "pos": "RB",
      "opp": "MISS",
@@ -5023,10 +5071,10 @@
      "avg": 61.6,
      "proj": 74.4,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "OHIO": {
-     "rk": 21,
+     "rk": 18,
      "name": "Preston Bowman",
      "pos": "WR",
      "opp": "NDSU",
@@ -5035,10 +5083,10 @@
      "avg": 38.9,
      "proj": 55.4,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "LSU": {
-     "rk": 5,
+     "rk": 4,
      "name": "Dilin Jones",
      "pos": "RB",
      "opp": "ISU",
@@ -5047,10 +5095,10 @@
      "avg": 113.5,
      "proj": 121.5,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
     },
     "TOL": {
-     "rk": 22,
+     "rk": 19,
      "name": "Daryl Barnett Jr.",
      "pos": "WR",
      "opp": "GASO",
@@ -5059,7 +5107,95 @@
      "avg": 38.4,
      "proj": 51.6,
      "v": "board",
-     "at": "2026-12-18T14:47Z"
+     "at": "2026-12-18T16:45Z"
+    },
+    "M-OH": {
+     "rk": 21,
+     "name": "D'Shawntae Jones",
+     "pos": "RB",
+     "opp": "DEL",
+     "log": "M-OH|5193270",
+     "kind": "scrim",
+     "avg": 48.8,
+     "proj": 57.3,
+     "v": "board",
+     "at": "2026-12-18T16:45Z"
+    },
+    "ORST": {
+     "rk": 22,
+     "name": "DeCorion Temple",
+     "pos": "TE",
+     "opp": "STAN",
+     "log": "ORST|4869821",
+     "kind": "rec",
+     "avg": 31.9,
+     "proj": 35.5,
+     "v": "board",
+     "at": "2026-12-18T16:45Z"
+    },
+    "SC": {
+     "rk": 20,
+     "name": "Brady Hunt",
+     "pos": "TE",
+     "opp": "ECU",
+     "log": "SC|4683210",
+     "kind": "rec",
+     "avg": 22.7,
+     "proj": 27.4,
+     "v": "board",
+     "at": "2026-12-18T16:45Z"
+    },
+    "BYU": {
+     "rk": 4,
+     "name": "Walker Lyons",
+     "pos": "TE",
+     "opp": "IU",
+     "log": "BYU|5221043",
+     "kind": "rec",
+     "avg": 43.8,
+     "proj": 46.7,
+     "v": "board",
+     "at": "2026-12-18T16:45Z",
+     "lad": {
+      "fd": [
+       [
+        40.5,
+        -112
+       ]
+      ]
+     }
+    },
+    "IOWA": {
+     "rk": 5,
+     "name": "Reece Vander Zee",
+     "pos": "WR",
+     "opp": "TENN",
+     "log": "IOWA|5138293",
+     "kind": "rec",
+     "avg": 39.8,
+     "proj": 42.7,
+     "v": "board",
+     "at": "2026-12-18T16:45Z",
+     "lad": {
+      "fd": [
+       [
+        31.5,
+        -114
+       ],
+       [
+        29.5,
+        -130
+       ],
+       [
+        24.5,
+        -178
+       ],
+       [
+        19.5,
+        -250
+       ]
+      ]
+     }
     }
    }
   }

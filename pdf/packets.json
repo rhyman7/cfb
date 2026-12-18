@@ -2,9 +2,9 @@
  "season": 2026,
  "week": 20,
  "league": "cfb",
- "title": "CFB Bowls & Playoff Matchup Report",
+ "title": "CFB Bowls Matchup Report",
  "dataGeneratedAt": "2026-12-18T14:45:44.036427+00:00",
- "generatedAt": "2026-12-18T14:48:44Z",
+ "generatedAt": "2026-12-18T16:46:39Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,28 +19,29 @@
  ],
  "slate": {
   "best": [
-   46,
-   47,
-   48,
-   49,
-   50
+   35,
+   36,
+   37,
+   38,
+   39
   ],
   "td": [
-   51,
-   52,
-   53,
-   54
+   40,
+   41,
+   42,
+   43
   ],
   "floors": [
-   55,
-   56
+   44,
+   45
   ]
  },
  "games": [
   {
    "id": "401874405",
    "label": "CONN @ FAU",
-   "file": "CFB_Week20_CONN-FAU_packet",
+   "file": "CFB_Bowls_CONN-FAU_packet",
+   "set": "bowls",
    "pages": {
     "report": [
      2
@@ -61,7 +62,8 @@
   {
    "id": "401874406",
    "label": "CIN vs ALA",
-   "file": "CFB_Week20_CIN-ALA_packet",
+   "file": "CFB_Bowls_CIN-ALA_packet",
+   "set": "bowls",
    "pages": {
     "report": [
      3
@@ -82,10 +84,11 @@
   {
    "id": "401874295",
    "label": "IU @ BYU",
-   "file": "CFB_Week20_IU-BYU_packet",
+   "file": "CFB_Playoff_IU-BYU_packet",
+   "set": "playoff",
    "pages": {
     "report": [
-     4
+     2
     ],
     "matchup": [
      4,
@@ -103,10 +106,11 @@
   {
    "id": "401874296",
    "label": "IOWA @ TENN",
-   "file": "CFB_Week20_IOWA-TENN_packet",
+   "file": "CFB_Playoff_IOWA-TENN_packet",
+   "set": "playoff",
    "pages": {
     "report": [
-     5
+     3
     ],
     "matchup": [
      6,
@@ -124,10 +128,11 @@
   {
    "id": "401874297",
    "label": "BOIS @ TEX",
-   "file": "CFB_Week20_BOIS-TEX_packet",
+   "file": "CFB_Playoff_BOIS-TEX_packet",
+   "set": "playoff",
    "pages": {
     "report": [
-     6
+     4
     ],
     "matchup": [
      8,
@@ -145,10 +150,11 @@
   {
    "id": "401874298",
    "label": "TTU @ MIA",
-   "file": "CFB_Week20_TTU-MIA_packet",
+   "file": "CFB_Playoff_TTU-MIA_packet",
+   "set": "playoff",
    "pages": {
     "report": [
-     7
+     5
     ],
     "matchup": [
      10,
@@ -166,10 +172,11 @@
   {
    "id": "401874407",
    "label": "APP vs MTSU",
-   "file": "CFB_Week20_APP-MTSU_packet",
+   "file": "CFB_Bowls_APP-MTSU_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     8
+     4
     ],
     "matchup": [
      12,
@@ -187,10 +194,11 @@
   {
    "id": "401874408",
    "label": "WMU vs TXST",
-   "file": "CFB_Week20_WMU-TXST_packet",
+   "file": "CFB_Bowls_WMU-TXST_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     9
+     5
     ],
     "matchup": [
      14,
@@ -208,10 +216,11 @@
   {
    "id": "401874409",
    "label": "DEL vs M-OH",
-   "file": "CFB_Week20_DEL-M-OH_packet",
+   "file": "CFB_Bowls_DEL-M-OH_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     10
+     6
     ],
     "matchup": [
      16,
@@ -229,10 +238,11 @@
   {
    "id": "401874410",
    "label": "TOL vs GASO",
-   "file": "CFB_Week20_TOL-GASO_packet",
+   "file": "CFB_Bowls_TOL-GASO_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     11
+     7
     ],
     "matchup": [
      18,
@@ -250,10 +260,11 @@
   {
    "id": "401874411",
    "label": "ASU vs WASH",
-   "file": "CFB_Week20_ASU-WASH_packet",
+   "file": "CFB_Bowls_ASU-WASH_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     12
+     8
     ],
     "matchup": [
      20,
@@ -271,10 +282,11 @@
   {
    "id": "401874412",
    "label": "UL vs JVST",
-   "file": "CFB_Week20_UL-JVST_packet",
+   "file": "CFB_Bowls_UL-JVST_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     13
+     9
     ],
     "matchup": [
      22,
@@ -292,10 +304,11 @@
   {
    "id": "401874413",
    "label": "UTSA vs AFA",
-   "file": "CFB_Week20_UTSA-AFA_packet",
+   "file": "CFB_Bowls_UTSA-AFA_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     14
+     10
     ],
     "matchup": [
      24,
@@ -313,10 +326,11 @@
   {
    "id": "401915245",
    "label": "STAN vs ORST",
-   "file": "CFB_Week20_STAN-ORST_packet",
+   "file": "CFB_Bowls_STAN-ORST_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     15
+     11
     ],
     "matchup": [
      26,
@@ -334,10 +348,11 @@
   {
    "id": "401874414",
    "label": "LIB vs UNM",
-   "file": "CFB_Week20_LIB-UNM_packet",
+   "file": "CFB_Bowls_LIB-UNM_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     16
+     12
     ],
     "matchup": [
      28,
@@ -355,10 +370,11 @@
   {
    "id": "401874415",
    "label": "WYO vs TULN",
-   "file": "CFB_Week20_WYO-TULN_packet",
+   "file": "CFB_Bowls_WYO-TULN_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     17
+     13
     ],
     "matchup": [
      30,
@@ -376,10 +392,11 @@
   {
    "id": "401874416",
    "label": "SDSU vs UNLV",
-   "file": "CFB_Week20_SDSU-UNLV_packet",
+   "file": "CFB_Bowls_SDSU-UNLV_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     18
+     14
     ],
     "matchup": [
      32,
@@ -397,10 +414,11 @@
   {
    "id": "401874417",
    "label": "UVA vs NU",
-   "file": "CFB_Week20_UVA-NU_packet",
+   "file": "CFB_Bowls_UVA-NU_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     19
+     15
     ],
     "matchup": [
      34,
@@ -418,10 +436,11 @@
   {
    "id": "401874418",
    "label": "JMU vs PITT",
-   "file": "CFB_Week20_JMU-PITT_packet",
+   "file": "CFB_Bowls_JMU-PITT_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     20
+     16
     ],
     "matchup": [
      36,
@@ -439,10 +458,11 @@
   {
    "id": "401874419",
    "label": "ILL vs UNC",
-   "file": "CFB_Week20_ILL-UNC_packet",
+   "file": "CFB_Bowls_ILL-UNC_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     21
+     17
     ],
     "matchup": [
      38,
@@ -460,10 +480,11 @@
   {
    "id": "401874420",
    "label": "MRSH vs CMU",
-   "file": "CFB_Week20_MRSH-CMU_packet",
+   "file": "CFB_Bowls_MRSH-CMU_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     22
+     18
     ],
     "matchup": [
      40,
@@ -481,10 +502,11 @@
   {
    "id": "401874422",
    "label": "MINN vs UCF",
-   "file": "CFB_Week20_MINN-UCF_packet",
+   "file": "CFB_Bowls_MINN-UCF_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     23
+     19
     ],
     "matchup": [
      42,
@@ -502,10 +524,11 @@
   {
    "id": "401874423",
    "label": "ARMY vs VT",
-   "file": "CFB_Week20_ARMY-VT_packet",
+   "file": "CFB_Bowls_ARMY-VT_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     24
+     20
     ],
     "matchup": [
      44,
@@ -523,10 +546,11 @@
   {
    "id": "401915453",
    "label": "DUKE vs ARIZ",
-   "file": "CFB_Week20_DUKE-ARIZ_packet",
+   "file": "CFB_Bowls_DUKE-ARIZ_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     25
+     21
     ],
     "matchup": [
      46,
@@ -544,10 +568,11 @@
   {
    "id": "401874424",
    "label": "ECU vs SC",
-   "file": "CFB_Week20_ECU-SC_packet",
+   "file": "CFB_Bowls_ECU-SC_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     26
+     22
     ],
     "matchup": [
      48,
@@ -565,10 +590,11 @@
   {
    "id": "401874425",
    "label": "OKST vs CLEM",
-   "file": "CFB_Week20_OKST-CLEM_packet",
+   "file": "CFB_Bowls_OKST-CLEM_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     27
+     23
     ],
     "matchup": [
      50,
@@ -586,10 +612,11 @@
   {
    "id": "401874426",
    "label": "HOU vs ORE",
-   "file": "CFB_Week20_HOU-ORE_packet",
+   "file": "CFB_Bowls_HOU-ORE_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     28
+     24
     ],
     "matchup": [
      52,
@@ -607,10 +634,11 @@
   {
    "id": "401874427",
    "label": "LOU vs AUB",
-   "file": "CFB_Week20_LOU-AUB_packet",
+   "file": "CFB_Bowls_LOU-AUB_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     29
+     25
     ],
     "matchup": [
      54,
@@ -628,10 +656,11 @@
   {
    "id": "401874428",
    "label": "PSU vs UK",
-   "file": "CFB_Week20_PSU-UK_packet",
+   "file": "CFB_Bowls_PSU-UK_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     30
+     26
     ],
     "matchup": [
      56,
@@ -647,34 +676,17 @@
    "missing": []
   },
   {
-   "id": "401874299",
-   "label": "TBD vs UTAH",
-   "file": "CFB_Week20_TBD-UTAH_packet",
+   "id": "401874429",
+   "label": "FLA vs NEB",
+   "file": "CFB_Bowls_FLA-NEB_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     31
+     27
     ],
     "matchup": [
      58,
      59
-    ]
-   },
-   "missing": [
-    "EPA",
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874429",
-   "label": "FLA vs NEB",
-   "file": "CFB_Week20_FLA-NEB_packet",
-   "pages": {
-    "report": [
-     32
-    ],
-    "matchup": [
-     60,
-     61
     ],
     "epa": [
      32
@@ -688,14 +700,15 @@
   {
    "id": "401874396",
    "label": "SMU vs UCLA",
-   "file": "CFB_Week20_SMU-UCLA_packet",
+   "file": "CFB_Bowls_SMU-UCLA_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     33
+     28
     ],
     "matchup": [
-     62,
-     63
+     60,
+     61
     ],
     "epa": [
      33
@@ -709,14 +722,15 @@
   {
    "id": "401874430",
    "label": "USC vs MISS",
-   "file": "CFB_Week20_USC-MISS_packet",
+   "file": "CFB_Bowls_USC-MISS_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     34
+     29
     ],
     "matchup": [
-     64,
-     65
+     62,
+     63
     ],
     "epa": [
      34
@@ -730,14 +744,15 @@
   {
    "id": "401874431",
    "label": "BAY vs MIZ",
-   "file": "CFB_Week20_BAY-MIZ_packet",
+   "file": "CFB_Bowls_BAY-MIZ_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     35
+     30
     ],
     "matchup": [
-     66,
-     67
+     64,
+     65
     ],
     "epa": [
      35
@@ -749,70 +764,17 @@
    "missing": []
   },
   {
-   "id": "401874320",
-   "label": "TBD vs ND",
-   "file": "CFB_Week20_TBD-ND_packet",
-   "pages": {
-    "report": [
-     36
-    ],
-    "matchup": [
-     68,
-     69
-    ]
-   },
-   "missing": [
-    "EPA",
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874342",
-   "label": "TBD vs UGA",
-   "file": "CFB_Week20_TBD-UGA_packet",
-   "pages": {
-    "report": [
-     37
-    ],
-    "matchup": [
-     70,
-     71
-    ]
-   },
-   "missing": [
-    "EPA",
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874321",
-   "label": "TBD vs WAKE",
-   "file": "CFB_Week20_TBD-WAKE_packet",
-   "pages": {
-    "report": [
-     38
-    ],
-    "matchup": [
-     72,
-     73
-    ]
-   },
-   "missing": [
-    "EPA",
-    "Value board"
-   ]
-  },
-  {
    "id": "401874432",
    "label": "OU vs WIS",
-   "file": "CFB_Week20_OU-WIS_packet",
+   "file": "CFB_Bowls_OU-WIS_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     39
+     31
     ],
     "matchup": [
-     74,
-     75
+     66,
+     67
     ],
     "epa": [
      36
@@ -826,14 +788,15 @@
   {
    "id": "401874433",
    "label": "MEM vs LT",
-   "file": "CFB_Week20_MEM-LT_packet",
+   "file": "CFB_Bowls_MEM-LT_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     40
+     32
     ],
     "matchup": [
-     76,
-     77
+     68,
+     69
     ],
     "epa": [
      37
@@ -847,14 +810,15 @@
   {
    "id": "401923399",
    "label": "OHIO vs NDSU",
-   "file": "CFB_Week20_OHIO-NDSU_packet",
+   "file": "CFB_Bowls_OHIO-NDSU_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     41
+     33
     ],
     "matchup": [
-     78,
-     79
+     70,
+     71
     ],
     "epa": [
      38
@@ -868,14 +832,15 @@
   {
    "id": "401874395",
    "label": "ISU vs LSU",
-   "file": "CFB_Week20_ISU-LSU_packet",
+   "file": "CFB_Bowls_ISU-LSU_packet",
+   "set": "bowls",
    "pages": {
     "report": [
-     42
+     34
     ],
     "matchup": [
-     80,
-     81
+     72,
+     73
     ],
     "epa": [
      39
@@ -885,60 +850,51 @@
     ]
    },
    "missing": []
-  },
-  {
-   "id": "401874300",
-   "label": "TBD vs TBD",
-   "file": "CFB_Week20_TBD-TBD_packet",
-   "pages": {
-    "report": [
+  }
+ ],
+ "sets": {
+  "bowls": {
+   "label": "Bowls",
+   "title": "CFB Bowls Matchup Report",
+   "report": "report.pdf",
+   "slate": {
+    "best": [
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "td": [
+     40,
+     41,
+     42,
      43
     ],
-    "matchup": [
-     82,
-     83
-    ]
-   },
-   "missing": [
-    "EPA",
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874301",
-   "label": "TBD vs TBD",
-   "file": "CFB_Week20_TBD-TBD_packet",
-   "pages": {
-    "report": [
-     44
-    ],
-    "matchup": [
-     84,
-     85
-    ]
-   },
-   "missing": [
-    "EPA",
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874322",
-   "label": "TBD vs TBD",
-   "file": "CFB_Week20_TBD-TBD_packet",
-   "pages": {
-    "report": [
+    "floors": [
+     44,
      45
-    ],
-    "matchup": [
-     86,
-     87
     ]
-   },
-   "missing": [
-    "EPA",
-    "Value board"
-   ]
+   }
+  },
+  "playoff": {
+   "label": "Playoff",
+   "title": "CFB Playoff Matchup Report",
+   "report": "report-playoff.pdf",
+   "slate": {
+    "best": [
+     6,
+     7
+    ],
+    "td": [
+     8,
+     9
+    ],
+    "floors": [
+     10,
+     11
+    ]
+   }
   }
- ]
+ }
 }
