@@ -6,6 +6,10 @@
 // This file assembles a packet in the browser with pdf-lib (vendor/pdf-lib.min.js, loaded only
 // when a button is pressed), so the repo stores each week's pages once.
 //
+// In the college postseason packets.json has "sets" (Bowls and Playoff, Dec 18, 2026): each set has
+// its own report file and whole-slate pages, and every game names its set, so a Playoff packet
+// holds only Playoff pages and a bowl packet only bowl pages.
+//
 // Same file in both dashboards (rhyman7/cfb and rhyman7/nfl). It wires whichever of these is on
 // the page and leaves them hidden until packets.json is for the week the page shows:
 //   #packetAll  (This Week's Matchups)  Print Packets / Save Packets (data-pick="print" | "save").
@@ -61,8 +65,20 @@
     return LIB;
   }
 
-  async function source(PDFLib, key) {
-    const name = MAN.files[key];
+  // The set a game belongs to (college postseason: Bowls or Playoff), or null in an ordinary week.
+  function setOf(g) {
+    return (MAN.sets && g && g.set && MAN.sets[g.set]) || null;
+  }
+
+  // The sets of the chosen games, in the order packets.json lists them; [null] in an ordinary week.
+  function setsOf(games) {
+    if (!MAN.sets) return [null];
+    const keys = new Set(games.map(g => g.set));
+    return Object.keys(MAN.sets).filter(k => keys.has(k)).map(k => MAN.sets[k]);
+  }
+
+  async function source(PDFLib, key, set) {
+    const name = key === "report" && set ? set.report : MAN.files[key];
     if (!name) return null;
     if (!FILES[name]) {
       FILES[name] = fetch("pdf/" + name + "?v=" + encodeURIComponent(MAN.generatedAt), { cache: "no-cache" })
@@ -77,7 +93,9 @@
   async function assemble(games, parts, slateKeys, status) {
     const PDFLib = await loadLib();
     const out = await PDFLib.PDFDocument.create();
-    out.setTitle(games.length === 1 && !slateKeys.length ? `${games[0].label} · ${MAN.title} packet` : `${MAN.title}: game packets`);
+    const groups = setsOf(games);
+    const title = groups.length === 1 && groups[0] ? groups[0].title : MAN.title;
+    out.setTitle(games.length === 1 && !slateKeys.length ? `${games[0].label} · ${title} packet` : `${title}: game packets`);
     const keys = PART_ORDER.filter(k => parts.includes(k));
     if (keys.length) {
       for (let i = 0; i < games.length; i++) {
@@ -86,20 +104,24 @@
         for (const key of keys) {
           const idx = g.pages[key];
           if (!idx || !idx.length) continue;
-          const src = await source(PDFLib, key);
+          const src = await source(PDFLib, key, setOf(g));
           if (!src) continue;
           const copied = await out.copyPages(src, idx);
           copied.forEach(p => out.addPage(p));
         }
       }
     }
-    for (const key of SLATE_ORDER) {
-      const idx = slateKeys.includes(key) && MAN.slate && MAN.slate[key];
-      if (!idx || !idx.length) continue;
-      const src = await source(PDFLib, "report");
-      if (!src) continue;
-      const copied = await out.copyPages(src, idx);
-      copied.forEach(p => out.addPage(p));
+    // the rankings of each set the chosen games belong to (one set on a Bowls or Playoff tab)
+    for (const set of groups) {
+      const slate = set ? set.slate : MAN.slate;
+      for (const key of SLATE_ORDER) {
+        const idx = slateKeys.includes(key) && slate && slate[key];
+        if (!idx || !idx.length) continue;
+        const src = await source(PDFLib, "report", set);
+        if (!src) continue;
+        const copied = await out.copyPages(src, idx);
+        copied.forEach(p => out.addPage(p));
+      }
     }
     if (!out.getPageCount()) throw new Error("nothing to print");
     return out.save();
@@ -133,9 +155,11 @@
 
   function packetName(games, parts, slateKeys) {
     const L = MAN.league.toUpperCase();
-    if (!parts.length) return `${L}_Week${MAN.week}_Rankings.pdf`;
+    const groups = setsOf(games);
+    const wk = groups.length === 1 && groups[0] ? groups[0].label : `Week${MAN.week}`;
+    if (!parts.length) return `${L}_${wk}_Rankings.pdf`;
     if (games.length === 1 && !slateKeys.length) return `${games[0].file}.pdf`;
-    return `${L}_Week${MAN.week}_Game_Packets.pdf`;
+    return `${L}_${wk}_Game_Packets.pdf`;
   }
 
   async function run(act, games, parts, slateKeys, say) {
@@ -275,7 +299,8 @@
     if (!SEL.size) return;
     const act = PICK;
     if (DLG) DLG.remove();
-    const hasSlate = k => !!(MAN.slate && MAN.slate[k] && MAN.slate[k].length);
+    const picked = setsOf(MAN.games.filter(g => SEL.has(g.id)));
+    const hasSlate = k => picked.some(set => { const sl = set ? set.slate : MAN.slate; return !!(sl && sl[k] && sl[k].length); });
     const row = r => {
       const off = r.slate && !hasSlate(r.key);
       return `<label class="pk-rep${off ? " off" : ""}"><input type="checkbox" value="${r.key}"${off ? " disabled" : ""}>`

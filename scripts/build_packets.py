@@ -11,6 +11,12 @@ Highest Floors, Coming Off a Bye) under "slate". The site's
 packets.js reads it and assembles a packet in the browser (one game, or every game) to print
 or save, so the repo stores each week's pages once instead of a copy per packet.
 
+In the college postseason (week 20) the report is two reports, Bowls and Playoff, each with only
+its own games and its own teams' players (Ryan, Dec 18, 2026): the first with games is
+pdf/report.pdf and the second pdf/report-playoff.pdf. packets.json then lists them under "sets"
+(each with its title, report file and "slate" pages) and every game names its "set", so a
+Playoff packet never holds a bowl page. Other weeks have one report and no "sets".
+
 The same file runs in both dashboards (rhyman7/cfb and rhyman7/nfl). A part with no page for
 a game (say, a game the value board does not model) is left out of that packet and listed
 under "missing" in packets.json.
@@ -94,15 +100,23 @@ def main():
     tmp = OUT / "_work"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
-    report_html, ids, title = build_report.build(ROOT, tmp, a.font_css, vb=a.value_board)
+    # one report, or the college postseason's two (Bowls, Playoff): report.pdf, then report-<part>.pdf
+    sets = []
+    for i, part in enumerate(build_report.report_parts(D)):
+        name = "report" if i == 0 else f"report-{part}"
+        html_path, part_ids, part_title = build_report.build(ROOT, tmp, a.font_css, vb=a.value_board, part=part, name=name)
+        sets.append(dict(key=part, html=html_path, ids=part_ids, title=part_title, file=f"{name}.pdf", slate={}))
+    in_report = {gid for s_ in sets for gid in s_["ids"]}
+    ids = [gid for gid in games if gid in in_report]   # every report's games, by kickoff
+    title = sets[0]["title"]
     if not ids:
-        # no games left on the slate (the regular season is over; bowls and the CFP are out of the
-        # dashboard's scope): keep the last packets as they are instead of failing
+        # no games left on the slate (e.g. a week with nothing unplayed): keep the last packets
+        # as they are instead of failing the page-count check on a placeholder print
         print(f"No unplayed games for week {week}; game packets left as they are")
         shutil.rmtree(tmp, ignore_errors=True)
         return
     pages = {gid: {} for gid in ids}
-    slate = {}   # report.pdf pages of the whole-slate rankings: "best", "td", "floors" and "bye"
+    set_of = {gid: s_["key"] for s_ in sets for gid in s_["ids"]}
 
     vb = Path(a.value_board)
     vb_page = vb / ("docs/cfb/index.html" if league == "cfb" else "docs/index.html")
@@ -115,32 +129,36 @@ def main():
             page = browser.new_page(viewport={"width": 1280, "height": 900}, timezone_id="America/New_York", locale="en-US")   # GitHub runners are UTC; kickoffs print in ET
             page.add_init_script("window.print = () => {}")
 
-            # 1. Weekly Matchup Report, split by its "Game n of N" eyebrow
-            build_report.render_pdf(report_html, OUT / "report.pdf", title, browser)
-            files["report"] = "report.pdf"
-            n = len(ids)
-            # whitespace is dropped first: newer pypdf spaces out the letter-spaced eyebrow
-            # ("G A M E 1 O F  14") and older ones can run it into the next word ("OF 14NE")
-            rt = texts(PdfReader(str(OUT / "report.pdf")))
-            for i, t in enumerate(rt):
-                m = re.search(rf"game(\d+)of{n}", re.sub(r"\s+", "", t), re.I)
-                if m and 1 <= int(m.group(1)) <= n:
-                    pages[ids[int(m.group(1)) - 1]].setdefault("report", [i])
-            print("report:", sum("report" in v for v in pages.values()), "of", n)
-            # the whole-slate rankings after the game pages: Best Overall Matchups, Most Likely to
-            # Score a TD (with the TD tracker after it), Highest Floors, then Coming Off a Bye, each
-            # running until the next one starts (or the end)
-            last_game = max((i for v in pages.values() for i in v.get("report", [])), default=-1)
-            flat = [re.sub(r"\s+", "", t).lower() for t in rt]
-            starts = {}
-            for key, head in (("best", "bestoverallmatchups"), ("td", "mostlikelytoscoreatd"), ("floors", "highestfloors"),
-                              ("bye", "comingoffabye")):
-                starts[key] = next((i for i in range(last_game + 1, len(flat)) if head in flat[i]), None)
-            found = sorted((i, k) for k, i in starts.items() if i is not None)
-            for j, (i, key) in enumerate(found):
-                end = found[j + 1][0] if j + 1 < len(found) else len(flat)
-                slate[key] = list(range(i, end))
-            print("slate rankings:", {k: v for k, v in slate.items()})
+            # 1. Weekly Matchup Report (one per set), split by its "Game n of N" eyebrow
+            files["report"] = sets[0]["file"]
+            for s_ in sets:
+                build_report.render_pdf(s_["html"], OUT / s_["file"], s_["title"], browser)
+                sids, n = s_["ids"], len(s_["ids"])
+                # whitespace is dropped first: newer pypdf spaces out the letter-spaced eyebrow
+                # ("G A M E 1 O F  14") and older ones can run it into the next word ("OF 14NE")
+                rt = texts(PdfReader(str(OUT / s_["file"])))
+                for i, t in enumerate(rt):
+                    m = re.search(rf"game(\d+)of{n}(?!\d)", re.sub(r"\s+", "", t), re.I)
+                    if m and 1 <= int(m.group(1)) <= n:
+                        pages[sids[int(m.group(1)) - 1]].setdefault("report", [i])
+                print(f"report ({s_['file']}):", sum("report" in pages[g] for g in sids), "of", n)
+                # the whole-slate rankings after the game pages: Best Overall Matchups, Most Likely to
+                # Score a TD (with the TD tracker after it), Highest Floors, then Coming Off a Bye, each
+                # running until the next one starts (or the end). "slate" holds this report's pages of each.
+                last_game = max((i for g in sids for i in pages[g].get("report", [])), default=-1)
+                flat = [re.sub(r"\s+", "", t).lower() for t in rt]
+                starts = {}
+                for key, head in (("best", "bestoverallmatchups"), ("td", "mostlikelytoscoreatd"), ("floors", "highestfloors"),
+                                  ("bye", "comingoffabye")):
+                    starts[key] = next((i for i in range(last_game + 1, len(flat)) if head in flat[i]), None)
+                found = sorted((i, k) for k, i in starts.items() if i is not None)
+                for j, (i, key) in enumerate(found):
+                    end = found[j + 1][0] if j + 1 < len(found) else len(flat)
+                    s_["slate"][key] = list(range(i, end))
+                print("slate rankings:", s_["slate"])
+            for old in OUT.glob("report-*.pdf"):   # a second report from an earlier build that this one doesn't have
+                if old.name not in {s_["file"] for s_ in sets}:
+                    old.unlink()
 
             # 2. Printed matchups: count each game's pages, then print them all in one file
             ready = "#printAllBtn:not([disabled])"
@@ -244,10 +262,12 @@ def main():
     summary = []
     for gid in ids:
         g = games[gid]
+        part = set_of.get(gid)
         summary.append({
             "id": gid,
             "label": f'{g["away"]["abbr"]} {"vs" if g["neutral"] else "@"} {g["home"]["abbr"]}',
-            "file": re.sub(r"[^A-Za-z0-9_-]", "", f'{league.upper()}_Week{week}_{g["away"]["abbr"]}-{g["home"]["abbr"]}_packet'),
+            "file": re.sub(r"[^A-Za-z0-9_-]", "", f'{league.upper()}_{build_report.PARTS[part] if part else f"Week{week}"}_{g["away"]["abbr"]}-{g["home"]["abbr"]}_packet'),
+            **({"set": part} if part else {}),
             "pages": {k: pages[gid][k] for k in order4 if k in pages[gid]},
             "missing": [names[k] for k in order4 if k not in pages[gid]],
         })
@@ -260,9 +280,12 @@ def main():
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "files": files,
         "parts": [names[k] for k in order4],
-        "slate": slate,
+        "slate": sets[0]["slate"],
         "games": summary,
     }
+    if sets[0]["key"]:
+        manifest["sets"] = {s_["key"]: {"label": build_report.PARTS[s_["key"]], "title": s_["title"], "report": s_["file"], "slate": s_["slate"]}
+                            for s_ in sets}
     (OUT / "packets.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     full = sum(not s["missing"] for s in summary)
     print(f"packets.json: {len(summary)} games, {full} with all four parts, week {week}")

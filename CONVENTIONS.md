@@ -412,12 +412,25 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   college value board updates. `pdf/manifest.json` says which week it's for; the link only
   shows when it matches the week on the page. There are no per-game matchup PDFs (50+ games a
   week); the game packets below cover that. Don't hand-edit anything in `pdf/`.
+- **Bowl and playoff reports are separate (Ryan, Dec 18, 2026).** The college postseason (week 20)
+  is two Weekly Matchup Reports, like the site's two tabs: **Bowls** and **Playoff**. Each holds only
+  its own games and only its own teams' players, in the game pages and in Best Overall Matchups,
+  Likeliest TD Scorers and Highest Floors; nothing is shared. A Playoff game joins once both teams
+  are set. Playoff reports (the college Playoff report and the NFL's Wild Card to Super Bowl weeks)
+  **leave out the season-record pages** (Best Overall record, Best Overall on the ladder, Touchdown
+  tracker), which list every team's past picks; the Bowls report and regular-season reports keep
+  them. Stats stay regular season only. Code: `PARTS`, `part_games()`, `report_parts()` and
+  `is_playoff()` in `scripts/build_report.py`. `build_packets.py` writes the first report with games
+  as `pdf/report.pdf` and the second as `pdf/report-playoff.pdf`, and `packets.json` lists them
+  under `sets` (title, report file, `slate` pages) with each game's `set`; `packets.js` takes a
+  game's report page and the whole-week pages from its own set, so a packet printed from the Playoff
+  tab holds only Playoff pages. Other weeks have one report and no `sets`. Tested in
+  `tests/test_report_parts.py` (the same file in rhyman7/nfl and rhyman7/cfb).
 - **Game packets** (`packets.js`, `scripts/build_report.py`, `scripts/build_packets.py`,
   `scripts/report.css`, `vendor/pdf-lib.min.js`). For every game, four parts back to back:
   the Weekly Matchup Report page, the printed matchup, the EPA matchup page and the value
   board's matchup. Each matchup page has **Print packet / Save packet** (that game's four parts).
-  When the week has no unplayed games (e.g. after Army–Navy, since bowls and the CFP are out of
-  scope), `build_packets.py` logs it and exits cleanly, leaving the last packets as they are
+  When the week has no unplayed games, `build_packets.py` logs it and exits cleanly, leaving the last packets as they are
   (Dec 14, 2026; the Build PDFs workflow used to fail every run on an empty slate).
 - This Week's Matchups has only **Print packets / Save packets** (no Print all, Download PDF or
   report buttons). Pressing one puts a checkbox to the left of every game that has a packet
@@ -545,8 +558,9 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   its matchup page shows only the header. Live scores and lines ask ESPN for season type 3, week 1.
   Code: `POSTSEASON_WEEK`/`in_scope()` in `scripts/build_data.py`, `POST_WEEK`/`weekName()`/
   `weekTabs()`/`renderPlayoff()` in `app.js`, `espnWeekQuery()` in `live.js`.
-  The Weekly Matchup Report names week 20 "Bowls & Playoff" (`week_label()` in
-  `scripts/build_report.py`, the same file as the nfl repo's). Stats are built from scratch each run.
+  The Weekly Matchup Report for week 20 is two reports, "Bowls" and "Playoff" (`week_label()` and
+  `report_parts()` in `scripts/build_report.py`, the same file as the nfl repo's; see "Bowl and playoff
+  reports are separate" above). Stats are built from scratch each run.
 - **Build:** `python scripts/build_data.py` from the repo root writes `data/data.json`,
   `data/epa.json` (via `scripts/epa_ratings.py`, when play-by-play downloads),
   `data/season.json` and the `data/weeks/<N>.json` that changed. `scripts/situational.py`
