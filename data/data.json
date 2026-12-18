@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T14:37:00.735217+00:00",
+ "generatedAt": "2026-12-18T14:45:44.036427+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -77895,7 +77895,7 @@
     "conference": "American",
     "score": null,
     "abbr": "MEM",
-    "qb": "Marcus Stokes"
+    "qb": "Air Noland"
    },
    "home": {
     "name": "Louisiana Tech",
@@ -80092,7 +80092,7 @@
  "hasTargets": true,
  "notes": [
   "lines for 33 Week 20 games from the value board's market line (cfbfastR has none for them)",
-  "starting QBs for 80 teams applied from overrides/qb_starters.json",
+  "starting QBs for 78 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 37 of 47 Week 20 games from the week's first build"
  ],
  "leagueAverage": {
