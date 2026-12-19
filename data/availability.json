@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "fetched": "2026-12-19T06:14:18Z",
+ "fetched": "2026-12-19T17:40:24Z",
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
  "today": "2026-12-19",
  "failed": [],
@@ -36,10 +36,107 @@
    "live": 0
   },
   "CFP": {
-   "reports": 1,
-   "teams": 2,
-   "live": 0
+   "reports": 2,
+   "teams": 4,
+   "live": 2
   }
  },
- "teams": {}
+ "teams": {
+  "Iowa": {
+   "conf": "CFP",
+   "report_id": "10004042",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "09:30:00",
+   "game_date": "2026-12-19",
+   "game_time": "11:00:00",
+   "location": "Knoxville, TN",
+   "opponent": "Tennessee",
+   "players": [
+    {
+     "name": "KJ Parker",
+     "pos": "WR",
+     "number": "1",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Tyler Brown",
+     "pos": "DB",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kamari Moulton",
+     "pos": "RB",
+     "number": "28",
+     "status": "Out",
+     "season_out": true
+    }
+   ]
+  },
+  "Tennessee": {
+   "conf": "CFP",
+   "report_id": "10004042",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "09:30:00",
+   "game_date": "2026-12-19",
+   "game_time": "11:00:00",
+   "location": "Knoxville, TN",
+   "opponent": "Iowa",
+   "players": [
+    {
+     "name": "Ethan Davis",
+     "pos": "TE",
+     "number": "0",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Mike Matthews",
+     "pos": "WR",
+     "number": "4",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Faizon Brandon",
+     "pos": "QB",
+     "number": "11",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Daune Morris",
+     "pos": "RB",
+     "number": "17",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Tyree Weathersby",
+     "pos": "DL",
+     "number": "18",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nic Moore",
+     "pos": "OL",
+     "number": "58",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Wendell Moe Jr.",
+     "pos": "OL",
+     "number": "75",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  }
+ }
 }
