@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T14:36:49.600135+00:00",
+ "generatedAt": "2026-12-19T14:44:38.385961+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76588,7 +76588,7 @@
     "conference": "MAC",
     "score": null,
     "abbr": "TOL",
-    "qb": "John Alan Richter"
+    "qb": "Khamoni Robinson"
    },
    "home": {
     "name": "Georgia Southern",
@@ -76688,7 +76688,7 @@
     "conference": "CUSA",
     "score": null,
     "abbr": "JVST",
-    "qb": "Caden Creel"
+    "qb": "Jack Moran"
    },
    "lineSource": "board",
    "lineOpen": {
@@ -77902,7 +77902,7 @@
     "conference": "Sun Belt",
     "score": null,
     "abbr": "LT",
-    "qb": "Blake Baker"
+    "qb": "Jackson Bradley"
    },
    "lineSource": "board",
    "lineOpen": {
@@ -80089,8 +80089,9 @@
  "hasTargets": true,
  "notes": [
   "lines for 31 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 78 teams applied from overrides/qb_starters.json",
-  "lineOpen kept for 37 of 47 Week 20 games from the week's first build"
+  "lineOpen kept for 38 of 47 Week 20 games from the week's first build"
  ],
  "leagueAverage": {
   "rushTdG": 1.7,
