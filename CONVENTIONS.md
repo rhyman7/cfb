@@ -29,8 +29,9 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   live pages you changed. If something broke, revert right away (a revert PR, merged the same
   way) and tell Ryan.
 - **Both dashboards.** Design and feature changes go to both this site and the NFL site
-  unless Ryan says otherwise. Open and merge the matching PR in `rhyman7/nfl`, and don't call
-  the change finished until both are merged.
+  unless Ryan says otherwise. Open the matching PR in `rhyman7/nfl` too, and don't call
+  the change finished until Ryan has merged both (wording fixed Dec 18, 2026, review item B4; it
+  said "open and merge").
 - **Ask first** if anything is unclear or a change could break the live site.
 - **Keep the landing page in step.** If the look or the page names change, check that
   rhyman7.github.io still matches (same graphite palette, Archivo, same page names and order).
