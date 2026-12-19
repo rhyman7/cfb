@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-18T23:45:08.560293+00:00",
+ "generatedAt": "2026-12-19T06:14:18.603147+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -143,26 +143,7 @@
   "Wisconsin": "2026-12-18",
   "Wyoming": "2026-12-18"
  },
- "reports": {
-  "BYU": {
-   "conf": "CFP",
-   "report": "Game Day",
-   "published": "2026-12-18",
-   "posted": "17:30:00",
-   "game_date": "2026-12-18",
-   "opponent": "Indiana",
-   "listed": 4
-  },
-  "Indiana": {
-   "conf": "CFP",
-   "report": "Game Day",
-   "published": "2026-12-18",
-   "posted": "17:30:00",
-   "game_date": "2026-12-18",
-   "opponent": "BYU",
-   "listed": 5
-  }
- },
+ "reports": {},
  "players": {
   "AFA|5238868": {
    "s": "O",
