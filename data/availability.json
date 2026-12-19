@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "fetched": "2026-12-19T17:40:24Z",
+ "fetched": "2026-12-19T21:25:22Z",
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
  "today": "2026-12-19",
  "failed": [],
@@ -36,12 +36,46 @@
    "live": 0
   },
   "CFP": {
-   "reports": 2,
-   "teams": 4,
-   "live": 2
+   "reports": 3,
+   "teams": 6,
+   "live": 4
   }
  },
  "teams": {
+  "Boise State": {
+   "conf": "CFP",
+   "report_id": "10004046",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "13:00:00",
+   "game_date": "2026-12-19",
+   "game_time": "14:30:00",
+   "location": "Austin, TX",
+   "opponent": "Texas",
+   "players": [
+    {
+     "name": "Josiah Alanis",
+     "pos": "S",
+     "number": "33",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Carson Rasmussen",
+     "pos": "OL",
+     "number": "64",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Mikaio Edward",
+     "pos": "DL",
+     "number": "97",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
   "Iowa": {
    "conf": "CFP",
    "report_id": "10004042",
@@ -133,6 +167,61 @@
      "name": "Wendell Moe Jr.",
      "pos": "OL",
      "number": "75",
+     "status": "Out",
+     "season_out": false
+    }
+   ]
+  },
+  "Texas": {
+   "conf": "CFP",
+   "report_id": "10004046",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "13:00:00",
+   "game_date": "2026-12-19",
+   "game_time": "14:30:00",
+   "location": "Austin, TX",
+   "opponent": "Boise State",
+   "players": [
+    {
+     "name": "Hollywood Smothers",
+     "pos": "RB",
+     "number": "2",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Kobe Black",
+     "pos": "DB",
+     "number": "6",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Laurence Seymore III",
+     "pos": "OL",
+     "number": "50",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Trevor Goosby",
+     "pos": "OL",
+     "number": "74",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Nick Townsend",
+     "pos": "TE",
+     "number": "81",
+     "status": "Out",
+     "season_out": false
+    },
+    {
+     "name": "Hero Kanu",
+     "pos": "DL",
+     "number": "93",
      "status": "Out",
      "season_out": false
     }

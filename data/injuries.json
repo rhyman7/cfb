@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-19T17:40:24.809257+00:00",
+ "generatedAt": "2026-12-19T21:25:22.985889+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -144,6 +144,15 @@
   "Wyoming": "2026-12-19"
  },
  "reports": {
+  "Boise State": {
+   "conf": "CFP",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "13:00:00",
+   "game_date": "2026-12-19",
+   "opponent": "Texas",
+   "listed": 3
+  },
   "Iowa": {
    "conf": "CFP",
    "report": "Game Day",
@@ -161,6 +170,15 @@
    "game_date": "2026-12-19",
    "opponent": "Iowa",
    "listed": 7
+  },
+  "Texas": {
+   "conf": "CFP",
+   "report": "Game Day",
+   "published": "2026-12-19",
+   "posted": "13:00:00",
+   "game_date": "2026-12-19",
+   "opponent": "Boise State",
+   "listed": 6
   }
  },
  "players": {
@@ -495,34 +513,6 @@
    "pos": "QB",
    "note": "MAC availability report, Game Day (Nov 28)",
    "player": "Jay Kastantin"
-  },
-  "BOIS|5157187": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-11",
-   "src": "Covers",
-   "name": "C. Bates",
-   "team": "Boise State",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 11",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Cam Bates"
-  },
-  "BOIS|5290573": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-11",
-   "src": "Covers",
-   "name": "R. Jones",
-   "team": "Boise State",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 11",
-   "stale": true,
-   "playedSince": 14,
-   "player": "Rasean Jones"
   },
   "BUFF|5150003": {
    "s": "Q",
@@ -2339,17 +2329,15 @@
    "player": "Faizon Brandon"
   },
   "TEX|4871053": {
-   "s": "Q",
-   "status": "Questionable",
+   "s": "O",
+   "status": "Out",
    "injury": "",
-   "date": "2026-10-19",
-   "src": "Covers",
-   "name": "H. Smothers",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Hollywood Smothers",
    "team": "Texas",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Oct 19",
-   "stale": true,
-   "playedSince": 9,
+   "note": "CFP availability report, Game Day (Dec 19)",
    "player": "Hollywood Smothers"
   },
   "TLSA|5223788": {
@@ -6910,61 +6898,6 @@
    "note": "Knee · Covers, Sep 7 · out for the season"
   },
   {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "Ankle",
-   "date": "2026-10-19",
-   "src": "Covers",
-   "name": "C. Simmons",
-   "team": "Texas",
-   "pos": "DL",
-   "note": "Ankle · Covers, Oct 19"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "Illness",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "D. McCutcheon",
-   "team": "Texas",
-   "pos": "WR",
-   "note": "Illness · Covers, Oct 17"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Knee",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "T. Goosby",
-   "team": "Texas",
-   "pos": "OG",
-   "note": "Knee · Covers, Oct 17 · no timetable for return"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "Z. Williams",
-   "team": "Texas",
-   "pos": "DL",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "K. Lockett",
-   "team": "Texas",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
    "s": "O",
    "status": "Out",
    "injury": "Knee",
@@ -9577,6 +9510,39 @@
    "injury": "",
    "date": "2026-12-19",
    "src": "CFP report",
+   "name": "Josiah Alanis",
+   "team": "Boise State",
+   "pos": "S",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Carson Rasmussen",
+   "team": "Boise State",
+   "pos": "OL",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Mikaio Edward",
+   "team": "Boise State",
+   "pos": "DL",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
    "name": "KJ Parker",
    "team": "Iowa",
    "pos": "WR",
@@ -9624,6 +9590,61 @@
    "name": "Wendell Moe Jr.",
    "team": "Tennessee",
    "pos": "OL",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Kobe Black",
+   "team": "Texas",
+   "pos": "DB",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Laurence Seymore III",
+   "team": "Texas",
+   "pos": "OL",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Trevor Goosby",
+   "team": "Texas",
+   "pos": "OL",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Nick Townsend",
+   "team": "Texas",
+   "pos": "TE",
+   "note": "CFP availability report, Game Day (Dec 19)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-19",
+   "src": "CFP report",
+   "name": "Hero Kanu",
+   "team": "Texas",
+   "pos": "DL",
    "note": "CFP availability report, Game Day (Dec 19)"
   }
  ]
