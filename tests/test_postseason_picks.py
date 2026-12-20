@@ -8,10 +8,12 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import build_report as R  # noqa: E402
-import build_data as BD  # noqa: E402
 
 
 def test_playoff_round_all_eras():
+    import pytest
+    pytest.importorskip("pandas")      # the NFL repo's smoke test runs without pandas
+    import build_data as BD
     if not hasattr(BD, "postseason_round"):    # the NFL site has no college postseason
         return
     r = lambda note: BD.postseason_round({"season_type": 3, "notes_headline": note})
