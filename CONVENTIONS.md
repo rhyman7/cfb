@@ -389,6 +389,16 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   **Top 25 only**, left of the packet buttons. The NFL board has the same search and a
   Conferences dropdown (AFC/NFC and their divisions) in the same spot.
 
+## Game order: finished games last (Dec 20, 2026)
+
+- This Week's Matchups shows live games first ("Live now"), then the games still to play by
+  kickoff, then a **Final** group with every finished game (by kickoff). A game is finished when
+  ESPN's live feed says so (`state === "post"`) or the data file has its final score. It moves
+  down as soon as the live feed marks it over. When every game shown is over (a past week), there
+  is no Final group and the week keeps its day and time groups. The +EDGE cards and the printed
+  rows use the same order. Ryan's call, Dec 20, 2026. Same rule on the CFB site (its Playoff tab
+  too) and on both basketball sites: change all four together.
+
 ## Printing and PDFs
 
 - **Kickoff forecast in the PDFs** (Nov 16, 2026): outdoor games show the kickoff-hour forecast
