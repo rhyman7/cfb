@@ -445,11 +445,16 @@ function renderWeek(games) {
   // live games get their own group at the top
   const groups = [];
   const live = shown.filter(g => (liveFor(g) || {}).state === "in");
-  if (shown.every(isPlayoff)) return renderPlayoff(shown, live, list);
+  // finished games go to a Final group at the bottom, so the next games are on top
+  // (not when every game is over: then the week keeps its day and time groups)
+  let finals = shown.filter(g => !live.includes(g) && (g.completed || (liveFor(g) || {}).state === "post"));
+  if (finals.length === shown.length - live.length) finals = [];
+  finals.sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+  if (shown.every(isPlayoff)) return renderPlayoff(shown, live, finals, list);
   if (live.length) groups.push({ label: "Live now", live: true, games: live });
   // Thursday/Friday games are grouped by day; every other day is split by kickoff hour.
   const byLabel = new Map();
-  shown.filter(g => !live.includes(g)).forEach(g => {
+  shown.filter(g => !live.includes(g) && !finals.includes(g)).forEach(g => {
     const d = new Date(g.start);
     let label = d.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
     const dow = d.getDay();
@@ -471,6 +476,7 @@ function renderWeek(games) {
     const starts = grp.games.map(g => new Date(g.start).getTime());
     grp.exact = !!grp.timed && starts.every(t => t === starts[0]) && new Date(starts[0]).getMinutes() === 0;
   });
+  if (finals.length) groups.push({ label: "Final", final: true, games: finals });
 
   const rows = `
     <div class="board-cols" aria-hidden="true"><span>Away</span><span></span><span>Home</span><span>Spread</span><span>Total</span><span>Implied score</span><span>Where</span></div>`
@@ -481,13 +487,13 @@ function renderWeek(games) {
     </section>`).join("");
   if (typeof EDGE !== "undefined" && EDGE && typeof egGameCard === "function") {
     // the +EDGE look (edge.js): one card per game, grouped by day, live games first. The cards are
-    // screen only; the rows above still print, so paper is unchanged.
+    // screen only; the rows above still print, so paper is unchanged. Finals stay last.
     const days = [];
     groups.forEach(grp => {
-      const day = grp.live ? null : new Date(grp.games[0].start).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+      const day = grp.live || grp.final ? null : new Date(grp.games[0].start).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
       const last = days[days.length - 1];
-      if (!grp.live && last && !last.live && last.day === day) last.games = last.games.concat(grp.games);
-      else days.push({ live: grp.live, day, label: grp.live ? grp.label : day, games: grp.games.slice() });
+      if (!grp.live && !grp.final && last && !last.live && !last.final && last.day === day) last.games = last.games.concat(grp.games);
+      else days.push({ live: grp.live, final: grp.final, day, label: grp.live || grp.final ? grp.label : day, games: grp.games.slice() });
     });
     list.innerHTML = `<div class="eg-cards-wrap">` + days.map(grp => `
     <section class="day-group">
@@ -504,17 +510,19 @@ function renderWeek(games) {
 function postName(g) { return g.note || (isPlayoff(g) ? `College Football Playoff ${g.round}` : "Bowl game"); }
 
 // The Playoff tab: one group per round in bracket order (games by kickoff inside it), live games
-// first. Rows and +EDGE cards as on any other slate.
+// first, finished games last (finals: [] when every game is over). Rows and +EDGE cards as on any
+// other slate.
 const PLAYOFF_ORDER = ["First Round", "Quarterfinal", "Semifinal", "National Championship", "Playoff"];
-function renderPlayoff(shown, live, list) {
+function renderPlayoff(shown, live, finals, list) {
   const day = d => new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const groups = live.length ? [{ label: "Live now", live: true, games: live }] : [];
   PLAYOFF_ORDER.forEach(r => {
-    const gs = shown.filter(g => g.round === r && !live.includes(g)).sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+    const gs = shown.filter(g => g.round === r && !live.includes(g) && !finals.includes(g)).sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
     if (!gs.length) return;
     const a = day(gs[0].start), b = day(gs[gs.length - 1].start);
     groups.push({ label: `${r === "Quarterfinal" || r === "Semifinal" ? r + "s" : r} · ${a === b ? a : a + " to " + b}`, games: gs });
   });
+  if (finals.length) groups.push({ label: "Final", final: true, games: finals });
   const head = grp => `<h2 class="day-label">${grp.live ? '<span class="live-dot"></span>' : ""}${escapeHtml(grp.label)}${grp.games.length > 1 ? ` <span class="day-count">${grp.games.length} games</span>` : ""}</h2>`;
   const rows = `
     <div class="board-cols" aria-hidden="true"><span>Away</span><span></span><span>Home</span><span>Spread</span><span>Total</span><span>Implied score</span><span>Where</span></div>`

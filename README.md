@@ -11,7 +11,7 @@ and how each defense performs against RBs, receiving RBs, TEs and WRs.
 ## Pages
 
 - **`index.html` — This week's games.** The current week's slate grouped by
-  day, with kickoff time, TV, venue, records and AP Top 25 ranks. Filter
+  day (live games first, finished games last), with kickoff time, TV, venue, records and AP Top 25 ranks. Filter
   by conference, Top 25, or team name. Click a game to open its matchup.
   The slate is a board with one row per game: both teams (a block in the
   team's color, record and conference), the spread, the total, implied team
