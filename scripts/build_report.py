@@ -214,7 +214,7 @@ def tracker_html(T, league_name, week):
                      f'<div class="tk-side"><div class="tk-pct">{p["chance"] * 100:.0f}%</div><div class="tk-res">{"✓ TD" if hit else "No TD"}</div>{ret}</div></div>')
     order = [c for i in range(5) for c in (cards[i:i + 1] + cards[i + 5:i + 6])]   # 1-5 down the left, 6-10 down the right
     rows = "".join(
-        f'<div class="tk-row"><div class="tk-wk">Week {w["week"]}</div><div class="tk-dots">'
+        f'<div class="tk-row"><div class="tk-wk">{E(w.get("round") or "Week " + str(w["week"]))}</div><div class="tk-dots">'
         + "".join(f'<i class="{"on" if q["scored"] else ""}"></i>' for q in w["players"])
         + f'</div><div class="tk-sum"><b>{w["scored"]}</b> of {len(w["players"])} <span>exp {w["expected"]:.1f}</span></div></div>'
         for w in done)
