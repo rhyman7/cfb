@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-19T21:25:22.985889+00:00",
+ "generatedAt": "2026-12-20T01:03:03.525352+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -143,44 +143,7 @@
   "Wisconsin": "2026-12-19",
   "Wyoming": "2026-12-19"
  },
- "reports": {
-  "Boise State": {
-   "conf": "CFP",
-   "report": "Game Day",
-   "published": "2026-12-19",
-   "posted": "13:00:00",
-   "game_date": "2026-12-19",
-   "opponent": "Texas",
-   "listed": 3
-  },
-  "Iowa": {
-   "conf": "CFP",
-   "report": "Game Day",
-   "published": "2026-12-19",
-   "posted": "09:30:00",
-   "game_date": "2026-12-19",
-   "opponent": "Tennessee",
-   "listed": 3
-  },
-  "Tennessee": {
-   "conf": "CFP",
-   "report": "Game Day",
-   "published": "2026-12-19",
-   "posted": "09:30:00",
-   "game_date": "2026-12-19",
-   "opponent": "Iowa",
-   "listed": 7
-  },
-  "Texas": {
-   "conf": "CFP",
-   "report": "Game Day",
-   "published": "2026-12-19",
-   "posted": "13:00:00",
-   "game_date": "2026-12-19",
-   "opponent": "Boise State",
-   "listed": 6
-  }
- },
+ "reports": {},
  "players": {
   "AFA|5238868": {
    "s": "O",
