@@ -288,7 +288,7 @@ def apply_qb_starters(games, starters, team_rows, notes):
 # cfbmodel.config.POSTSEASON_WEEK), so this site's week matches the board's feed. The site shows
 # week 20 as two tabs, Bowls and Playoff. Season stats stay regular season only.
 POSTSEASON_WEEK = 20
-PLAYOFF_NOTE = "College Football Playoff"
+PLAYOFF_WORDS = ("college football playoff", "cfp", "semifinal")
 PLAYOFF_ROUNDS = (("national championship", "National Championship"), ("semifinal", "Semifinal"),
                   ("quarterfinal", "Quarterfinal"), ("first round", "First Round"))
 
@@ -305,7 +305,10 @@ def postseason_round(r):
     if int(r["season_type"]) != 3:
         return None
     note = r.get("notes_headline") if isinstance(r.get("notes_headline"), str) else ""
-    if note.startswith(PLAYOFF_NOTE):
+    # a Playoff game's note names the Playoff (Dec 20, 2026): from 2024 it starts "College Football
+    # Playoff"; in the 4-team era the semifinals carry bowl names ("Peach Bowl - CFP Semifinal") and the
+    # title game "CFP National Championship"
+    if any(w in note.lower() for w in PLAYOFF_WORDS):
         low = note.lower()
         return next((name for key, name in PLAYOFF_ROUNDS if key in low), "Playoff")
     return "Bowl"

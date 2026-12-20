@@ -492,6 +492,20 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   `printed`. A week holds more picks than the list's length because the list is redrawn as games
   finish and projections move, and each team's pick is taken at its own kickoff; the page's table
   shows the first `BEST_ROWS` (32). A new season starts a new file.
+- **College postseason picks: per game, graded from the value board, bowls never count (Dec 20, 2026;
+  Ryan; Project doc `claude/plan-bowls-out-of-record-2026-12-20.md`).** In week 20 a pick is kept per
+  game, keyed `TEAM|ESPN game id`, so a Playoff team's later round no longer overwrites its earlier
+  pick; each carries `gid` and `round`, and a bowl pick `bowl: 1`. Picks logged before (keyed by team)
+  get the team's first week-20 game kicking off after the pick was written (`_post_rekey`). The
+  dashboard's game logs stop at the regular season, so these picks grade from the value board's
+  frozen week-20 box scores (`load_post_box`: `docs/cfb/archive/<season>_w20.json` "actuals", read from
+  the value-board checkout the Build PDFs Action already makes). College bowls are graded but left out
+  of every Best Overall record (`counts`: the track page, the record page, the ladder page); Playoff
+  picks count, every round. A Playoff pick written over by its team's next round before this change
+  was not recovered. `build_data.postseason_round` names a game a Playoff game when its note contains
+  "College Football Playoff", "CFP" or "Semifinal" (the 4-team era's semifinals carry bowl names), not
+  only when it starts "College Football Playoff". The NFL is unaffected (`postseason()` is college week
+  20 only). Tests: `tests/test_postseason_picks.py` (same file in both repos).
 - **Ladders on Best Overall** (Nov 14, 2026). The value board's feed carries each player's
   yardage ladders (`R`: per book the main line and the next three alternate overs below it).
   Under each Best Overall pick the report prints his ladder at DraftKings and FanDuel

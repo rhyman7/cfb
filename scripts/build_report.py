@@ -214,7 +214,7 @@ def tracker_html(T, league_name, week):
                      f'<div class="tk-side"><div class="tk-pct">{p["chance"] * 100:.0f}%</div><div class="tk-res">{"✓ TD" if hit else "No TD"}</div>{ret}</div></div>')
     order = [c for i in range(5) for c in (cards[i:i + 1] + cards[i + 5:i + 6])]   # 1-5 down the left, 6-10 down the right
     rows = "".join(
-        f'<div class="tk-row"><div class="tk-wk">Week {w["week"]}</div><div class="tk-dots">'
+        f'<div class="tk-row"><div class="tk-wk">{E(w.get("round") or "Week " + str(w["week"]))}</div><div class="tk-dots">'
         + "".join(f'<i class="{"on" if q["scored"] else ""}"></i>' for q in w["players"])
         + f'</div><div class="tk-sum"><b>{w["scored"]}</b> of {len(w["players"])} <span>exp {w["expected"]:.1f}</span></div></div>'
         for w in done)
@@ -302,11 +302,70 @@ def load_best_log(root, league, season):
     return dict(league=league, season=season, weeks={})
 
 
-def best_log_update(log, D, top, board, now=None):
+# College postseason (week 20; Ryan, Dec 20, 2026; Project doc claude/plan-bowls-out-of-record-2026-12-20.md):
+# a pick is kept per game, keyed "TEAM|ESPN game id", so a Playoff team's later round no longer
+# overwrites its earlier pick, and graded from the value board's frozen week-20 box scores
+# (docs/cfb/archive/<season>_w20.json "actuals"), because the dashboard's game logs stop at the
+# regular season. Each pick carries its `round`; a bowl pick also `bowl: 1`. Bowl picks are graded
+# but left out of every Best Overall record (college bowls never count; Playoff games do).
+POST_STATS = {"pYds": "pass_yds", "rYds": "rush_yds", "recYds": "rec_yds"}
+
+
+def postseason(D):
+    return D.league == "cfb" and D.week == CFB_POST_WEEK
+
+
+def load_post_box(vb, league, season):
+    """{"final": {ESPN game id}, "box": {(game id, athlete id): {pYds, rYds, recYds}}} from the value
+    board's frozen college week-20 archive, or None when it isn't there."""
+    if league != "cfb" or not vb:
+        return None
+    try:
+        a = json.loads((Path(vb) / "docs" / "cfb" / "archive" / f"{season}_w{CFB_POST_WEEK}.json").read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    games, final, box = a.get("games") or {}, set(), {}
+    for key, ps in (a.get("actuals") or {}).items():
+        gid = str((games.get(key) or {}).get("game_id") or "")
+        if not gid:
+            continue
+        final.add(gid)
+        for aid, s in (ps or {}).items():
+            box[(gid, str(aid))] = {f: s.get(v, 0) or 0 for f, v in POST_STATS.items()}
+    return {"final": final, "box": box}
+
+
+def _post_rekey(picks, D):
+    """Week-20 picks logged before Dec 20, 2026 were keyed by team only. Give each the game it was
+    logged for: the team's first week-20 game kicking off after the pick was written."""
+    ab_games = {}
+    for g in D.d.get("weekGames") or []:
+        for s in ("away", "home"):
+            side = g.get(s)
+            ab = side.get("abbr") if isinstance(side, dict) else (D.T.get(side) or {}).get("abbr")
+            if ab:
+                ab_games.setdefault(ab, []).append(g)
+    for ab in [k for k in picks if "|" not in k]:
+        k = picks[ab]
+        gs = sorted((g for g in ab_games.get(ab, []) if str(g.get("start", "")) >= str(k.get("at", "")).replace("Z", "")), key=lambda g: g["start"])
+        if gs:
+            g = gs[0]
+            picks[f'{ab}|{g["id"]}'] = dict(picks.pop(ab), gid=str(g["id"]), round=g.get("round"), **({"bowl": 1} if g.get("round") == "Bowl" else {}))
+
+
+def counts(k):
+    """False for a pick that never counts toward a record: a college bowl pick (Dec 20, 2026)."""
+    return not k.get("bowl")
+
+
+def best_log_update(log, D, top, board, now=None, post=None):
     """Record this build's list for every team that hasn't kicked off; a team whose game has started
-    keeps the pick it had at kickoff. Then grade any earlier pick whose game is in the data."""
+    keeps the pick it had at kickoff. Then grade any earlier pick whose game is in the data. In the
+    college postseason a pick is kept per game and graded from `post` (load_post_box)."""
     now = now or datetime.now(timezone.utc)
     picks = log["weeks"].setdefault(str(D.week), {}).setdefault("picks", {})
+    if postseason(D):
+        _post_rekey(picks, D)
     cur = {c["team"]: (i, c) for i, (c, x) in enumerate(top, 1)}
     for g in D.games:
         try:
@@ -318,21 +377,35 @@ def best_log_update(log, D, top, board, now=None):
             continue
         for s, o in (("away", "home"), ("home", "away")):
             ab = g[s]["abbr"]
+            slot = f'{ab}|{g["id"]}' if postseason(D) else ab
             if ab not in cur:
-                picks.pop(ab, None)
+                picks.pop(slot, None)
                 continue
             i, c = cur[ab]
             # his average from his own game log, so the grade doesn't depend on which of the team's tables list him
             # (a quarterback's is his per-start average, already worked out for the list)
             gl = [sum(x.get(f, 0) or 0 for f in BEST_YDS[c["kind"]]) for x in D.GL.get(c["log"], []) if x.get("w", 0) < D.week]
-            picks[ab] = dict(rk=i, name=c["name"], pos=c["pos"], opp=g[o]["abbr"], log=c["log"], kind=c["kind"],
+            picks[slot] = dict(rk=i, name=c["name"], pos=c["pos"], opp=g[o]["abbr"], log=c["log"], kind=c["kind"],
                              avg=round(sum(gl) / len(gl), 1) if gl and c["kind"] != "pass" else round(c["avg"], 1), proj=round(c["proj"], 1) if board and c.get("proj") else None,
                              v="board" if board else "rank", at=now.strftime("%Y-%m-%dT%H:%MZ"))
+            if postseason(D):
+                picks[slot].update(gid=str(g["id"]), round=g.get("round"), **({"bowl": 1} if g.get("round") == "Bowl" else {}))
             if c.get("lad"):
-                picks[ab]["lad"] = c["lad"]
+                picks[slot]["lad"] = c["lad"]
     for wk, w in log["weeks"].items():
         for ab, k in w.get("picks", {}).items():
             if k.get("res"):
+                continue
+            if k.get("gid"):    # college postseason: the value board's box score for that game
+                if not post or k["gid"] not in post["final"]:
+                    continue
+                e = post["box"].get((k["gid"], str(k["log"]).split("|")[-1]))
+                if e is None:
+                    k["res"] = "dnp"
+                else:
+                    k["y"] = sum(e.get(f, 0) or 0 for f in BEST_YDS[k["kind"]])
+                    k["ly"] = sum(e.get(f, 0) or 0 for f in LADDER_STAT[k["kind"]][2])
+                    k["res"] = "beat" if k["y"] > k["avg"] else "miss"
                 continue
             key = D.by_abbr.get(ab)
             if not key or not any(x.get("w") == int(wk) for x in D.team_games(key)):
@@ -374,7 +447,7 @@ def best_track_html(log, top, league_name):
     past = {}
     for wk, w in sorted(log["weeks"].items(), key=lambda kv: int(kv[0])):
         for k in w.get("picks", {}).values():
-            if k.get("res") in ("beat", "miss"):
+            if k.get("res") in ("beat", "miss") and counts(k):
                 past.setdefault(k["log"], []).append((int(wk), k))
     rows, tot = "", dict(n=0, avg=0, pn=0, pb=0, r=[[0, 0] for _ in range(4)])
     for i, (c, x) in enumerate(top, 1):
@@ -415,8 +488,8 @@ def best_ladder_html(log, league, league_name):
     pct = lambda x: f"{x:.1f}%"
     sg = lambda x: f'{"+" if x >= 0 else MINUS}{abs(x):.1f}%'
     be = lambda x: "None" if x is None or x <= 0 else "No wins yet" if x == float("inf") else f"{x:.0f}%"
-    graded = [k for w in log["weeks"].values() for k in w.get("picks", {}).values() if k.get("res") in ("beat", "miss") and k.get("lad") and "ly" in k]
-    wks = sorted(int(wk) for wk, w in log["weeks"].items() if any(k.get("res") in ("beat", "miss") and k.get("lad") and "ly" in k for k in w.get("picks", {}).values()))
+    graded = [k for w in log["weeks"].values() for k in w.get("picks", {}).values() if k.get("res") in ("beat", "miss") and k.get("lad") and "ly" in k and counts(k)]
+    wks = sorted(int(wk) for wk, w in log["weeks"].items() if any(k.get("res") in ("beat", "miss") and k.get("lad") and "ly" in k and counts(k) for k in w.get("picks", {}).values()))
     if graded:
         st = ladder_stats(graded)
         live = "".join(f'<tr><td><b>{RUNG_NAMES[r]}</b></td><td class="r">{v["n"]}</td><td class="r">{pct(v["hit"])}</td><td class="r">{pct(v["need"])}</td><td class="r"><b>{sg(v["ret"])}</b></td></tr>'
@@ -462,7 +535,7 @@ def best_record_html(log, league_name, week):
     """The Best Overall record page: the last graded week's list with what each pick did, and the season."""
     done = []
     for wk, w in sorted(log["weeks"].items(), key=lambda kv: int(kv[0])):
-        ps = sorted(w.get("picks", {}).items(), key=lambda kv: kv[1]["rk"])
+        ps = sorted(((ab, k) for ab, k in w.get("picks", {}).items() if counts(k)), key=lambda kv: kv[1]["rk"])
         if int(wk) < week and ps and all(k.get("res") for _, k in ps):
             done.append((int(wk), w, ps))
     if not done:
@@ -475,7 +548,7 @@ def best_record_html(log, league_name, week):
     sgn = lambda x: f'{"+" if x >= 0 else MINUS}{abs(x) * 100:.0f}%'
     lw, lwk, lps = done[-1]
     body = "".join(
-        f'<tr class="{k["res"]}"><td class="n">{k["rk"]}</td><td><b>{E(k["name"])}</b> <span class="tag">{E(ab)} {k["pos"]}</span></td><td>{E(k["opp"])}</td>'
+        f'<tr class="{k["res"]}"><td class="n">{k["rk"]}</td><td><b>{E(k["name"])}</b> <span class="tag">{E(ab.split("|")[0])} {k["pos"]}</span></td><td>{E(k["opp"])}</td>'
         f'<td class="r">{num(k["avg"])}</td><td class="r">{num(round(k["proj"])) if k.get("proj") else "—"}</td>'
         + (f'<td class="r"><b>{num(k["y"])}</b></td><td class="bo-res">{"✓ Beat it" if k["res"] == "beat" else "Under"}</td>' if k["res"] != "dnp"
            else '<td class="r">—</td><td class="bo-res">Did not play</td>') + '</tr>'
@@ -1491,7 +1564,8 @@ def build(root=ROOT, out=None, font_css=None, vb=None, wx_fetch=_get_json, part=
         for i, (c, x) in enumerate(top, 1))
     any_lad = any(c.get("lad") for c, x in top)
 
-    best_log = best_log_update(load_best_log(root, D.league, d.get("season")), D, top, R.F is not None)
+    best_log = best_log_update(load_best_log(root, D.league, d.get("season")), D, top, R.F is not None,
+                               post=load_post_box(vb or Path(root).parent / "fb-value-board", D.league, d.get("season")))
     (Path(root) / "data" / "best_overall.json").write_text(json.dumps(best_log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
