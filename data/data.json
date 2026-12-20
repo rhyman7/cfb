@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T14:44:38.385961+00:00",
+ "generatedAt": "2026-12-20T14:36:58.308892+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-19"
+    "at": "2026-12-20"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-19"
+    "at": "2026-12-20"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-19"
+    "at": "2026-12-20"
    }
   },
   {
@@ -76302,24 +76302,24 @@
    "timeTbd": false,
    "neutral": false,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/19 - 12:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Neyland Stadium",
    "city": "Knoxville, TN",
    "tv": "ABC",
    "note": "College Football Playoff First Round Game",
    "round": "First Round",
    "indoor": false,
-   "spread": -4.0,
-   "total": 36.5,
+   "spread": -3.5,
+   "total": 37.0,
    "away": {
     "name": "Iowa",
     "key": "Iowa",
     "rank": 13,
     "record": "10-2",
     "conference": "Big Ten",
-    "score": null,
+    "score": 25,
     "abbr": "IOWA",
     "qb": "Hank Brown"
    },
@@ -76329,7 +76329,7 @@
     "rank": 5,
     "record": "10-2",
     "conference": "SEC",
-    "score": null,
+    "score": 24,
     "abbr": "TENN",
     "qb": "George MacIntyre"
    },
@@ -76346,16 +76346,16 @@
    "timeTbd": false,
    "neutral": false,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/19 - 3:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "DKR-Texas Memorial Stadium",
    "city": "Austin, TX",
    "tv": "TNT",
    "note": "College Football Playoff First Round Game",
    "round": "First Round",
    "indoor": false,
-   "spread": -17.5,
+   "spread": -19.0,
    "total": 51.5,
    "away": {
     "name": "Boise State",
@@ -76363,7 +76363,7 @@
     "rank": null,
     "record": "11-2",
     "conference": "Pac-12",
-    "score": null,
+    "score": 18,
     "abbr": "BOIS",
     "qb": "Maddux Madsen"
    },
@@ -76373,7 +76373,7 @@
     "rank": 3,
     "record": "10-3",
     "conference": "SEC",
-    "score": null,
+    "score": 44,
     "abbr": "TEX",
     "qb": "Arch Manning"
    },
@@ -76390,24 +76390,24 @@
    "timeTbd": false,
    "neutral": false,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/19 - 7:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final/2OT",
+   "completed": true,
    "venue": "Hard Rock Stadium",
    "city": "Miami Gardens, FL",
    "tv": "TNT",
    "note": "College Football Playoff First Round Game",
    "round": "First Round",
    "indoor": false,
-   "spread": -8.0,
-   "total": 63.0,
+   "spread": -8.5,
+   "total": 61.5,
    "away": {
     "name": "Texas Tech",
     "key": "Texas Tech",
     "rank": 9,
     "record": "11-2",
     "conference": "Big 12",
-    "score": null,
+    "score": 33,
     "abbr": "TTU",
     "qb": "Thomas Castellanos"
    },
@@ -76417,7 +76417,7 @@
     "rank": 6,
     "record": "11-2",
     "conference": "ACC",
-    "score": null,
+    "score": 35,
     "abbr": "MIA",
     "qb": "Darian Mensah"
    },
@@ -76443,7 +76443,7 @@
    "note": "Myrtle Beach Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 6.5,
+   "spread": 7.0,
    "total": 51.5,
    "away": {
     "name": "App State",
@@ -76713,7 +76713,7 @@
    "note": "Lockheed Martin Armed Forces Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -9.5,
+   "spread": -10.0,
    "total": 54.5,
    "away": {
     "name": "UTSA",
@@ -76803,7 +76803,7 @@
    "note": "Frisco Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": 3.0,
+   "spread": 3.5,
    "total": 44.0,
    "away": {
     "name": "Liberty",
@@ -77254,7 +77254,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -14.0,
-   "total": 45.5,
+   "total": 47.0,
    "away": {
     "name": "East Carolina",
     "key": "East Carolina",
@@ -77478,18 +77478,17 @@
    "note": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": null,
-   "total": null,
+   "spread": 1.5,
+   "total": 59.5,
    "away": {
-    "name": "TBD",
-    "key": null,
-    "rank": null,
-    "record": "",
-    "conference": "",
+    "name": "Miami",
+    "key": "Miami",
+    "rank": 6,
+    "record": "11-2",
+    "conference": "ACC",
     "score": null,
-    "abbr": "TBD",
-    "qb": null,
-    "tbd": true
+    "abbr": "MIA",
+    "qb": "Darian Mensah"
    },
    "home": {
     "name": "Utah",
@@ -77501,10 +77500,11 @@
     "abbr": "UTAH",
     "qb": "Devon Dampier"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-19"
+    "spread": 1.5,
+    "total": 59.5,
+    "at": "2026-12-20"
    }
   },
   {
@@ -77703,18 +77703,17 @@
    "note": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": null,
-   "total": null,
+   "spread": -9.5,
+   "total": 43.0,
    "away": {
-    "name": "TBD",
-    "key": null,
-    "rank": null,
-    "record": "",
-    "conference": "",
+    "name": "Iowa",
+    "key": "Iowa",
+    "rank": 13,
+    "record": "10-2",
+    "conference": "Big Ten",
     "score": null,
-    "abbr": "TBD",
-    "qb": null,
-    "tbd": true
+    "abbr": "IOWA",
+    "qb": "Hank Brown"
    },
    "home": {
     "name": "Notre Dame",
@@ -77726,10 +77725,11 @@
     "abbr": "ND",
     "qb": "CJ Carr"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-19"
+    "spread": -9.5,
+    "total": 43.0,
+    "at": "2026-12-20"
    }
   },
   {
@@ -77748,8 +77748,8 @@
    "note": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": -17.5,
-   "total": 48.5,
+   "spread": -17.0,
+   "total": 49.5,
    "away": {
     "name": "BYU",
     "key": "BYU",
@@ -77792,18 +77792,17 @@
    "note": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
    "round": "Quarterfinal",
    "indoor": false,
-   "spread": null,
-   "total": null,
+   "spread": 3.5,
+   "total": 51.5,
    "away": {
-    "name": "TBD",
-    "key": null,
-    "rank": null,
-    "record": "",
-    "conference": "",
+    "name": "Texas",
+    "key": "Texas",
+    "rank": 3,
+    "record": "10-3",
+    "conference": "SEC",
     "score": null,
-    "abbr": "TBD",
-    "qb": null,
-    "tbd": true
+    "abbr": "TEX",
+    "qb": "Arch Manning"
    },
    "home": {
     "name": "Wake Forest",
@@ -77815,10 +77814,11 @@
     "abbr": "WAKE",
     "qb": "Gio Lopez"
    },
+   "lineSource": "board",
    "lineOpen": {
-    "spread": null,
-    "total": null,
-    "at": "2026-12-19"
+    "spread": 3.5,
+    "total": 51.5,
+    "at": "2026-12-20"
    }
   },
   {
@@ -78044,7 +78044,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-19"
+    "at": "2026-12-20"
    }
   },
   {
@@ -78090,7 +78090,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-19"
+    "at": "2026-12-20"
    }
   },
   {
@@ -78136,7 +78136,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-19"
+    "at": "2026-12-20"
    }
   }
  ],
@@ -80088,7 +80088,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 31 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 34 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 78 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 38 of 47 Week 20 games from the week's first build"
