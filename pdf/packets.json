@@ -3,8 +3,8 @@
  "week": 20,
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
- "dataGeneratedAt": "2026-12-19T14:44:38.385961+00:00",
- "generatedAt": "2026-12-20T05:22:40Z",
+ "dataGeneratedAt": "2026-12-20T14:36:58.308892+00:00",
+ "generatedAt": "2026-12-20T14:40:31Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -37,70 +37,6 @@
  },
  "games": [
   {
-   "id": "401874296",
-   "label": "IOWA @ TENN",
-   "file": "CFB_Playoff_IOWA-TENN_packet",
-   "set": "playoff",
-   "pages": {
-    "report": [
-     2
-    ],
-    "matchup": [
-     0,
-     1
-    ],
-    "epa": [
-     6
-    ]
-   },
-   "missing": [
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874297",
-   "label": "BOIS @ TEX",
-   "file": "CFB_Playoff_BOIS-TEX_packet",
-   "set": "playoff",
-   "pages": {
-    "report": [
-     3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     7
-    ]
-   },
-   "missing": [
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874298",
-   "label": "TTU @ MIA",
-   "file": "CFB_Playoff_TTU-MIA_packet",
-   "set": "playoff",
-   "pages": {
-    "report": [
-     4
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
-     8
-    ],
-    "value": [
-     0
-    ]
-   },
-   "missing": []
-  },
-  {
    "id": "401874407",
    "label": "APP vs MTSU",
    "file": "CFB_Bowls_APP-MTSU_packet",
@@ -110,14 +46,14 @@
      2
     ],
     "matchup": [
-     6,
-     7
+     0,
+     1
     ],
     "epa": [
      9
     ],
     "value": [
-     1
+     0
     ]
    },
    "missing": []
@@ -132,14 +68,14 @@
      3
     ],
     "matchup": [
-     8,
-     9
+     2,
+     3
     ],
     "epa": [
      10
     ],
     "value": [
-     2
+     1
     ]
    },
    "missing": []
@@ -154,14 +90,14 @@
      4
     ],
     "matchup": [
-     10,
-     11
+     4,
+     5
     ],
     "epa": [
      11
     ],
     "value": [
-     3
+     2
     ]
    },
    "missing": []
@@ -176,14 +112,14 @@
      5
     ],
     "matchup": [
-     12,
-     13
+     6,
+     7
     ],
     "epa": [
      12
     ],
     "value": [
-     4
+     3
     ]
    },
    "missing": []
@@ -198,14 +134,14 @@
      6
     ],
     "matchup": [
-     14,
-     15
+     8,
+     9
     ],
     "epa": [
      13
     ],
     "value": [
-     5
+     4
     ]
    },
    "missing": []
@@ -220,14 +156,14 @@
      7
     ],
     "matchup": [
-     16,
-     17
+     10,
+     11
     ],
     "epa": [
      14
     ],
     "value": [
-     6
+     5
     ]
    },
    "missing": []
@@ -242,14 +178,14 @@
      8
     ],
     "matchup": [
-     18,
-     19
+     12,
+     13
     ],
     "epa": [
      15
     ],
     "value": [
-     7
+     6
     ]
    },
    "missing": []
@@ -264,14 +200,14 @@
      9
     ],
     "matchup": [
-     20,
-     21
+     14,
+     15
     ],
     "epa": [
      16
     ],
     "value": [
-     8
+     7
     ]
    },
    "missing": []
@@ -286,14 +222,14 @@
      10
     ],
     "matchup": [
-     22,
-     23
+     16,
+     17
     ],
     "epa": [
      17
     ],
     "value": [
-     9
+     8
     ]
    },
    "missing": []
@@ -308,14 +244,14 @@
      11
     ],
     "matchup": [
-     24,
-     25
+     18,
+     19
     ],
     "epa": [
      18
     ],
     "value": [
-     10
+     9
     ]
    },
    "missing": []
@@ -330,14 +266,14 @@
      12
     ],
     "matchup": [
-     26,
-     27
+     20,
+     21
     ],
     "epa": [
      19
     ],
     "value": [
-     11
+     10
     ]
    },
    "missing": []
@@ -352,14 +288,14 @@
      13
     ],
     "matchup": [
-     28,
-     29
+     22,
+     23
     ],
     "epa": [
      20
     ],
     "value": [
-     12
+     11
     ]
    },
    "missing": []
@@ -374,14 +310,14 @@
      14
     ],
     "matchup": [
-     30,
-     31
+     24,
+     25
     ],
     "epa": [
      21
     ],
     "value": [
-     13
+     12
     ]
    },
    "missing": []
@@ -396,14 +332,14 @@
      15
     ],
     "matchup": [
-     32,
-     33
+     26,
+     27
     ],
     "epa": [
      22
     ],
     "value": [
-     14
+     13
     ]
    },
    "missing": []
@@ -418,14 +354,14 @@
      16
     ],
     "matchup": [
-     34,
-     35
+     28,
+     29
     ],
     "epa": [
      23
     ],
     "value": [
-     15
+     14
     ]
    },
    "missing": []
@@ -440,14 +376,14 @@
      17
     ],
     "matchup": [
-     36,
-     37
+     30,
+     31
     ],
     "epa": [
      24
     ],
     "value": [
-     16
+     15
     ]
    },
    "missing": []
@@ -462,14 +398,14 @@
      18
     ],
     "matchup": [
-     38,
-     39
+     32,
+     33
     ],
     "epa": [
      25
     ],
     "value": [
-     17
+     16
     ]
    },
    "missing": []
@@ -484,14 +420,14 @@
      19
     ],
     "matchup": [
-     40,
-     41
+     34,
+     35
     ],
     "epa": [
      26
     ],
     "value": [
-     18
+     17
     ]
    },
    "missing": []
@@ -506,14 +442,14 @@
      20
     ],
     "matchup": [
-     42,
-     43
+     36,
+     37
     ],
     "epa": [
      27
     ],
     "value": [
-     19
+     18
     ]
    },
    "missing": []
@@ -528,14 +464,14 @@
      21
     ],
     "matchup": [
-     44,
-     45
+     38,
+     39
     ],
     "epa": [
      28
     ],
     "value": [
-     20
+     19
     ]
    },
    "missing": []
@@ -550,14 +486,14 @@
      22
     ],
     "matchup": [
-     46,
-     47
+     40,
+     41
     ],
     "epa": [
      29
     ],
     "value": [
-     21
+     20
     ]
    },
    "missing": []
@@ -572,14 +508,14 @@
      23
     ],
     "matchup": [
-     48,
-     49
+     42,
+     43
     ],
     "epa": [
      30
     ],
     "value": [
-     22
+     21
     ]
    },
    "missing": []
@@ -594,11 +530,33 @@
      24
     ],
     "matchup": [
-     50,
-     51
+     44,
+     45
     ],
     "epa": [
      31
+    ],
+    "value": [
+     22
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874299",
+   "label": "MIA vs UTAH",
+   "file": "CFB_Playoff_MIA-UTAH_packet",
+   "set": "playoff",
+   "pages": {
+    "report": [
+     2
+    ],
+    "matchup": [
+     46,
+     47
+    ],
+    "epa": [
+     32
     ],
     "value": [
      23
@@ -616,11 +574,11 @@
      25
     ],
     "matchup": [
-     52,
-     53
+     48,
+     49
     ],
     "epa": [
-     32
+     33
     ],
     "value": [
      24
@@ -638,11 +596,11 @@
      26
     ],
     "matchup": [
-     54,
-     55
+     50,
+     51
     ],
     "epa": [
-     33
+     34
     ],
     "value": [
      25
@@ -660,11 +618,11 @@
      27
     ],
     "matchup": [
-     56,
-     57
+     52,
+     53
     ],
     "epa": [
-     34
+     35
     ],
     "value": [
      26
@@ -682,14 +640,36 @@
      28
     ],
     "matchup": [
-     58,
-     59
+     54,
+     55
     ],
     "epa": [
-     35
+     36
     ],
     "value": [
      27
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874320",
+   "label": "IOWA vs ND",
+   "file": "CFB_Playoff_IOWA-ND_packet",
+   "set": "playoff",
+   "pages": {
+    "report": [
+     3
+    ],
+    "matchup": [
+     56,
+     57
+    ],
+    "epa": [
+     37
+    ],
+    "value": [
+     28
     ]
    },
    "missing": []
@@ -701,6 +681,28 @@
    "set": "playoff",
    "pages": {
     "report": [
+     4
+    ],
+    "matchup": [
+     58,
+     59
+    ],
+    "epa": [
+     38
+    ],
+    "value": [
+     29
+    ]
+   },
+   "missing": []
+  },
+  {
+   "id": "401874321",
+   "label": "TEX vs WAKE",
+   "file": "CFB_Playoff_TEX-WAKE_packet",
+   "set": "playoff",
+   "pages": {
+    "report": [
      5
     ],
     "matchup": [
@@ -708,10 +710,10 @@
      61
     ],
     "epa": [
-     36
+     39
     ],
     "value": [
-     29
+     30
     ]
    },
    "missing": []
@@ -730,10 +732,10 @@
      63
     ],
     "epa": [
-     37
+     40
     ],
     "value": [
-     30
+     31
     ]
    },
    "missing": []
@@ -752,10 +754,10 @@
      65
     ],
     "epa": [
-     38
+     41
     ],
     "value": [
-     31
+     32
     ]
    },
    "missing": []
@@ -774,10 +776,10 @@
      67
     ],
     "epa": [
-     39
+     42
     ],
     "value": [
-     32
+     33
     ]
    },
    "missing": []
@@ -796,10 +798,10 @@
      69
     ],
     "epa": [
-     40
+     43
     ],
     "value": [
-     33
+     34
     ]
    },
    "missing": []
