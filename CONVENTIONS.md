@@ -635,7 +635,9 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   conference's own statuses ("Exempt" rows, deep-roster players exempt from reporting, dropped).
   The Action then runs `scripts/injuries.py` with no Covers files and commits both files. (2)
   **Covers.com** team injury pages for everyone else, read by the daily update with WebFetch
-  (full addresses listed in WEEKLY_PROMPT.md; it skips teams with a live report).
+  (full addresses listed in WEEKLY_PROMPT.md; it skips teams with a live report). A run that reads at
+  least one team always commits the file, even with no tag changed, and says so in its message when
+  it could not publish with games still to play (Dec 21, 2026).
   `scripts/injuries.py` matches both to players and writes `data/injuries.json` (players keyed by
   `gameLogs` key, plus `unmatched` rows, a `checked` date per team and `reports`: which teams'
   tags come from which conference report). For a team with a live report it drops the Covers and
