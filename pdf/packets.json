@@ -4,7 +4,7 @@
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
  "dataGeneratedAt": "2026-12-21T14:43:44.768100+00:00",
- "generatedAt": "2026-12-21T14:46:47Z",
+ "generatedAt": "2026-12-21T22:05:18Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -22,17 +22,18 @@
    33,
    34,
    35,
-   36
+   36,
+   37
   ],
   "td": [
-   37,
    38,
    39,
-   40
+   40,
+   41
   ],
   "floors": [
-   41,
-   42
+   42,
+   43
   ]
  },
  "games": [
@@ -817,17 +818,18 @@
      33,
      34,
      35,
-     36
+     36,
+     37
     ],
     "td": [
-     37,
      38,
      39,
-     40
+     40,
+     41
     ],
     "floors": [
-     41,
-     42
+     42,
+     43
     ]
    }
   },
