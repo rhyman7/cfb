@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T14:47:18.257547+00:00",
+ "generatedAt": "2026-12-23T14:37:00.773141+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-22"
+    "at": "2026-12-23"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-22"
+    "at": "2026-12-23"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-22"
+    "at": "2026-12-23"
    }
   },
   {
@@ -76522,24 +76522,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/22 - 1:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Juan Ramón Loubriel Stadium",
    "city": "Bayamon",
    "tv": "ESPN",
    "note": "Sanders Grossman Law Puerto Rico Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 2.5,
-   "total": 56.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Delaware",
     "key": "Delaware",
     "rank": null,
     "record": "6-6",
     "conference": "CUSA",
-    "score": null,
+    "score": 9,
     "abbr": "DEL",
     "qb": "Nick Minicucci"
    },
@@ -76549,11 +76549,10 @@
     "rank": null,
     "record": "8-4",
     "conference": "MAC",
-    "score": null,
+    "score": 28,
     "abbr": "M-OH",
     "qb": "Drew Bellisari"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 3.0,
     "total": 56.0,
@@ -76567,26 +76566,26 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/22 - 5:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Acrisure Bounce House",
    "city": "Orlando, FL",
    "tv": "ESPN",
    "note": "StaffDNA Cure Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -10.5,
-   "total": 53.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Toledo",
     "key": "Toledo",
     "rank": null,
     "record": "11-2",
     "conference": "MAC",
-    "score": null,
+    "score": 13,
     "abbr": "TOL",
-    "qb": "Khamoni Robinson"
+    "qb": "John Alan Richter"
    },
    "home": {
     "name": "Georgia Southern",
@@ -76594,11 +76593,10 @@
     "rank": null,
     "record": "9-4",
     "conference": "Sun Belt",
-    "score": null,
+    "score": 21,
     "abbr": "GASO",
     "qb": "Max Johnson"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -10.0,
     "total": 52.5,
@@ -76608,28 +76606,28 @@
   {
    "id": "401874411",
    "week": 20,
-   "start": "2026-12-23T01:30Z",
+   "start": "2026-12-23T01:40Z",
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/22 - 8:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Independence Stadium",
    "city": "Shreveport, LA",
    "tv": "ESPN",
    "note": "Radiance Technologies Independence Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -9.0,
-   "total": 49.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Arizona State",
     "key": "Arizona State",
     "rank": null,
     "record": "6-6",
     "conference": "Big 12",
-    "score": null,
+    "score": 23,
     "abbr": "ASU",
     "qb": "Jake Fette"
    },
@@ -76639,11 +76637,10 @@
     "rank": 24,
     "record": "8-4",
     "conference": "Big Ten",
-    "score": null,
+    "score": 41,
     "abbr": "WASH",
     "qb": "Demond Williams Jr."
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -6.5,
     "total": 50.0,
@@ -76666,7 +76663,7 @@
    "note": "AWM New Orleans Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": 3.0,
+   "spread": 3.5,
    "total": 48.5,
    "away": {
     "name": "Louisiana",
@@ -76846,7 +76843,7 @@
    "note": "Isleta New Mexico Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 2.5,
+   "spread": 1.5,
    "total": 45.5,
    "away": {
     "name": "Wyoming",
@@ -77342,7 +77339,7 @@
    "round": "Bowl",
    "indoor": true,
    "spread": -3.0,
-   "total": 55.5,
+   "total": 57.5,
    "away": {
     "name": "Houston",
     "key": "Houston",
@@ -77520,7 +77517,7 @@
    "note": "ReliaQuest Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 2.5,
+   "spread": 3.0,
    "total": 47.0,
    "away": {
     "name": "Florida",
@@ -77656,7 +77653,7 @@
    "round": "Bowl",
    "indoor": true,
    "spread": -3.0,
-   "total": 42.0,
+   "total": 43.5,
    "away": {
     "name": "Baylor",
     "key": "Baylor",
@@ -77700,7 +77697,7 @@
    "note": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": -9.5,
+   "spread": -9.0,
    "total": 43.5,
    "away": {
     "name": "Iowa",
@@ -77744,8 +77741,8 @@
    "note": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": -17.0,
-   "total": 49.5,
+   "spread": -17.5,
+   "total": 50.0,
    "away": {
     "name": "BYU",
     "key": "BYU",
@@ -78039,7 +78036,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-22"
+    "at": "2026-12-23"
    }
   },
   {
@@ -78085,7 +78082,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-22"
+    "at": "2026-12-23"
    }
   },
   {
@@ -78131,7 +78128,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-22"
+    "at": "2026-12-23"
    }
   }
  ],
@@ -80083,7 +80080,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 29 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 26 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 78 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
