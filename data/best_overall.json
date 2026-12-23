@@ -4874,7 +4874,7 @@
      "avg": 60.7,
      "proj": 66.1,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874321",
      "round": "Quarterfinal",
      "lad": {
@@ -4896,7 +4896,7 @@
      "avg": 44.6,
      "proj": 53.1,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874299",
      "round": "Quarterfinal"
     },
@@ -4951,7 +4951,10 @@
         -330
        ]
       ]
-     }
+     },
+     "y": 61.0,
+     "ly": 61.0,
+     "res": "miss"
     },
     "GASO|401874410": {
      "rk": 2,
@@ -4974,7 +4977,10 @@
         -114
        ]
       ]
-     }
+     },
+     "y": 22.0,
+     "ly": 22.0,
+     "res": "miss"
     },
     "WASH|401874411": {
      "rk": 9,
@@ -4989,19 +4995,22 @@
      "at": "2026-12-23T00:35Z",
      "gid": "401874411",
      "round": "Bowl",
-     "bowl": 1
+     "bowl": 1,
+     "y": 76.0,
+     "ly": 76.0,
+     "res": "beat"
     },
     "UL|401874412": {
-     "rk": 11,
+     "rk": 8,
      "name": "Steven Blanco",
      "pos": "RB",
      "opp": "JVST",
      "log": "UL|5194804",
      "kind": "scrim",
      "avg": 51.0,
-     "proj": 64.9,
+     "proj": 64.8,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874412",
      "round": "Bowl",
      "bowl": 1
@@ -5016,13 +5025,13 @@
      "avg": 117.1,
      "proj": 128.4,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401915245",
      "round": "Bowl",
      "bowl": 1
     },
     "CMU|401874420": {
-     "rk": 7,
+     "rk": 6,
      "name": "Nick Woodford",
      "pos": "RB",
      "opp": "MRSH",
@@ -5031,13 +5040,13 @@
      "avg": 58.5,
      "proj": 78.8,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874420",
      "round": "Bowl",
      "bowl": 1
     },
     "MINN|401874422": {
-     "rk": 5,
+     "rk": 4,
      "name": "Darius Taylor",
      "pos": "RB",
      "opp": "UCF",
@@ -5046,13 +5055,13 @@
      "avg": 65.0,
      "proj": 76.7,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874422",
      "round": "Bowl",
      "bowl": 1
     },
     "UCF|401874422": {
-     "rk": 14,
+     "rk": 10,
      "name": "Josh Derry",
      "pos": "WR",
      "opp": "MINN",
@@ -5061,28 +5070,28 @@
      "avg": 78.9,
      "proj": 87.7,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874422",
      "round": "Bowl",
      "bowl": 1
     },
     "ARMY|401874423": {
-     "rk": 4,
+     "rk": 3,
      "name": "Cale Hellums",
      "pos": "QB",
      "opp": "VT",
      "log": "ARMY|5150297",
      "kind": "pass",
      "avg": 53.5,
-     "proj": 90.4,
+     "proj": 90.6,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874423",
      "round": "Bowl",
      "bowl": 1
     },
     "CLEM|401874425": {
-     "rk": 10,
+     "rk": 7,
      "name": "Bryant Wesco Jr.",
      "pos": "WR",
      "opp": "OKST",
@@ -5091,13 +5100,13 @@
      "avg": 47.8,
      "proj": 58.0,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874425",
      "round": "Bowl",
      "bowl": 1
     },
     "PSU|401874428": {
-     "rk": 12,
+     "rk": 9,
      "name": "Benjamin Brahmer",
      "pos": "TE",
      "opp": "UK",
@@ -5106,13 +5115,13 @@
      "avg": 33.3,
      "proj": 39.0,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874428",
      "round": "Bowl",
      "bowl": 1
     },
     "NEB|401874429": {
-     "rk": 15,
+     "rk": 11,
      "name": "Luke Lindenmeyer",
      "pos": "TE",
      "opp": "FLA",
@@ -5121,13 +5130,13 @@
      "avg": 37.4,
      "proj": 41.9,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874429",
      "round": "Bowl",
      "bowl": 1
     },
     "USC|401874430": {
-     "rk": 6,
+     "rk": 5,
      "name": "Waymond Jordan",
      "pos": "RB",
      "opp": "MISS",
@@ -5136,13 +5145,13 @@
      "avg": 61.6,
      "proj": 75.3,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874430",
      "round": "Bowl",
      "bowl": 1
     },
     "OHIO|401923399": {
-     "rk": 16,
+     "rk": 12,
      "name": "Preston Bowman",
      "pos": "WR",
      "opp": "NDSU",
@@ -5151,7 +5160,7 @@
      "avg": 38.9,
      "proj": 55.5,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401923399",
      "round": "Bowl",
      "bowl": 1
@@ -5166,7 +5175,7 @@
      "avg": 113.5,
      "proj": 125.7,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874395",
      "round": "Bowl",
      "bowl": 1
@@ -5192,7 +5201,10 @@
         -114
        ]
       ]
-     }
+     },
+     "y": 27.0,
+     "ly": 27.0,
+     "res": "miss"
     },
     "M-OH|401874409": {
      "rk": 18,
@@ -5227,10 +5239,13 @@
         -400
        ]
       ]
-     }
+     },
+     "y": 67.0,
+     "ly": 67.0,
+     "res": "beat"
     },
     "ORST|401915245": {
-     "rk": 19,
+     "rk": 14,
      "name": "DeCorion Temple",
      "pos": "TE",
      "opp": "STAN",
@@ -5239,13 +5254,13 @@
      "avg": 31.9,
      "proj": 35.5,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401915245",
      "round": "Bowl",
      "bowl": 1
     },
     "SC|401874424": {
-     "rk": 17,
+     "rk": 13,
      "name": "Brady Hunt",
      "pos": "TE",
      "opp": "ECU",
@@ -5254,7 +5269,7 @@
      "avg": 22.7,
      "proj": 27.8,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874424",
      "round": "Bowl",
      "bowl": 1
@@ -5269,7 +5284,7 @@
      "avg": 43.8,
      "proj": 47.9,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874342",
      "round": "Quarterfinal",
      "lad": {
@@ -5291,7 +5306,7 @@
      "avg": 39.8,
      "proj": 43.2,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874320",
      "round": "Quarterfinal",
      "lad": {
@@ -5316,7 +5331,7 @@
      }
     },
     "LOU|401874427": {
-     "rk": 21,
+     "rk": 16,
      "name": "TreyShun Hurry",
      "pos": "WR",
      "opp": "AUB",
@@ -5325,7 +5340,7 @@
      "avg": 49.6,
      "proj": 56.2,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874427",
      "round": "Bowl",
      "bowl": 1
@@ -5340,12 +5355,12 @@
      "avg": 84.3,
      "proj": 93.4,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874299",
      "round": "Quarterfinal"
     },
     "UTSA|401874413": {
-     "rk": 20,
+     "rk": 15,
      "name": "Brandon Young Jr.",
      "pos": "TE",
      "opp": "AFA",
@@ -5354,7 +5369,7 @@
      "avg": 20.2,
      "proj": 25.1,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874413",
      "round": "Bowl",
      "bowl": 1,
@@ -5380,7 +5395,7 @@
      }
     },
     "TULN|401874415": {
-     "rk": 22,
+     "rk": 17,
      "name": "Johnnie Daniels",
      "pos": "RB",
      "opp": "WYO",
@@ -5389,8 +5404,83 @@
      "avg": 58.9,
      "proj": 67.1,
      "v": "board",
-     "at": "2026-12-23T07:18Z",
+     "at": "2026-12-23T14:39Z",
      "gid": "401874415",
+     "round": "Bowl",
+     "bowl": 1
+    },
+    "JVST|401874412": {
+     "rk": 19,
+     "name": "Darius Cannon",
+     "pos": "WR",
+     "opp": "UL",
+     "log": "JVST|5160197",
+     "kind": "rec",
+     "avg": 33.2,
+     "proj": 39.3,
+     "v": "board",
+     "at": "2026-12-23T14:39Z",
+     "gid": "401874412",
+     "round": "Bowl",
+     "bowl": 1
+    },
+    "LIB|401874414": {
+     "rk": 18,
+     "name": "Jamari Person",
+     "pos": "WR",
+     "opp": "UNM",
+     "log": "LIB|5117836",
+     "kind": "rec",
+     "avg": 43.3,
+     "proj": 51.5,
+     "v": "board",
+     "at": "2026-12-23T14:39Z",
+     "gid": "401874414",
+     "round": "Bowl",
+     "bowl": 1
+    },
+    "AUB|401874427": {
+     "rk": 20,
+     "name": "Chas Nimrod",
+     "pos": "WR",
+     "opp": "LOU",
+     "log": "AUB|5081367",
+     "kind": "rec",
+     "avg": 53.4,
+     "proj": 57.9,
+     "v": "board",
+     "at": "2026-12-23T14:39Z",
+     "gid": "401874427",
+     "round": "Bowl",
+     "bowl": 1
+    },
+    "SMU|401874396": {
+     "rk": 21,
+     "name": "Randy Pittman Jr.",
+     "pos": "TE",
+     "opp": "UCLA",
+     "log": "SMU|4870954",
+     "kind": "rec",
+     "avg": 31.1,
+     "proj": 33.1,
+     "v": "board",
+     "at": "2026-12-23T14:39Z",
+     "gid": "401874396",
+     "round": "Bowl",
+     "bowl": 1
+    },
+    "LT|401874433": {
+     "rk": 22,
+     "name": "Andrew Burnette",
+     "pos": "RB",
+     "opp": "MEM",
+     "log": "LT|5296374",
+     "kind": "scrim",
+     "avg": 38.8,
+     "proj": 49.3,
+     "v": "board",
+     "at": "2026-12-23T14:39Z",
+     "gid": "401874433",
      "round": "Bowl",
      "bowl": 1
     }
