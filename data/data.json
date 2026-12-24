@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T14:53:06.126633+00:00",
+ "generatedAt": "2026-12-24T14:36:55.070213+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-23"
+    "at": "2026-12-24"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-23"
+    "at": "2026-12-24"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-23"
+    "at": "2026-12-24"
    }
   },
   {
@@ -76654,24 +76654,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/23 - 2:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Caesars Superdome",
    "city": "New Orleans, LA",
    "tv": "ESPN",
    "note": "AWM New Orleans Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": 3.5,
-   "total": 48.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Louisiana",
     "key": "Louisiana",
     "rank": null,
     "record": "9-3",
     "conference": "Sun Belt",
-    "score": null,
+    "score": 31,
     "abbr": "UL",
     "qb": "Lunch Winfield"
    },
@@ -76681,11 +76681,10 @@
     "rank": null,
     "record": "10-3",
     "conference": "CUSA",
-    "score": null,
+    "score": 25,
     "abbr": "JVST",
-    "qb": "Jack Moran"
+    "qb": "Caden Creel"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 3.0,
     "total": 50.5,
@@ -76699,24 +76698,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/23 - 5:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Amon G. Carter Stadium",
    "city": "Fort Worth, TX",
    "tv": "ESPN",
    "note": "Lockheed Martin Armed Forces Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -10.0,
-   "total": 54.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "UTSA",
     "key": "UTSA",
     "rank": null,
     "record": "11-2",
     "conference": "American",
-    "score": null,
+    "score": 7,
     "abbr": "UTSA",
     "qb": "Owen McCown"
    },
@@ -76726,11 +76725,10 @@
     "rank": null,
     "record": "9-3",
     "conference": "Mountain West",
-    "score": null,
+    "score": 31,
     "abbr": "AFA",
     "qb": "Evan Medders"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -8.5,
     "total": 53.5,
@@ -76744,24 +76742,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/23 - 7:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Snapdragon Stadium",
    "city": "San Diego, CA",
    "tv": "CW",
    "note": "San Diego County Credit Union Poinsettia Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -1.0,
-   "total": 65.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Stanford",
     "key": "Stanford",
     "rank": null,
     "record": "7-5",
     "conference": "ACC",
-    "score": null,
+    "score": 50,
     "abbr": "STAN",
     "qb": "Davis Warren"
    },
@@ -76771,11 +76769,10 @@
     "rank": null,
     "record": "7-5",
     "conference": "Pac-12",
-    "score": null,
+    "score": 35,
     "abbr": "ORST",
     "qb": "Maalik Murphy"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -2.5,
     "total": 66.0,
@@ -76789,24 +76786,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/23 - 9:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Ford Center At The Star",
    "city": "Frisco, TX",
    "tv": "ESPN",
    "note": "Frisco Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": 3.5,
-   "total": 44.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Liberty",
     "key": "Liberty",
     "rank": null,
     "record": "11-2",
     "conference": "CUSA",
-    "score": null,
+    "score": 20,
     "abbr": "LIB",
     "qb": "Deshawn Purdie"
    },
@@ -76816,11 +76813,10 @@
     "rank": null,
     "record": "11-2",
     "conference": "Mountain West",
-    "score": null,
+    "score": 34,
     "abbr": "UNM",
     "qb": "Luke Moga"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 3.0,
     "total": 44.0,
@@ -76888,7 +76884,7 @@
    "note": "Sheraton Hawaiʻi Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -2.5,
+   "spread": -3.0,
    "total": 51.5,
    "away": {
     "name": "San Diego State",
@@ -77024,7 +77020,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -6.5,
-   "total": 48.0,
+   "total": 47.0,
    "away": {
     "name": "Illinois",
     "key": "Illinois",
@@ -77069,7 +77065,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": 3.5,
-   "total": 47.0,
+   "total": 46.0,
    "away": {
     "name": "Marshall",
     "key": "Marshall",
@@ -77697,7 +77693,7 @@
    "note": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": -9.0,
+   "spread": -10.0,
    "total": 43.5,
    "away": {
     "name": "Iowa",
@@ -77741,7 +77737,7 @@
    "note": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": -17.5,
+   "spread": -17.0,
    "total": 50.0,
    "away": {
     "name": "BYU",
@@ -77874,7 +77870,7 @@
    "note": "SERVPRO First Responder Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 7.5,
+   "spread": 8.0,
    "total": 56.0,
    "away": {
     "name": "Memphis",
@@ -78036,7 +78032,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-23"
+    "at": "2026-12-24"
    }
   },
   {
@@ -78082,7 +78078,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-23"
+    "at": "2026-12-24"
    }
   },
   {
@@ -78128,7 +78124,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-23"
+    "at": "2026-12-24"
    }
   }
  ],
@@ -80080,7 +80076,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 26 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 22 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 60 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
