@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T14:44:58.263668+00:00",
+ "generatedAt": "2026-12-25T14:36:47.488773+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-24"
+    "at": "2026-12-25"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-24"
+    "at": "2026-12-25"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-24"
+    "at": "2026-12-25"
    }
   },
   {
@@ -76830,26 +76830,26 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/24 - 2:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "University Stadium (NM)",
    "city": "Albuquerque, NM",
    "tv": "ESPN",
    "note": "Isleta New Mexico Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 1.5,
-   "total": 45.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Wyoming",
     "key": "Wyoming",
     "rank": null,
     "record": "7-5",
     "conference": "Mountain West",
-    "score": null,
+    "score": 34,
     "abbr": "WYO",
-    "qb": "Tyler Hughes"
+    "qb": "Landon Sims"
    },
    "home": {
     "name": "Tulane",
@@ -76857,11 +76857,10 @@
     "rank": null,
     "record": "6-6",
     "conference": "American",
-    "score": null,
+    "score": 26,
     "abbr": "TULN",
     "qb": "Trace Johnson"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 2.5,
     "total": 45.5,
@@ -76875,24 +76874,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/24 - 7:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Clarence T.C. Ching Athletics Complex",
    "city": "Honolulu, HI",
    "tv": "ESPN",
    "note": "Sheraton Hawaiʻi Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -3.0,
-   "total": 51.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "San Diego State",
     "key": "San Diego State",
     "rank": null,
     "record": "6-7",
     "conference": "Pac-12",
-    "score": null,
+    "score": 25,
     "abbr": "SDSU",
     "qb": "Stone Saunders"
    },
@@ -76902,11 +76901,10 @@
     "rank": null,
     "record": "8-4",
     "conference": "Mountain West",
-    "score": null,
+    "score": 47,
     "abbr": "UNLV",
     "qb": "Jackson Arnold"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -2.5,
     "total": 51.5,
@@ -76974,7 +76972,7 @@
    "note": "Wasabi Fenway Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 4.5,
+   "spread": 5.5,
    "total": 51.5,
    "away": {
     "name": "James Madison",
@@ -77019,7 +77017,7 @@
    "note": "Duke's Mayo Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -6.5,
+   "spread": -7.0,
    "total": 47.0,
    "away": {
     "name": "Illinois",
@@ -77109,7 +77107,7 @@
    "note": "Cactus Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -3.0,
+   "spread": -3.5,
    "total": 41.5,
    "away": {
     "name": "Minnesota",
@@ -77155,7 +77153,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -2.5,
-   "total": 49.5,
+   "total": 48.5,
    "away": {
     "name": "Army",
     "key": "Army",
@@ -77778,11 +77776,11 @@
    "venue": "Rose Bowl",
    "city": "Pasadena, CA",
    "tv": "ESPN",
-   "note": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
+   "note": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
    "round": "Quarterfinal",
    "indoor": false,
    "spread": 3.0,
-   "total": 51.0,
+   "total": 50.5,
    "away": {
     "name": "Texas",
     "key": "Texas",
@@ -78032,7 +78030,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-24"
+    "at": "2026-12-25"
    }
   },
   {
@@ -78078,7 +78076,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-24"
+    "at": "2026-12-25"
    }
   },
   {
@@ -78124,7 +78122,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-24"
+    "at": "2026-12-25"
    }
   }
  ],
@@ -80076,7 +80074,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 22 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 20 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 60 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
