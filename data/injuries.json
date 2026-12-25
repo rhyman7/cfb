@@ -1,110 +1,159 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-25T07:41:33.480533+00:00",
+ "generatedAt": "2026-12-25T14:42:51.204299+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
- "teamsRead": [],
+ "teamsRead": [
+  "Arizona",
+  "Army",
+  "Auburn",
+  "BYU",
+  "Baylor",
+  "Central Michigan",
+  "Clemson",
+  "Duke",
+  "East Carolina",
+  "Florida",
+  "Georgia",
+  "Houston",
+  "Illinois",
+  "Iowa",
+  "Iowa State",
+  "James Madison",
+  "Kentucky",
+  "LSU",
+  "Louisiana Tech",
+  "Louisville",
+  "Marshall",
+  "Memphis",
+  "Miami",
+  "Minnesota",
+  "Missouri",
+  "Nebraska",
+  "North Carolina",
+  "North Dakota State",
+  "Northwestern",
+  "Notre Dame",
+  "Ohio",
+  "Oklahoma",
+  "Oklahoma State",
+  "Ole Miss",
+  "Oregon",
+  "Penn State",
+  "Pittsburgh",
+  "SMU",
+  "South Carolina",
+  "Texas",
+  "UCF",
+  "UCLA",
+  "USC",
+  "Utah",
+  "Virginia",
+  "Virginia Tech",
+  "Wake Forest",
+  "Wisconsin"
+ ],
  "checked": {
   "Air Force": "2026-12-23",
   "Akron": "2026-11-24",
   "Alabama": "2026-12-18",
   "App State": "2026-12-21",
-  "Arizona": "2026-12-24",
+  "Arizona": "2026-12-25",
   "Arizona State": "2026-12-22",
   "Arkansas": "2026-11-28",
   "Arkansas State": "2026-11-28",
-  "Army": "2026-12-24",
-  "Auburn": "2026-12-24",
-  "BYU": "2026-12-24",
+  "Army": "2026-12-25",
+  "Auburn": "2026-12-25",
+  "BYU": "2026-12-25",
   "Ball State": "2026-11-28",
-  "Baylor": "2026-12-24",
+  "Baylor": "2026-12-25",
   "Boise State": "2026-12-19",
   "Boston College": "2026-11-28",
   "Bowling Green": "2026-11-28",
   "Buffalo": "2026-12-15",
   "California": "2026-11-25",
-  "Central Michigan": "2026-12-24",
+  "Central Michigan": "2026-12-25",
   "Charlotte": "2026-11-28",
   "Cincinnati": "2026-12-18",
-  "Clemson": "2026-12-24",
+  "Clemson": "2026-12-25",
   "Coastal Carolina": "2026-11-28",
   "Colorado": "2026-11-28",
   "Colorado State": "2026-11-28",
   "Delaware": "2026-12-22",
-  "Duke": "2026-12-24",
-  "East Carolina": "2026-12-24",
+  "Duke": "2026-12-25",
+  "East Carolina": "2026-12-25",
   "Eastern Michigan": "2026-11-24",
-  "Florida": "2026-12-24",
+  "Florida": "2026-12-25",
   "Florida Atlantic": "2026-12-18",
   "Florida International": "2026-11-28",
   "Florida State": "2026-11-21",
   "Fresno State": "2026-12-16",
-  "Georgia": "2026-12-24",
+  "Georgia": "2026-12-25",
   "Georgia Southern": "2026-12-22",
   "Georgia State": "2026-11-28",
   "Georgia Tech": "2026-11-25",
   "Hawai'i": "2026-11-28",
-  "Houston": "2026-12-24",
-  "Illinois": "2026-12-24",
+  "Houston": "2026-12-25",
+  "Illinois": "2026-12-25",
   "Indiana": "2026-12-18",
-  "Iowa": "2026-12-24",
-  "Iowa State": "2026-12-24",
+  "Iowa": "2026-12-25",
+  "Iowa State": "2026-12-25",
   "Jacksonville State": "2026-12-23",
-  "James Madison": "2026-12-24",
+  "James Madison": "2026-12-25",
   "Kansas": "2026-11-25",
   "Kansas State": "2026-11-28",
   "Kennesaw State": "2026-12-15",
   "Kent State": "2026-11-24",
-  "Kentucky": "2026-12-24",
-  "LSU": "2026-12-24",
+  "Kentucky": "2026-12-25",
+  "LSU": "2026-12-25",
   "Liberty": "2026-12-23",
   "Louisiana": "2026-12-23",
-  "Louisiana Tech": "2026-12-24",
-  "Louisville": "2026-12-24",
-  "Marshall": "2026-12-24",
+  "Louisiana Tech": "2026-12-25",
+  "Louisville": "2026-12-25",
+  "Marshall": "2026-12-25",
   "Maryland": "2026-11-28",
   "Massachusetts": "2026-11-28",
-  "Memphis": "2026-12-24",
-  "Miami": "2026-12-24",
+  "Memphis": "2026-12-25",
+  "Miami": "2026-12-25",
   "Miami (OH)": "2026-12-22",
   "Michigan": "2026-11-28",
   "Michigan State": "2026-11-28",
   "Middle Tennessee": "2026-12-21",
-  "Minnesota": "2026-12-24",
+  "Minnesota": "2026-12-25",
   "Mississippi State": "2026-11-24",
-  "Missouri": "2026-12-24",
+  "Missouri": "2026-12-25",
   "Missouri State": "2026-11-28",
   "NC State": "2026-11-28",
   "Navy": "2026-11-28",
-  "Nebraska": "2026-12-24",
+  "Nebraska": "2026-12-25",
   "Nevada": "2026-11-28",
   "New Mexico": "2026-12-23",
   "New Mexico State": "2026-11-28",
-  "North Carolina": "2026-12-24",
-  "North Dakota State": "2026-12-24",
+  "North Carolina": "2026-12-25",
+  "North Dakota State": "2026-12-25",
   "North Texas": "2026-12-15",
   "Northern Illinois": "2026-11-28",
-  "Northwestern": "2026-12-24",
-  "Notre Dame": "2026-12-24",
-  "Ohio": "2026-12-24",
+  "Northwestern": "2026-12-25",
+  "Notre Dame": "2026-12-25",
+  "Ohio": "2026-12-25",
   "Ohio State": "2026-11-28",
-  "Oklahoma": "2026-12-24",
-  "Oklahoma State": "2026-12-24",
+  "Oklahoma": "2026-12-25",
+  "Oklahoma State": "2026-12-25",
   "Old Dominion": "2026-11-28",
-  "Ole Miss": "2026-12-24",
-  "Oregon": "2026-12-24",
+  "Ole Miss": "2026-12-25",
+  "Oregon": "2026-12-25",
   "Oregon State": "2026-12-23",
-  "Penn State": "2026-12-24",
-  "Pittsburgh": "2026-12-24",
+  "Penn State": "2026-12-25",
+  "Pittsburgh": "2026-12-25",
   "Purdue": "2026-11-25",
   "Rice": "2026-11-28",
   "Rutgers": "2026-11-28",
-  "SMU": "2026-12-24",
+  "SMU": "2026-12-25",
   "Sacramento State": "2026-11-28",
   "Sam Houston": "2026-11-28",
   "San Diego State": "2026-12-24",
   "San José State": "2026-11-21",
   "South Alabama": "2026-12-16",
-  "South Carolina": "2026-12-24",
+  "South Carolina": "2026-12-25",
   "South Florida": "2026-11-28",
   "Southern Miss": "2026-11-28",
   "Stanford": "2026-12-23",
@@ -112,7 +161,7 @@
   "TCU": "2026-11-23",
   "Temple": "2026-11-19",
   "Tennessee": "2026-12-19",
-  "Texas": "2026-12-24",
+  "Texas": "2026-12-25",
   "Texas A&M": "2026-11-24",
   "Texas State": "2026-12-21",
   "Texas Tech": "2026-12-19",
@@ -121,26 +170,26 @@
   "Tulane": "2026-12-24",
   "Tulsa": "2026-12-15",
   "UAB": "2026-11-28",
-  "UCF": "2026-12-24",
-  "UCLA": "2026-12-24",
+  "UCF": "2026-12-25",
+  "UCLA": "2026-12-25",
   "UConn": "2026-12-18",
   "UL Monroe": "2026-11-28",
   "UNLV": "2026-12-24",
-  "USC": "2026-12-24",
+  "USC": "2026-12-25",
   "UTEP": "2026-11-28",
   "UTSA": "2026-12-23",
-  "Utah": "2026-12-24",
+  "Utah": "2026-12-25",
   "Utah State": "2026-11-28",
   "Vanderbilt": "2026-11-25",
-  "Virginia": "2026-12-24",
-  "Virginia Tech": "2026-12-24",
-  "Wake Forest": "2026-12-24",
+  "Virginia": "2026-12-25",
+  "Virginia Tech": "2026-12-25",
+  "Wake Forest": "2026-12-25",
   "Washington": "2026-12-22",
   "Washington State": "2026-11-28",
   "West Virginia": "2026-11-24",
   "Western Kentucky": "2026-11-28",
   "Western Michigan": "2026-12-21",
-  "Wisconsin": "2026-12-24",
+  "Wisconsin": "2026-12-25",
   "Wyoming": "2026-12-24"
  },
  "reports": {},
@@ -295,13 +344,41 @@
    "injury": "",
    "date": "2026-10-17",
    "src": "Covers",
-   "name": "Poloskey",
+   "name": "P. Poloskey",
    "team": "Army",
    "pos": "TE",
    "note": "Undisclosed · Covers, Oct 17",
    "stale": true,
    "playedSince": 15,
    "player": "Parker Poloskey"
+  },
+  "ARMY|5219436": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-10-17",
+   "src": "Covers",
+   "name": "B. Anderson",
+   "team": "Army",
+   "pos": "WR",
+   "note": "Undisclosed · Covers, Oct 17",
+   "stale": true,
+   "playedSince": 15,
+   "player": "Brady Anderson"
+  },
+  "ARMY|5390348": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-10-17",
+   "src": "Covers",
+   "name": "N. Dolbin",
+   "team": "Army",
+   "pos": "WR",
+   "note": "Undisclosed · Covers, Oct 17",
+   "stale": true,
+   "playedSince": 15,
+   "player": "Noah Dolbin"
   },
   "ASU|4870850": {
    "s": "O",
@@ -396,7 +473,7 @@
    "name": "T. Williams Jr.",
    "team": "Baylor",
    "pos": "WR",
-   "note": "Collarbone · Covers, Aug 21",
+   "note": "Collarbone · Covers, Aug 21 · will miss an extended period",
    "stale": true,
    "playedSince": 12,
    "player": "Taz Williams Jr."
@@ -734,7 +811,7 @@
    "name": "J. Allen",
    "team": "Central Michigan",
    "pos": "TE",
-   "note": "Undisclosed · Covers, Sep 15",
+   "note": "Undisclosed · Covers, Sep 15 · will miss an extended period",
    "stale": true,
    "playedSince": 13,
    "player": "Jaden Allen"
@@ -1161,20 +1238,6 @@
    "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 22 · in the portal; listed out for the bowl",
    "player": "Michael Clayton II"
   },
-  "IOWA|5089314": {
-   "s": "O",
-   "status": "Out",
-   "injury": "Shoulder",
-   "date": "2026-10-20",
-   "src": "Covers",
-   "name": "H. Brown",
-   "team": "Iowa",
-   "pos": "QB",
-   "note": "Shoulder · Covers, Oct 20",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Hank Brown"
-  },
   "IOWA|5155048": {
    "s": "Q",
    "status": "Questionable",
@@ -1314,13 +1377,13 @@
   "LOU|5078278": {
    "s": "O",
    "status": "Out",
-   "injury": "",
+   "injury": "Leg",
    "date": "2026-12-07",
    "src": "Saturday Down South / Heavy (On3)",
    "name": "Lincoln Kienholz",
    "team": "Louisville",
    "pos": "QB",
-   "note": "Undisclosed · Saturday Down South / Heavy (On3), Dec 7 · out for Gator Bowl; starter not named",
+   "note": "Leg · Saturday Down South / Heavy (On3), Dec 7 · out for Gator Bowl; starter not named",
    "player": "Lincoln Kienholz"
   },
   "LOU|5079349": {
@@ -1567,6 +1630,18 @@
    "note": "Big Ten availability report, Game Day (Nov 28)",
    "player": "JJ Buchanan"
   },
+  "MINN|5082548": {
+   "s": "Q",
+   "status": "Questionable",
+   "injury": "",
+   "date": "2026-10-11",
+   "src": "Covers",
+   "name": "A. Turner",
+   "team": "Minnesota",
+   "pos": "RB",
+   "note": "Undisclosed · Covers, Oct 11",
+   "player": "A.J. Turner"
+  },
   "MINN|5144959": {
    "s": "O",
    "status": "Out",
@@ -1650,7 +1725,7 @@
    "name": "A. Hardy",
    "team": "Missouri",
    "pos": "RB",
-   "note": "Leg · Covers, Sep 11",
+   "note": "Leg · Covers, Sep 11 · no timetable for return",
    "stale": true,
    "playedSince": 13,
    "player": "Ahmad Hardy"
@@ -1798,7 +1873,7 @@
    "name": "D. Scott",
    "team": "North Dakota State",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Oct 18",
+   "note": "Undisclosed · Covers, Oct 18 · out for an undetermined time",
    "stale": true,
    "playedSince": 13,
    "player": "DJ Scott"
@@ -1812,7 +1887,7 @@
    "name": "N. Punni",
    "team": "North Dakota State",
    "pos": "RB",
-   "note": "Shoulder · Covers, Oct 18",
+   "note": "Shoulder · Covers, Oct 18 · out for an undetermined time",
    "stale": true,
    "playedSince": 14,
    "player": "Nyeoti Punni"
@@ -1826,7 +1901,7 @@
    "name": "I. Mozee",
    "team": "Nebraska",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Oct 19",
+   "note": "Undisclosed · Covers, Oct 19 · out for an undetermined time",
    "stale": true,
    "playedSince": 13,
    "player": "Isaiah Mozee"
@@ -2425,12 +2500,12 @@
    "s": "Q",
    "status": "Questionable",
    "injury": "Ankle",
-   "date": "2026-12-14",
-   "src": "SportsBettingDime",
+   "date": "2026-12-21",
+   "src": "Roundtable",
    "name": "Kevin Jennings",
    "team": "SMU",
    "pos": "QB",
-   "note": "Ankle · SportsBettingDime, Dec 14 · ankle; undecided, wants to play",
+   "note": "Ankle · Roundtable, Dec 21 · both ankles; back at practice, coach won't commit; Ty Hawkins alt",
    "player": "Kevin Jennings"
   },
   "SMU|5141487": {
@@ -2456,6 +2531,20 @@
    "pos": "WR",
    "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 22 · in the portal; listed out for the bowl",
    "player": "Yannick Smith"
+  },
+  "SMU|5207927": {
+   "s": "O",
+   "status": "Out",
+   "injury": "Hand",
+   "date": "2026-10-13",
+   "src": "Covers",
+   "name": "D. Green",
+   "team": "SMU",
+   "pos": "RB",
+   "note": "Hand · Covers, Oct 13 · out for an undetermined time",
+   "stale": true,
+   "playedSince": 13,
+   "player": "Dramekco Green"
   },
   "SYR|4685694": {
    "s": "O",
@@ -2815,20 +2904,6 @@
    "note": "American availability report, Game Day (Nov 28)",
    "player": "CJ Smith"
   },
-  "UCF|4911929": {
-   "s": "O",
-   "status": "Out",
-   "injury": "Hamstring",
-   "date": "2026-10-20",
-   "src": "Covers",
-   "name": "A. Barnett III",
-   "team": "UCF",
-   "pos": "QB",
-   "note": "Hamstring · Covers, Oct 20",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Alonza Barnett III"
-  },
   "UCF|4922996": {
    "s": "Q",
    "status": "Questionable",
@@ -2864,7 +2939,7 @@
    "name": "D. Thomas Jr.",
    "team": "UCF",
    "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 10",
+   "note": "Undisclosed · Covers, Oct 10 · will miss an extended period",
    "stale": true,
    "playedSince": 13,
    "player": "Duane Thomas Jr."
@@ -8316,6 +8391,39 @@
   {
    "s": "O",
    "status": "Out",
+   "injury": "Opt-out (transfer portal)",
+   "date": "2026-12-22",
+   "src": "Covers opt-out tracker",
+   "name": "Justin Popovich",
+   "team": "Wyoming",
+   "pos": "WR",
+   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 22 · in the portal; listed out for the bowl"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "Opt-out (transfer portal)",
+   "date": "2026-12-22",
+   "src": "Covers opt-out tracker",
+   "name": "Jackson Ford",
+   "team": "San Diego State",
+   "pos": "TE",
+   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 22 · in the portal; listed out for the bowl"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-22",
+   "src": "Covers opt-out tracker",
+   "name": "Donovan Brown",
+   "team": "San Diego State",
+   "pos": "WR",
+   "note": "Undisclosed · Covers opt-out tracker, Dec 22 · listed injured on Covers bowl tracker"
+  },
+  {
+   "s": "O",
+   "status": "Out",
    "injury": "",
    "date": "2026-10-21",
    "src": "Covers",
@@ -8344,7 +8452,7 @@
    "name": "D. Newton-Short",
    "team": "Virginia",
    "pos": "WR",
-   "note": "Hamstring · Covers, Oct 17"
+   "note": "Hamstring · Covers, Oct 17 · no timetable for return"
   },
   {
    "s": "O",
@@ -8355,7 +8463,7 @@
    "name": "T. Hamann",
    "team": "Virginia",
    "pos": "K",
-   "note": "Undisclosed · Covers, Oct 17"
+   "note": "Undisclosed · Covers, Oct 17 · no timetable for return"
   },
   {
    "s": "O",
@@ -8366,7 +8474,7 @@
    "name": "J. Stevens",
    "team": "Virginia",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Oct 17"
+   "note": "Undisclosed · Covers, Oct 17 · out for an undetermined time"
   },
   {
    "s": "O",
@@ -8377,7 +8485,7 @@
    "name": "T. Ward",
    "team": "Virginia",
    "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
+   "note": "Undisclosed · Covers, Oct 17 · no timetable for return"
   },
   {
    "s": "Q",
@@ -8399,7 +8507,7 @@
    "name": "J. Hammond",
    "team": "Virginia",
    "pos": "DL",
-   "note": "Undisclosed · Covers, Sep 15"
+   "note": "Undisclosed · Covers, Sep 15 · will miss an extended period"
   },
   {
    "s": "Q",
@@ -8652,7 +8760,7 @@
    "name": "J. Washington",
    "team": "North Carolina",
    "pos": "TE",
-   "note": "Undisclosed · Covers, Oct 10"
+   "note": "Undisclosed · Covers, Oct 10 · out for an undetermined time"
   },
   {
    "s": "O",
@@ -8663,7 +8771,7 @@
    "name": "J. Warren",
    "team": "North Carolina",
    "pos": "TE",
-   "note": "Undisclosed · Covers, Aug 21"
+   "note": "Undisclosed · Covers, Aug 21 · out for an undetermined time"
   },
   {
    "s": "Q",
@@ -8682,7 +8790,7 @@
    "injury": "Illness",
    "date": "2026-10-11",
    "src": "Covers",
-   "name": "Stevens",
+   "name": "B. Stevens",
    "team": "Minnesota",
    "pos": "WR",
    "note": "Illness · Covers, Oct 11"
@@ -8693,7 +8801,7 @@
    "injury": "",
    "date": "2026-10-11",
    "src": "Covers",
-   "name": "Bates",
+   "name": "Z. Bates",
    "team": "Minnesota",
    "pos": "RB",
    "note": "Undisclosed · Covers, Oct 11"
@@ -8704,20 +8812,9 @@
    "injury": "",
    "date": "2026-10-11",
    "src": "Covers",
-   "name": "Sunderland",
+   "name": "B. Sunderland",
    "team": "Minnesota",
    "pos": "K",
-   "note": "Undisclosed · Covers, Oct 11"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-11",
-   "src": "Covers",
-   "name": "Turner",
-   "team": "Minnesota",
-   "pos": "RB",
    "note": "Undisclosed · Covers, Oct 11"
   },
   {
@@ -8726,7 +8823,7 @@
    "injury": "Knee",
    "date": "2026-09-07",
    "src": "Covers",
-   "name": "Estrada",
+   "name": "R. Estrada",
    "team": "Minnesota",
    "pos": "RB",
    "note": "Knee · Covers, Sep 7 · out for the season"
@@ -8748,31 +8845,9 @@
    "injury": "",
    "date": "2026-10-17",
    "src": "Covers",
-   "name": "Dolbin",
-   "team": "Army",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "Boyle",
+   "name": "R. Boyle",
    "team": "Army",
    "pos": "TE",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "Anderson",
-   "team": "Army",
-   "pos": "WR",
    "note": "Undisclosed · Covers, Oct 17"
   },
   {
@@ -8781,7 +8856,7 @@
    "injury": "",
    "date": "2026-10-17",
    "src": "Covers",
-   "name": "Mott",
+   "name": "B. Mott",
    "team": "Army",
    "pos": "WR",
    "note": "Undisclosed · Covers, Oct 17"
@@ -8817,7 +8892,7 @@
    "name": "T. Heath",
    "team": "Virginia Tech",
    "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
+   "note": "Undisclosed · Covers, Oct 17 · will miss an extended period"
   },
   {
    "s": "Q",
@@ -8982,7 +9057,7 @@
    "name": "D. Stewart",
    "team": "South Carolina",
    "pos": "DL",
-   "note": "Back · Covers, Sep 20"
+   "note": "Back · Covers, Sep 20 · out for an undetermined time"
   },
   {
    "s": "O",
@@ -9070,7 +9145,7 @@
    "name": "C. Turner",
    "team": "Clemson",
    "pos": "WR",
-   "note": "Personal · Covers, Aug 21"
+   "note": "Personal · Covers, Aug 21 · no timetable for return"
   },
   {
    "s": "O",
@@ -9136,7 +9211,7 @@
    "name": "I. Hooks",
    "team": "Oregon",
    "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 18"
+   "note": "Undisclosed · Covers, Oct 18 · will miss an extended period"
   },
   {
    "s": "Q",
@@ -9180,7 +9255,7 @@
    "name": "M. Quisenberry",
    "team": "Louisville",
    "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 18"
+   "note": "Undisclosed · Covers, Oct 18 · out for an undetermined time"
   },
   {
    "s": "O",
@@ -9191,7 +9266,7 @@
    "name": "A. O'neal",
    "team": "Louisville",
    "pos": "OG",
-   "note": "Undisclosed · Covers, Oct 18"
+   "note": "Undisclosed · Covers, Oct 18 · out for an undetermined time"
   },
   {
    "s": "Q",
@@ -9235,7 +9310,7 @@
    "name": "A. Watts",
    "team": "Louisville",
    "pos": "CB",
-   "note": "Knee · Covers, Sep 25"
+   "note": "Knee · Covers, Sep 25 · out for the season"
   },
   {
    "s": "O",
@@ -9246,7 +9321,7 @@
    "name": "K. Hughes",
    "team": "Louisville",
    "pos": "WR",
-   "note": "Lower Body · Covers, Aug 11"
+   "note": "Lower Body · Covers, Aug 11 · out for the season"
   },
   {
    "s": "Q",
@@ -9279,7 +9354,7 @@
    "name": "N. Davenport",
    "team": "Auburn",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Sep 20"
+   "note": "Undisclosed · Covers, Sep 20 · no timetable for return"
   },
   {
    "s": "O",
@@ -9301,7 +9376,7 @@
    "name": "D. Sheffey",
    "team": "Penn State",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Oct 18"
+   "note": "Undisclosed · Covers, Oct 18 · will miss an extended period"
   },
   {
    "s": "O",
@@ -9323,7 +9398,7 @@
    "name": "L. Watkins",
    "team": "Kentucky",
    "pos": "TE",
-   "note": "Undisclosed · Covers, Oct 18"
+   "note": "Undisclosed · Covers, Oct 18 · no timetable for return"
   },
   {
    "s": "Q",
@@ -9444,7 +9519,7 @@
    "name": "A. Jones Jr.",
    "team": "Nebraska",
    "pos": "DL",
-   "note": "Foot · Covers, Oct 19"
+   "note": "Foot · Covers, Oct 19 · no timetable for return"
   },
   {
    "s": "O",
@@ -9485,7 +9560,7 @@
    "injury": "Pectoral",
    "date": "2026-10-20",
    "src": "Covers",
-   "name": "Polley Jr.",
+   "name": "T. Polley Jr.",
    "team": "SMU",
    "pos": "S",
    "note": "Pectoral · Covers, Oct 20"
@@ -9496,7 +9571,7 @@
    "injury": "",
    "date": "2026-10-17",
    "src": "Covers",
-   "name": "Uter",
+   "name": "M. Uter",
    "team": "SMU",
    "pos": "TE",
    "note": "Undisclosed · Covers, Oct 17"
@@ -9526,21 +9601,10 @@
   {
    "s": "O",
    "status": "Out",
-   "injury": "Hand",
-   "date": "2026-10-13",
-   "src": "Covers",
-   "name": "Green",
-   "team": "SMU",
-   "pos": "RB",
-   "note": "Hand · Covers, Oct 13"
-  },
-  {
-   "s": "O",
-   "status": "Out",
    "injury": "",
    "date": "2026-09-29",
    "src": "Covers",
-   "name": "Singleton IV",
+   "name": "I. Singleton IV",
    "team": "SMU",
    "pos": "DL",
    "note": "Undisclosed · Covers, Sep 29 · out for the season"
@@ -9551,10 +9615,10 @@
    "injury": "Knee",
    "date": "2026-08-26",
    "src": "Covers",
-   "name": "Rhodes",
+   "name": "L. Rhodes",
    "team": "SMU",
    "pos": "RB",
-   "note": "Knee · Covers, Aug 26 · out for the season"
+   "note": "Knee · Covers, Aug 26"
   },
   {
    "s": "O",
@@ -9664,7 +9728,7 @@
    "name": "T. Anderson",
    "team": "USC",
    "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 9"
+   "note": "Undisclosed · Covers, Oct 9 · no timetable for return"
   },
   {
    "s": "O",
@@ -9829,7 +9893,7 @@
    "name": "D. Dowdell",
    "team": "Georgia",
    "pos": "RB",
-   "note": "Undisclosed · Covers, Sep 5"
+   "note": "Undisclosed · Covers, Sep 5 · out for an undetermined time"
   },
   {
    "s": "Q",
@@ -9928,7 +9992,7 @@
    "name": "D. O'Neil",
    "team": "Wisconsin",
    "pos": "QB",
-   "note": "Lower Body · Covers, Oct 18"
+   "note": "Lower Body · Covers, Oct 18 · out for an undetermined time"
   },
   {
    "s": "Q",
@@ -10193,39 +10257,6 @@
    "team": "LSU",
    "pos": "S",
    "note": "Knee · Covers, Sep 21 · out for the season"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-22",
-   "src": "Covers opt-out tracker",
-   "name": "Justin Popovich",
-   "team": "Wyoming",
-   "pos": "WR",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 22 · in the portal; listed out for the bowl"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-22",
-   "src": "Covers opt-out tracker",
-   "name": "Jackson Ford",
-   "team": "San Diego State",
-   "pos": "TE",
-   "note": "Opt-out (transfer portal) · Covers opt-out tracker, Dec 22 · in the portal; listed out for the bowl"
-  },
-  {
-   "s": "O",
-   "status": "Out",
-   "injury": "",
-   "date": "2026-12-22",
-   "src": "Covers opt-out tracker",
-   "name": "Donovan Brown",
-   "team": "San Diego State",
-   "pos": "WR",
-   "note": "Undisclosed · Covers opt-out tracker, Dec 22 · listed injured on Covers bowl tracker"
   },
   {
    "s": "O",
