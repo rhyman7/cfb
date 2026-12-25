@@ -3,8 +3,8 @@
  "week": 20,
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
- "dataGeneratedAt": "2026-12-24T14:44:58.263668+00:00",
- "generatedAt": "2026-12-25T07:43:45Z",
+ "dataGeneratedAt": "2026-12-25T14:36:47.488773+00:00",
+ "generatedAt": "2026-12-25T14:39:53Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,28 +19,28 @@
  ],
  "slate": {
   "best": [
+   22,
+   23,
    24,
    25,
-   26,
-   27,
-   28
+   26
   ],
   "td": [
+   27,
+   28,
    29,
-   30,
-   31,
-   32
+   30
   ],
   "floors": [
-   33,
-   34
+   31,
+   32
   ]
  },
  "games": [
   {
-   "id": "401874415",
-   "label": "WYO vs TULN",
-   "file": "CFB_Bowls_WYO-TULN_packet",
+   "id": "401874417",
+   "label": "UVA vs NU",
+   "file": "CFB_Bowls_UVA-NU_packet",
    "set": "bowls",
    "pages": {
     "report": [
@@ -51,54 +51,10 @@
      1
     ],
     "epa": [
-     18
-    ],
-    "value": [
-     0
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874416",
-   "label": "SDSU vs UNLV",
-   "file": "CFB_Bowls_SDSU-UNLV_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     19
-    ],
-    "value": [
-     1
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874417",
-   "label": "UVA vs NU",
-   "file": "CFB_Bowls_UVA-NU_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     4
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
      20
     ],
     "value": [
-     2
+     0
     ]
    },
    "missing": []
@@ -110,17 +66,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     5
+     3
     ],
     "matchup": [
-     6,
-     7
+     2,
+     3
     ],
     "epa": [
      21
     ],
     "value": [
-     3
+     1
     ]
    },
    "missing": []
@@ -132,17 +88,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     6
+     4
     ],
     "matchup": [
-     8,
-     9
+     4,
+     5
     ],
     "epa": [
      22
     ],
     "value": [
-     4
+     2
     ]
    },
    "missing": []
@@ -154,17 +110,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     7
+     5
     ],
     "matchup": [
-     10,
-     11
+     6,
+     7
     ],
     "epa": [
      23
     ],
     "value": [
-     5
+     3
     ]
    },
    "missing": []
@@ -176,17 +132,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     8
+     6
     ],
     "matchup": [
-     12,
-     13
+     8,
+     9
     ],
     "epa": [
      24
     ],
     "value": [
-     6
+     4
     ]
    },
    "missing": []
@@ -198,17 +154,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     9
+     7
     ],
     "matchup": [
-     14,
-     15
+     10,
+     11
     ],
     "epa": [
      25
     ],
     "value": [
-     7
+     5
     ]
    },
    "missing": []
@@ -220,17 +176,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     10
+     8
     ],
     "matchup": [
-     16,
-     17
+     12,
+     13
     ],
     "epa": [
      26
     ],
     "value": [
-     8
+     6
     ]
    },
    "missing": []
@@ -242,17 +198,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     11
+     9
     ],
     "matchup": [
-     18,
-     19
+     14,
+     15
     ],
     "epa": [
      27
     ],
     "value": [
-     9
+     7
     ]
    },
    "missing": []
@@ -264,17 +220,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     12
+     10
     ],
     "matchup": [
-     20,
-     21
+     16,
+     17
     ],
     "epa": [
      28
     ],
     "value": [
-     10
+     8
     ]
    },
    "missing": []
@@ -286,17 +242,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     13
+     11
     ],
     "matchup": [
-     22,
-     23
+     18,
+     19
     ],
     "epa": [
      29
     ],
     "value": [
-     11
+     9
     ]
    },
    "missing": []
@@ -308,17 +264,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     14
+     12
     ],
     "matchup": [
-     24,
-     25
+     20,
+     21
     ],
     "epa": [
      30
     ],
     "value": [
-     12
+     10
     ]
    },
    "missing": []
@@ -330,17 +286,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     15
+     13
     ],
     "matchup": [
-     26,
-     27
+     22,
+     23
     ],
     "epa": [
      31
     ],
     "value": [
-     13
+     11
     ]
    },
    "missing": []
@@ -355,14 +311,14 @@
      2
     ],
     "matchup": [
-     28,
-     29
+     24,
+     25
     ],
     "epa": [
      32
     ],
     "value": [
-     14
+     12
     ]
    },
    "missing": []
@@ -374,17 +330,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     16
+     14
     ],
     "matchup": [
-     30,
-     31
+     26,
+     27
     ],
     "epa": [
      33
     ],
     "value": [
-     15
+     13
     ]
    },
    "missing": []
@@ -396,17 +352,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     17
+     15
     ],
     "matchup": [
-     32,
-     33
+     28,
+     29
     ],
     "epa": [
      34
     ],
     "value": [
-     16
+     14
     ]
    },
    "missing": []
@@ -418,17 +374,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     18
+     16
     ],
     "matchup": [
-     34,
-     35
+     30,
+     31
     ],
     "epa": [
      35
     ],
     "value": [
-     17
+     15
     ]
    },
    "missing": []
@@ -440,17 +396,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     19
+     17
     ],
     "matchup": [
-     36,
-     37
+     32,
+     33
     ],
     "epa": [
      36
     ],
     "value": [
-     18
+     16
     ]
    },
    "missing": []
@@ -465,14 +421,14 @@
      3
     ],
     "matchup": [
-     38,
-     39
+     34,
+     35
     ],
     "epa": [
      37
     ],
     "value": [
-     19
+     17
     ]
    },
    "missing": []
@@ -487,14 +443,14 @@
      4
     ],
     "matchup": [
-     40,
-     41
+     36,
+     37
     ],
     "epa": [
      38
     ],
     "value": [
-     20
+     18
     ]
    },
    "missing": []
@@ -509,14 +465,14 @@
      5
     ],
     "matchup": [
-     42,
-     43
+     38,
+     39
     ],
     "epa": [
      39
     ],
     "value": [
-     21
+     19
     ]
    },
    "missing": []
@@ -528,17 +484,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     20
+     18
     ],
     "matchup": [
-     44,
-     45
+     40,
+     41
     ],
     "epa": [
      40
     ],
     "value": [
-     22
+     20
     ]
    },
    "missing": []
@@ -550,17 +506,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     21
+     19
     ],
     "matchup": [
-     46,
-     47
+     42,
+     43
     ],
     "epa": [
      41
     ],
     "value": [
-     23
+     21
     ]
    },
    "missing": []
@@ -572,17 +528,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     22
+     20
     ],
     "matchup": [
-     48,
-     49
+     44,
+     45
     ],
     "epa": [
      42
     ],
     "value": [
-     24
+     22
     ]
    },
    "missing": []
@@ -594,17 +550,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     23
+     21
     ],
     "matchup": [
-     50,
-     51
+     46,
+     47
     ],
     "epa": [
      43
     ],
     "value": [
-     25
+     23
     ]
    },
    "missing": []
@@ -617,21 +573,21 @@
    "report": "report.pdf",
    "slate": {
     "best": [
+     22,
+     23,
      24,
      25,
-     26,
-     27,
-     28
+     26
     ],
     "td": [
+     27,
+     28,
      29,
-     30,
-     31,
-     32
+     30
     ],
     "floors": [
-     33,
-     34
+     31,
+     32
     ]
    }
   },
