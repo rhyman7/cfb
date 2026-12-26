@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T14:44:20.743289+00:00",
+ "generatedAt": "2026-12-26T14:37:03.239763+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-25"
+    "at": "2026-12-26"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-25"
+    "at": "2026-12-26"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-25"
+    "at": "2026-12-26"
    }
   },
   {
@@ -76927,7 +76927,7 @@
    "note": "Bad Boy Mowers Pinstripe Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -2.5,
+   "spread": -3.0,
    "total": 42.5,
    "away": {
     "name": "Virginia",
@@ -76972,8 +76972,8 @@
    "note": "Wasabi Fenway Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 5.5,
-   "total": 51.5,
+   "spread": 7.0,
+   "total": 50.0,
    "away": {
     "name": "James Madison",
     "key": "James Madison",
@@ -77017,7 +77017,7 @@
    "note": "Duke's Mayo Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -7.0,
+   "spread": -7.5,
    "total": 47.0,
    "away": {
     "name": "Illinois",
@@ -77062,8 +77062,8 @@
    "note": "68 Ventures Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 3.5,
-   "total": 46.0,
+   "spread": 4.5,
+   "total": 44.5,
    "away": {
     "name": "Marshall",
     "key": "Marshall",
@@ -77152,7 +77152,7 @@
    "note": "Freedom Mortgage Military Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -2.5,
+   "spread": -1.5,
    "total": 48.5,
    "away": {
     "name": "Army",
@@ -77647,7 +77647,7 @@
    "round": "Bowl",
    "indoor": true,
    "spread": -3.0,
-   "total": 43.5,
+   "total": 42.5,
    "away": {
     "name": "Baylor",
     "key": "Baylor",
@@ -78030,7 +78030,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-25"
+    "at": "2026-12-26"
    }
   },
   {
@@ -78076,7 +78076,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-25"
+    "at": "2026-12-26"
    }
   },
   {
@@ -78122,7 +78122,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-25"
+    "at": "2026-12-26"
    }
   }
  ],
