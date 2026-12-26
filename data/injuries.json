@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-26T18:09:11.528697+00:00",
+ "generatedAt": "2026-12-26T21:56:29.150581+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -143,7 +143,17 @@
   "Wisconsin": "2026-12-26",
   "Wyoming": "2026-12-24"
  },
- "reports": {},
+ "reports": {
+  "Central Michigan": {
+   "conf": "MAC",
+   "report": "Game Day",
+   "published": "2026-12-26",
+   "posted": "16:30:00",
+   "game_date": "2026-12-26",
+   "opponent": "",
+   "listed": 32
+  }
+ },
  "players": {
   "AFA|5223112": {
    "s": "O",
@@ -754,89 +764,61 @@
   "CMU|4869694": {
    "s": "O",
    "status": "Out",
-   "injury": "Suspension",
-   "date": "2026-12-22",
-   "src": "Covers opt-out tracker",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
    "name": "Langston Lewis",
    "team": "Central Michigan",
    "pos": "WR",
-   "note": "Suspension · Covers opt-out tracker, Dec 22 · suspended",
+   "note": "MAC availability report, Game Day (Dec 26)",
    "player": "Langston Lewis"
   },
-  "CMU|4876695": {
+  "CMU|5084769": {
    "s": "O",
    "status": "Out",
    "injury": "",
-   "date": "2026-09-15",
-   "src": "Covers",
-   "name": "J. Allen",
-   "team": "Central Michigan",
-   "pos": "TE",
-   "note": "Undisclosed · Covers, Sep 15",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Jaden Allen"
-  },
-  "CMU|5084769": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "Ankle",
-   "date": "2026-12-22",
-   "src": "SportsBettingDime opt-out tracker",
+   "date": "2026-12-26",
+   "src": "MAC report",
    "name": "Angel Flores",
    "team": "Central Michigan",
    "pos": "QB",
-   "note": "Ankle · SportsBettingDime opt-out tracker, Dec 22 · post-surgery; emergency use only",
+   "note": "MAC availability report, Game Day (Dec 26)",
    "player": "Angel Flores"
   },
   "CMU|5122147": {
    "s": "O",
    "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-23",
-   "src": "SBR opt-out tracker",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
    "name": "Vaughn Blue",
    "team": "Central Michigan",
    "pos": "RB",
-   "note": "Opt-out (transfer portal) · SBR opt-out tracker, Dec 23 · in transfer portal",
+   "note": "MAC availability report, Game Day (Dec 26)",
    "player": "Vaughn Blue"
   },
   "CMU|5149056": {
    "s": "O",
    "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-22",
-   "src": "SportsBettingDime / SBR opt-out trackers",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
    "name": "Jadyn Glasser",
    "team": "Central Michigan",
    "pos": "QB",
-   "note": "Opt-out (transfer portal) · SportsBettingDime / SBR opt-out trackers, Dec 22 · in transfer portal, not playing bowl",
+   "note": "MAC availability report, Game Day (Dec 26)",
    "player": "Jadyn Glasser"
-  },
-  "CMU|5157391": {
-   "s": "Q",
-   "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "J. Clerveaux",
-   "team": "Central Michigan",
-   "pos": "RB",
-   "note": "Undisclosed · Covers, Oct 17",
-   "stale": true,
-   "playedSince": 13,
-   "player": "Jayden Clerveaux"
   },
   "CMU|5193288": {
    "s": "O",
    "status": "Out",
-   "injury": "Opt-out (transfer portal)",
-   "date": "2026-12-23",
-   "src": "SBR opt-out tracker",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
    "name": "Nasir Williams",
    "team": "Central Michigan",
    "pos": "WR",
-   "note": "Opt-out (transfer portal) · SBR opt-out tracker, Dec 23 · in transfer portal",
+   "note": "MAC availability report, Game Day (Dec 26)",
    "player": "Nasir Williams"
   },
   "CSU|5079443": {
@@ -8785,17 +8767,6 @@
   {
    "s": "Q",
    "status": "Questionable",
-   "injury": "",
-   "date": "2026-10-17",
-   "src": "Covers",
-   "name": "S. Foster II",
-   "team": "Central Michigan",
-   "pos": "WR",
-   "note": "Undisclosed · Covers, Oct 17"
-  },
-  {
-   "s": "Q",
-   "status": "Questionable",
    "injury": "Illness",
    "date": "2026-10-11",
    "src": "Covers",
@@ -10530,6 +10501,303 @@
    "team": "East Carolina",
    "pos": "WR",
    "note": "Undisclosed · SBR opt-out tracker, Dec 23 · sidelined since Week 8"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Kendall Jones",
+   "team": "Central Michigan",
+   "pos": "WR",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Korver Demma",
+   "team": "Central Michigan",
+   "pos": "DL",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Hunter Zirkle",
+   "team": "Central Michigan",
+   "pos": "DL",
+   "note": "MAC availability report, Game Day (Dec 26) · out for the season"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Victor Earl",
+   "team": "Central Michigan",
+   "pos": "LB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Xavier White",
+   "team": "Central Michigan",
+   "pos": "LB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Camden Kruisenga",
+   "team": "Central Michigan",
+   "pos": "WR",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Daniel Gomez",
+   "team": "Central Michigan",
+   "pos": "QB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Zac Chapeau",
+   "team": "Central Michigan",
+   "pos": "P",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Tommy McIntosh",
+   "team": "Central Michigan",
+   "pos": "WR",
+   "note": "MAC availability report, Game Day (Dec 26) · out for the season"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Josiah Booker",
+   "team": "Central Michigan",
+   "pos": "DB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Trey Liebhardt",
+   "team": "Central Michigan",
+   "pos": "DB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Tysen Campbell",
+   "team": "Central Michigan",
+   "pos": "DB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Mayson Hitchens",
+   "team": "Central Michigan",
+   "pos": "LB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Jeremiah McKenzie",
+   "team": "Central Michigan",
+   "pos": "LB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Kobe Hendricks",
+   "team": "Central Michigan",
+   "pos": "RB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Zack Wagner",
+   "team": "Central Michigan",
+   "pos": "TE",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Jayel Harris",
+   "team": "Central Michigan",
+   "pos": "RB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Joshua Atiemo",
+   "team": "Central Michigan",
+   "pos": "LB",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Zander Barth",
+   "team": "Central Michigan",
+   "pos": "OL",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Rory Callahan",
+   "team": "Central Michigan",
+   "pos": "DL",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Landon Harper",
+   "team": "Central Michigan",
+   "pos": "OL",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Jacob Booth",
+   "team": "Central Michigan",
+   "pos": "OL",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Dasan Smith",
+   "team": "Central Michigan",
+   "pos": "OL",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Talon Smith",
+   "team": "Central Michigan",
+   "pos": "OL",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Avin Robinson",
+   "team": "Central Michigan",
+   "pos": "WR",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Dontae Robinson",
+   "team": "Central Michigan",
+   "pos": "WR",
+   "note": "MAC availability report, Game Day (Dec 26)"
+  },
+  {
+   "s": "O",
+   "status": "Out for season",
+   "injury": "",
+   "date": "2026-12-26",
+   "src": "MAC report",
+   "name": "Joey VanWetzinga",
+   "team": "Central Michigan",
+   "pos": "DL",
+   "note": "MAC availability report, Game Day (Dec 26) · out for the season"
   }
  ]
 }
