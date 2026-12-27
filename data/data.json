@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T14:46:31.178948+00:00",
+ "generatedAt": "2026-12-27T14:37:18.616737+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-26"
+    "at": "2026-12-27"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-26"
+    "at": "2026-12-27"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-26"
+    "at": "2026-12-27"
    }
   },
   {
@@ -76918,24 +76918,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/26 - 12:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Yankee Stadium",
    "city": "Bronx, NY",
    "tv": "ABC",
    "note": "Bad Boy Mowers Pinstripe Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -3.0,
-   "total": 42.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Virginia",
     "key": "Virginia",
     "rank": null,
     "record": "7-5",
     "conference": "ACC",
-    "score": null,
+    "score": 14,
     "abbr": "UVA",
     "qb": "Beau Pribula"
    },
@@ -76945,11 +76945,10 @@
     "rank": null,
     "record": "7-5",
     "conference": "Big Ten",
-    "score": null,
+    "score": 20,
     "abbr": "NU",
     "qb": "Nicco Marchiol"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -1.0,
     "total": 42.5,
@@ -76963,24 +76962,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/26 - 2:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Fenway Park",
    "city": "Boston, MA",
    "tv": "ESPN",
    "note": "Wasabi Fenway Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 7.0,
-   "total": 50.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "James Madison",
     "key": "James Madison",
     "rank": null,
     "record": "9-3",
     "conference": "Sun Belt",
-    "score": null,
+    "score": 31,
     "abbr": "JMU",
     "qb": "JC Evans"
    },
@@ -76990,11 +76989,10 @@
     "rank": null,
     "record": "6-6",
     "conference": "ACC",
-    "score": null,
+    "score": 17,
     "abbr": "PITT",
     "qb": "Corey Dailey"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 3.5,
     "total": 51.5,
@@ -77008,24 +77006,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/26 - 3:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Bank of America Stadium",
    "city": "Charlotte, NC",
    "tv": "ABC",
    "note": "Duke's Mayo Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -7.5,
-   "total": 47.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Illinois",
     "key": "Illinois",
     "rank": null,
     "record": "6-6",
     "conference": "Big Ten",
-    "score": null,
+    "score": 35,
     "abbr": "ILL",
     "qb": "Dane Eisenmenger"
    },
@@ -77035,11 +77033,10 @@
     "rank": null,
     "record": "6-6",
     "conference": "ACC",
-    "score": null,
+    "score": 14,
     "abbr": "UNC",
     "qb": "Travis Burgess"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -6.5,
     "total": 48.0,
@@ -77053,24 +77050,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/26 - 5:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Hancock Whitney Stadium",
    "city": "Mobile, AL",
    "tv": "ESPN",
    "note": "68 Ventures Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 4.5,
-   "total": 44.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Marshall",
     "key": "Marshall",
     "rank": null,
     "record": "7-5",
     "conference": "Sun Belt",
-    "score": null,
+    "score": 41,
     "abbr": "MRSH",
     "qb": "Carlos Del Rio-Wilson"
    },
@@ -77080,11 +77077,10 @@
     "rank": null,
     "record": "6-6",
     "conference": "MAC",
-    "score": null,
+    "score": 24,
     "abbr": "CMU",
-    "qb": "Marcus Beamon"
+    "qb": "Jadyn Glasser"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 3.5,
     "total": 49.0,
@@ -77098,26 +77094,26 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/26 - 7:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Mountain America Stadium",
    "city": "Tempe, AZ",
    "tv": "ABC",
    "note": "Cactus Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -3.5,
-   "total": 41.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Minnesota",
     "key": "Minnesota",
     "rank": null,
     "record": "6-6",
     "conference": "Big Ten",
-    "score": null,
+    "score": 3,
     "abbr": "MINN",
-    "qb": "Max Shikenjanski"
+    "qb": "Drake Lindsey"
    },
    "home": {
     "name": "UCF",
@@ -77125,11 +77121,10 @@
     "rank": null,
     "record": "6-6",
     "conference": "Big 12",
-    "score": null,
+    "score": 24,
     "abbr": "UCF",
     "qb": "Alonza Barnett III"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -3.5,
     "total": 41.5,
@@ -77153,7 +77148,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -1.5,
-   "total": 48.5,
+   "total": 46.0,
    "away": {
     "name": "Army",
     "key": "Army",
@@ -77197,7 +77192,7 @@
    "note": "The Onion Holiday Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -5.5,
+   "spread": -6.5,
    "total": 51.0,
    "away": {
     "name": "Duke",
@@ -77333,7 +77328,7 @@
    "round": "Bowl",
    "indoor": true,
    "spread": -3.0,
-   "total": 57.5,
+   "total": 60.0,
    "away": {
     "name": "Houston",
     "key": "Houston",
@@ -77378,7 +77373,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -7.5,
-   "total": 50.0,
+   "total": 50.5,
    "away": {
     "name": "Louisville",
     "key": "Louisville",
@@ -77422,7 +77417,7 @@
    "note": "Liberty Mutual Music City Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -3.0,
+   "spread": -3.5,
    "total": 45.0,
    "away": {
     "name": "Penn State",
@@ -77556,7 +77551,7 @@
    "note": "Old El Paso Sun Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -4.5,
+   "spread": -6.5,
    "total": 49.0,
    "away": {
     "name": "SMU",
@@ -77601,8 +77596,8 @@
    "note": "Las Vegas Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": 1.0,
-   "total": 61.5,
+   "spread": 1.5,
+   "total": 64.5,
    "away": {
     "name": "USC",
     "key": "USC",
@@ -78030,7 +78025,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-26"
+    "at": "2026-12-27"
    }
   },
   {
@@ -78076,7 +78071,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-26"
+    "at": "2026-12-27"
    }
   },
   {
@@ -78122,7 +78117,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-26"
+    "at": "2026-12-27"
    }
   }
  ],
@@ -80074,7 +80069,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 20 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 15 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 48 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
