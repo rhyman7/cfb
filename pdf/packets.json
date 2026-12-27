@@ -3,8 +3,8 @@
  "week": 20,
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
- "dataGeneratedAt": "2026-12-26T14:46:31.178948+00:00",
- "generatedAt": "2026-12-27T06:05:28Z",
+ "dataGeneratedAt": "2026-12-27T14:37:18.616737+00:00",
+ "generatedAt": "2026-12-27T14:39:49Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,28 +19,27 @@
  ],
  "slate": {
   "best": [
-   22,
-   23,
-   24,
-   25,
-   26
+   17,
+   18,
+   19,
+   20
   ],
   "td": [
-   27,
-   28,
-   29,
-   30
+   21,
+   22,
+   23,
+   24
   ],
   "floors": [
-   31,
-   32
+   25,
+   26
   ]
  },
  "games": [
   {
-   "id": "401874417",
-   "label": "UVA vs NU",
-   "file": "CFB_Bowls_UVA-NU_packet",
+   "id": "401874423",
+   "label": "ARMY vs VT",
+   "file": "CFB_Bowls_ARMY-VT_packet",
    "set": "bowls",
    "pages": {
     "report": [
@@ -51,117 +50,10 @@
      1
     ],
     "epa": [
-     20
-    ]
-   },
-   "missing": [
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874418",
-   "label": "JMU vs PITT",
-   "file": "CFB_Bowls_JMU-PITT_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     21
-    ]
-   },
-   "missing": [
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874419",
-   "label": "ILL vs UNC",
-   "file": "CFB_Bowls_ILL-UNC_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     4
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
-     22
-    ]
-   },
-   "missing": [
-    "Value board"
-   ]
-  },
-  {
-   "id": "401874420",
-   "label": "MRSH vs CMU",
-   "file": "CFB_Bowls_MRSH-CMU_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     5
-    ],
-    "matchup": [
-     6,
-     7
-    ],
-    "epa": [
-     23
-    ],
-    "value": [
-     0
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874422",
-   "label": "MINN vs UCF",
-   "file": "CFB_Bowls_MINN-UCF_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     6
-    ],
-    "matchup": [
-     8,
-     9
-    ],
-    "epa": [
-     24
-    ],
-    "value": [
-     1
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874423",
-   "label": "ARMY vs VT",
-   "file": "CFB_Bowls_ARMY-VT_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     7
-    ],
-    "matchup": [
-     10,
-     11
-    ],
-    "epa": [
      25
     ],
     "value": [
-     2
+     0
     ]
    },
    "missing": []
@@ -173,17 +65,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     8
+     3
     ],
     "matchup": [
-     12,
-     13
+     2,
+     3
     ],
     "epa": [
      26
     ],
     "value": [
-     3
+     1
     ]
    },
    "missing": []
@@ -195,17 +87,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     9
+     4
     ],
     "matchup": [
-     14,
-     15
+     4,
+     5
     ],
     "epa": [
      27
     ],
     "value": [
-     4
+     2
     ]
    },
    "missing": []
@@ -217,17 +109,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     10
+     5
     ],
     "matchup": [
-     16,
-     17
+     6,
+     7
     ],
     "epa": [
      28
     ],
     "value": [
-     5
+     3
     ]
    },
    "missing": []
@@ -239,17 +131,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     11
+     6
     ],
     "matchup": [
-     18,
-     19
+     8,
+     9
     ],
     "epa": [
      29
     ],
     "value": [
-     6
+     4
     ]
    },
    "missing": []
@@ -261,17 +153,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     12
+     7
     ],
     "matchup": [
-     20,
-     21
+     10,
+     11
     ],
     "epa": [
      30
     ],
     "value": [
-     7
+     5
     ]
    },
    "missing": []
@@ -283,17 +175,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     13
+     8
     ],
     "matchup": [
-     22,
-     23
+     12,
+     13
     ],
     "epa": [
      31
     ],
     "value": [
-     8
+     6
     ]
    },
    "missing": []
@@ -308,14 +200,14 @@
      2
     ],
     "matchup": [
-     24,
-     25
+     14,
+     15
     ],
     "epa": [
      32
     ],
     "value": [
-     9
+     7
     ]
    },
    "missing": []
@@ -327,17 +219,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     14
+     9
     ],
     "matchup": [
-     26,
-     27
+     16,
+     17
     ],
     "epa": [
      33
     ],
     "value": [
-     10
+     8
     ]
    },
    "missing": []
@@ -349,17 +241,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     15
+     10
     ],
     "matchup": [
-     28,
-     29
+     18,
+     19
     ],
     "epa": [
      34
     ],
     "value": [
-     11
+     9
     ]
    },
    "missing": []
@@ -371,17 +263,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     16
+     11
     ],
     "matchup": [
-     30,
-     31
+     20,
+     21
     ],
     "epa": [
      35
     ],
     "value": [
-     12
+     10
     ]
    },
    "missing": []
@@ -393,17 +285,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     17
+     12
     ],
     "matchup": [
-     32,
-     33
+     22,
+     23
     ],
     "epa": [
      36
     ],
     "value": [
-     13
+     11
     ]
    },
    "missing": []
@@ -418,14 +310,14 @@
      3
     ],
     "matchup": [
-     34,
-     35
+     24,
+     25
     ],
     "epa": [
      37
     ],
     "value": [
-     14
+     12
     ]
    },
    "missing": []
@@ -440,14 +332,14 @@
      4
     ],
     "matchup": [
-     36,
-     37
+     26,
+     27
     ],
     "epa": [
      38
     ],
     "value": [
-     15
+     13
     ]
    },
    "missing": []
@@ -462,14 +354,14 @@
      5
     ],
     "matchup": [
-     38,
-     39
+     28,
+     29
     ],
     "epa": [
      39
     ],
     "value": [
-     16
+     14
     ]
    },
    "missing": []
@@ -481,17 +373,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     18
+     13
     ],
     "matchup": [
-     40,
-     41
+     30,
+     31
     ],
     "epa": [
      40
     ],
     "value": [
-     17
+     15
     ]
    },
    "missing": []
@@ -503,17 +395,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     19
+     14
     ],
     "matchup": [
-     42,
-     43
+     32,
+     33
     ],
     "epa": [
      41
     ],
     "value": [
-     18
+     16
     ]
    },
    "missing": []
@@ -525,17 +417,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     20
+     15
     ],
     "matchup": [
-     44,
-     45
+     34,
+     35
     ],
     "epa": [
      42
     ],
     "value": [
-     19
+     17
     ]
    },
    "missing": []
@@ -547,17 +439,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     21
+     16
     ],
     "matchup": [
-     46,
-     47
+     36,
+     37
     ],
     "epa": [
      43
     ],
     "value": [
-     20
+     18
     ]
    },
    "missing": []
@@ -570,21 +462,20 @@
    "report": "report.pdf",
    "slate": {
     "best": [
-     22,
-     23,
-     24,
-     25,
-     26
+     17,
+     18,
+     19,
+     20
     ],
     "td": [
-     27,
-     28,
-     29,
-     30
+     21,
+     22,
+     23,
+     24
     ],
     "floors": [
-     31,
-     32
+     25,
+     26
     ]
    }
   },
