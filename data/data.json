@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T14:50:53.866749+00:00",
+ "generatedAt": "2026-12-28T14:36:28.875743+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-27"
+    "at": "2026-12-28"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-27"
+    "at": "2026-12-28"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-27"
+    "at": "2026-12-28"
    }
   },
   {
@@ -77147,8 +77147,8 @@
    "note": "Freedom Mortgage Military Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -1.5,
-   "total": 46.0,
+   "spread": 3.5,
+   "total": 44.0,
    "away": {
     "name": "Army",
     "key": "Army",
@@ -77192,7 +77192,7 @@
    "note": "The Onion Holiday Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -6.5,
+   "spread": -9.5,
    "total": 51.0,
    "away": {
     "name": "Duke",
@@ -77237,7 +77237,7 @@
    "note": "JLab Birmingham Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -14.0,
+   "spread": -14.5,
    "total": 47.0,
    "away": {
     "name": "East Carolina",
@@ -77283,7 +77283,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -2.0,
-   "total": 51.5,
+   "total": 51.0,
    "away": {
     "name": "Oklahoma State",
     "key": "Oklahoma State",
@@ -77327,7 +77327,7 @@
    "note": "Valero Alamo Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": -3.0,
+   "spread": -3.5,
    "total": 60.0,
    "away": {
     "name": "Houston",
@@ -77373,7 +77373,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -7.5,
-   "total": 50.5,
+   "total": 50.0,
    "away": {
     "name": "Louisville",
     "key": "Louisville",
@@ -77596,8 +77596,8 @@
    "note": "Las Vegas Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": 1.5,
-   "total": 64.5,
+   "spread": 1.0,
+   "total": 63.5,
    "away": {
     "name": "USC",
     "key": "USC",
@@ -77775,7 +77775,7 @@
    "round": "Quarterfinal",
    "indoor": false,
    "spread": 3.0,
-   "total": 50.5,
+   "total": 50.0,
    "away": {
     "name": "Texas",
     "key": "Texas",
@@ -78025,7 +78025,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-27"
+    "at": "2026-12-28"
    }
   },
   {
@@ -78071,7 +78071,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-27"
+    "at": "2026-12-28"
    }
   },
   {
@@ -78117,7 +78117,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-27"
+    "at": "2026-12-28"
    }
   }
  ],
