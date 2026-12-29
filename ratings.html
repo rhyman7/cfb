@@ -169,8 +169,11 @@
 (function () {
   function fmt(v) { return (v > 0 ? "+" : "") + v.toFixed(1); }
   function cls(v) { return v > 0 ? "pos" : v < 0 ? "neg" : ""; }
-  fetch("data/data.json", { cache: "no-cache" })
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+  // The page's loader (app.js, below) has data.json already: wait for it, don't download the file again
+  // (second review F40, Dec 29, 2026). DATA_READY exists once every script on the page has run.
+  document.addEventListener("DOMContentLoaded", function () {
+  (typeof DATA_READY !== "undefined" ? DATA_READY.then(function (x) { return x.data; })
+    : fetch("data/data.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }))
     .then(function (d) {
       var names = Object.keys(d.teams || {});
       if (!names.length) return;
@@ -190,10 +193,11 @@
       document.getElementById("exampleWrap").hidden = false;
     })
     .catch(function () { /* example is optional; the definitions stand on their own */ });
+  });
 })();
 </script>
 <script src="teamcolors.js?v=202611281630"></script>
-<script src="app.js?v=202612291400"></script>
-<script src="learn-explain.js?v=202611300800"></script>
+<script src="app.js?v=202612291430"></script>
+<script src="learn-explain.js?v=202612291430"></script>
 </body>
 </html>

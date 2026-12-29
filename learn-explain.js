@@ -24,6 +24,9 @@ const LX_LG = {
     : `<span class="lx-sw" style="background:${ink(name, abbr)}"></span>`;
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const getJSON = u => fetch(u, { cache: "no-cache" }).then(r => (r.ok ? r.json() : Promise.reject()));
+  // data.json from the page's loader when the page has one (app.js's DATA_READY), so it is downloaded once
+  // (second review F40, Dec 29, 2026); a page without the loader (EPA explained) fetches it as before.
+  const dataJSON = () => (typeof DATA_READY !== "undefined" ? DATA_READY.then(x => x.data) : getJSON("data/data.json"));
 
   // A fold: a header button before the first section; the sections hide on screen until it opens.
   function fold(sections, label, sub) {
@@ -149,7 +152,7 @@ const LX_LG = {
     // the last section (where the numbers come from) folds, under its own heading
     const use = secs.find(s => /Using them/.test(s.textContent)), from = secs[secs.length - 1];
     if (from && from !== use && from.id !== "exampleWrap") fold([from], esc(from.querySelector("h3") ? from.querySelector("h3").textContent : "Where these numbers come from"), "How SRS, OSRS, DSRS and SoS are worked out, and when to trust them");
-    getJSON("data/data.json").then(d => {
+    dataJSON().then(d => {
       const T = Object.keys(d.teams || {}).map(n => ({ name: n, abbr: d.teams[n].abbr, r: d.teams[n].record })).filter(t => t.r && typeof t.r.srs === "number");
       if (!T.length) return;
       T.sort((a, b) => b.r.srs - a.r.srs);

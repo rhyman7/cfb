@@ -695,7 +695,10 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   both from `DATA_READY`, a promise the page's loader (``init()` in `app.js``) fills from the copy it has just
   loaded; until F40 `packets.js` downloaded the whole file a second time on the slate and every
   matchup page. A script that needs something from `data.json` waits for the loader, it does not
-  fetch the file again. `packets.js` is the same file in rhyman7/nfl and rhyman7/cfb.
+  fetch the file again. `packets.js` is the same file in rhyman7/nfl and rhyman7/cfb. `DATA_READY` also carries the
+  loaded file itself (`data`, read only): `ratings.html`'s example and `learn-explain.js` take the teams
+  from it, so that page downloads the file once, not three times (same day). A page with no loader
+  (EPA explained) still fetches what it needs.
 - **Smoke test (added Nov 25, 2026).** `python scripts/smoke.py` loads the pages listed in
   `smoke.json` in headless Chromium, from this checkout, and fails on a script error, a missing
   script or stylesheet, a table with too few rows, or "undefined"/"NaN" showing on a page. The
