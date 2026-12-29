@@ -1,8 +1,8 @@
 {
  "season": 2026,
- "fetched": "2026-12-27T06:03:13Z",
+ "fetched": "2026-12-29T08:21:42Z",
  "source": "Conference and College Football Playoff availability reports (SEC, ACC, Big 12, Big Ten, MAC, American, CFP) via app.hdintelligence.com",
- "today": "2026-12-27",
+ "today": "2026-12-29",
  "failed": [],
  "conferences": {
   "SEC": {
@@ -26,8 +26,8 @@
    "live": 0
   },
   "MAC": {
-   "reports": 4,
-   "teams": 4,
+   "reports": 0,
+   "teams": 0,
    "live": 0
   },
   "American": {
