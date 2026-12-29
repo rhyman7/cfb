@@ -699,8 +699,7 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   `smoke.json` in the same change. The counts are set for the season; out of season, lower any
   that an empty schedule would trip. The Weekly Edges prop tables pass with 1 row or their
   "feed isn't available" note (Dec 14, 2026): late in a week the value board's feed holds only
-  the players still to play, and a playoff week has few games. `scripts/smoke.py` is the same file in rhyman7/nfl,
-  rhyman7/cfb, rhyman7/fb-value-board and rhyman7.github.io: change it in all four.
+  the players still to play, and a playoff week has few games. `scripts/smoke.py` is the same file in rhyman7/nfl, rhyman7/cfb, rhyman7/nba, rhyman7/cbb, rhyman7/fb-value-board, rhyman7/bb-value-board and rhyman7.github.io: change it in all seven (second review F36, Dec 29, 2026: the three basketball repos added, and a `follow` may carry its own `follow` and be `optional`).
 - Serve the repo root locally (`python -m http.server 8000`) and load the pages you touched at
   desktop and phone widths with no console errors. ESPN and Open-Meteo may be unreachable in a
   sandbox; the pages should still load. WEEKLY_PROMPT.md step 5 has a fuller page checklist.
