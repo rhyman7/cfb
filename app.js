@@ -1,6 +1,6 @@
 let DATA = null;
-// What the PDF buttons (packets.js) need from data.json: the week it is for, and whether it has the bye
-// table. loadData() fills it from the copy it has just loaded, so packets.js doesn't download the
+// What other scripts need from data.json: for the PDF buttons (packets.js) the week it is for and whether
+// it has the bye table; for ratings.html and learn-explain.js the file itself (`data`), read only. loadData() fills it from the copy it has just loaded, so packets.js doesn't download the
 // file a second time (second review F40, Dec 29, 2026). Rejected if data.json can't be loaded.
 let _dataReady, _dataFailed;
 const DATA_READY = new Promise((ok, no) => { _dataReady = ok; _dataFailed = no; });
@@ -71,7 +71,8 @@ async function init() {
       `<div class="empty-note">Couldn't load data/data.json. Run scripts/build_data.py first.</div>`;
     return;
   }
-  _dataReady({ week: DATA.currentWeek != null ? DATA.currentWeek : (DATA.schedule || {}).week, byeTrends: !!DATA.byeTrends });
+  // `data` is the loaded file itself, for a script that only reads it (ratings.html and learn-explain.js read teams)
+  _dataReady({ week: DATA.currentWeek != null ? DATA.currentWeek : (DATA.schedule || {}).week, byeTrends: !!DATA.byeTrends, data: DATA });
   LIVE_WEEK = VIEW_WEEK = DATA.currentWeek || null;
   DATA.liveGames = DATA.weekGames || [];
   const want = wantedWeek();
