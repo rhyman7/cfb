@@ -1,4 +1,10 @@
 let DATA = null;
+// What the PDF buttons (packets.js) need from data.json: the week it is for, and whether it has the bye
+// table. loadData() fills it from the copy it has just loaded, so packets.js doesn't download the
+// file a second time (second review F40, Dec 29, 2026). Rejected if data.json can't be loaded.
+let _dataReady, _dataFailed;
+const DATA_READY = new Promise((ok, no) => { _dataReady = ok; _dataFailed = no; });
+DATA_READY.catch(() => {});   // a page with no PDF buttons never reads it
 
 // The week strip. data.json is always this week (stats and games). The slate and the
 // matchup page can show another week: its games come from data/weeks/<N>.json and replace
@@ -60,10 +66,12 @@ async function init() {
     SEASON = season && season.season === DATA.season && Array.isArray(season.weeks) ? season : null;
     try { applyInjuries(inj); } catch (e) { INJ = null; /* the tags are optional */ }
   } catch (err) {
+    _dataFailed(err);
     document.getElementById("app").innerHTML =
       `<div class="empty-note">Couldn't load data/data.json. Run scripts/build_data.py first.</div>`;
     return;
   }
+  _dataReady({ week: DATA.currentWeek != null ? DATA.currentWeek : (DATA.schedule || {}).week, byeTrends: !!DATA.byeTrends });
   LIVE_WEEK = VIEW_WEEK = DATA.currentWeek || null;
   DATA.liveGames = DATA.weekGames || [];
   const want = wantedWeek();

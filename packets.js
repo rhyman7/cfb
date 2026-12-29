@@ -360,14 +360,19 @@
   async function init() {
     const all = document.getElementById("packetAll"), one = document.getElementById("packetOne");
     if (!all && !one) return;
-    let data;
+    // The week data.json is for comes from the page's own loader (DATA_READY in common.js / app.js),
+    // which has the file already; it was downloaded here a second time until second review F40
+    // (Dec 29, 2026). A page without that loader still fetches it.
+    let live;
     try {
-      [MAN, data] = await Promise.all([loadJson("pdf/packets.json"), loadJson("data/data.json")]);
+      [MAN, live] = await Promise.all([loadJson("pdf/packets.json"),
+        typeof DATA_READY !== "undefined" ? DATA_READY
+          : loadJson("data/data.json").then(d => ({ week: weekOf(d), byeTrends: !!d.byeTrends }))]);
     } catch (e) {
       return;   // no packets yet: the buttons stay hidden
     }
-    if (!MAN || MAN.week !== weekOf(data) || !MAN.games || !MAN.games.length) return;
-    HAS = { byeTrends: !!(data && data.byeTrends) };
+    if (!MAN || MAN.week !== live.week || !MAN.games || !MAN.games.length) return;
+    HAS = { byeTrends: live.byeTrends };
     if (all) {
       all.hidden = false;
       const full = MAN.games.filter(g => !g.missing.length).length;

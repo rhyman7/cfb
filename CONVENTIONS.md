@@ -690,6 +690,12 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   flipped to the home team's line). A cfbfastR line is never replaced; filled games carry
   `"lineSource": "board"` and the build notes say how many. The printed matchup page and the packets
   read the data file, so they show the line too. Tested in `tests/test_board_lines.py`.
+- **One download of `data/data.json` (second review F40, Dec 29, 2026).** The PDF buttons
+  (`packets.js`) need only the week `data.json` is for and whether it has the bye table. They take
+  both from `DATA_READY`, a promise the page's loader (``init()` in `app.js``) fills from the copy it has just
+  loaded; until F40 `packets.js` downloaded the whole file a second time on the slate and every
+  matchup page. A script that needs something from `data.json` waits for the loader, it does not
+  fetch the file again. `packets.js` is the same file in rhyman7/nfl and rhyman7/cfb.
 - **Smoke test (added Nov 25, 2026).** `python scripts/smoke.py` loads the pages listed in
   `smoke.json` in headless Chromium, from this checkout, and fails on a script error, a missing
   script or stylesheet, a table with too few rows, or "undefined"/"NaN" showing on a page. The
