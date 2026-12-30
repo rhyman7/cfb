@@ -7,6 +7,7 @@
   {"path": "how-to-read.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#pageControls .weekpick option": 10, "#pageControls .psearch input": 1, "#learn table tbody tr": 10}},
   {"path": "epa-explained.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "table tbody tr": 6}},
   {"path": "ratings.html", "need": {"main.wgb-page .wgb-title .wgb-h1": 1, "#exampleGrid > *": 4}},
-  {"path": "print.html", "need": {"#printAll > *": 1}, "wait": 90}
+  {"path": "print.html", "need": {"#printAll > *": 1}, "wait": 90},
+  {"path": "404.html", "need": {".wgb-h1": 1, ".nf-go a": 3, "#wgb-bar a": 8}}
  ]
 }

@@ -52,6 +52,7 @@ has its own CONVENTIONS.md; the shared rules below are the same in both files.
   scheduled task merge its own data-file PRs (`gh api -X PUT repos/rhyman7/cfb/pulls/<n>/merge`)
   without stopping to ask. A chat session does not use it: Ryan merges those. The checks above still decide whether a PR is merged. Keep it in
   step with the same file in `rhyman7/nfl` and `rhyman7/fb-value-board`.
+- **Page not found (`404.html`, second review F48, Dec 30, 2026; Ryan's OK).** A copy of the home repo's `404.html` (rhyman7/rhyman7.github.io), word for word. GitHub Pages serves a project site's own copy for a wrong address under this site, and GitHub's plain page without one. Every path in it starts at the site root. Change the home repo's file first, then copy it to nfl, cfb, nba, cbb, fb-value-board, bb-value-board and prop-ladder (`docs/404.html` there). The smoke test loads it.
 
 ## Site structure
 
