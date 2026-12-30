@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T14:36:50.031101+00:00",
+ "generatedAt": "2026-12-30T14:36:53.708714+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-29"
+    "at": "2026-12-30"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-29"
+    "at": "2026-12-30"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-29"
+    "at": "2026-12-30"
    }
   },
   {
@@ -77138,24 +77138,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/28 - 2:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Navy-Marine Corps Memorial Stadium",
    "city": "Annapolis, MD",
    "tv": "ESPN",
    "note": "Freedom Mortgage Military Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 3.5,
-   "total": 38.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Army",
     "key": "Army",
     "rank": null,
     "record": "7-5",
     "conference": "American",
-    "score": null,
+    "score": 34,
     "abbr": "ARMY",
     "qb": "Cale Hellums"
    },
@@ -77165,11 +77165,10 @@
     "rank": null,
     "record": "6-6",
     "conference": "ACC",
-    "score": null,
+    "score": 18,
     "abbr": "VT",
     "qb": "Ethan Grunkemeyer"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -3.5,
     "total": 49.5,
@@ -77183,24 +77182,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/28 - 5:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Snapdragon Stadium",
    "city": "San Diego, CA",
    "tv": "CW",
    "note": "The Onion Holiday Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -12.5,
-   "total": 50.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Duke",
     "key": "Duke",
     "rank": null,
     "record": "7-5",
     "conference": "ACC",
-    "score": null,
+    "score": 14,
     "abbr": "DUKE",
     "qb": "Dan Mahan"
    },
@@ -77210,11 +77209,10 @@
     "rank": 16,
     "record": "9-3",
     "conference": "Big 12",
-    "score": null,
+    "score": 24,
     "abbr": "ARIZ",
     "qb": "Noah Fifita"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -5.5,
     "total": 51.0,
@@ -77228,24 +77226,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/29 - 2:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Protective Stadium",
    "city": "Birmingham, AL",
    "tv": "ESPN",
    "note": "JLab Birmingham Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -14.0,
-   "total": 47.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "East Carolina",
     "key": "East Carolina",
     "rank": null,
     "record": "7-5",
     "conference": "American",
-    "score": null,
+    "score": 27,
     "abbr": "ECU",
     "qb": "Mitch Griffis"
    },
@@ -77255,11 +77253,10 @@
     "rank": null,
     "record": "6-6",
     "conference": "SEC",
-    "score": null,
+    "score": 35,
     "abbr": "SC",
     "qb": "LaNorris Sellers"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -14.0,
     "total": 45.5,
@@ -77273,26 +77270,26 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/29 - 5:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Camping World Stadium",
    "city": "Orlando, FL",
    "tv": "ESPN",
    "note": "Pop-Tarts Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -3.0,
-   "total": 50.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Oklahoma State",
     "key": "Oklahoma State",
     "rank": null,
     "record": "8-4",
     "conference": "Big 12",
-    "score": null,
+    "score": 44,
     "abbr": "OKST",
-    "qb": "Broderick Vehrs"
+    "qb": "Drew Mestemaker"
    },
    "home": {
     "name": "Clemson",
@@ -77300,11 +77297,10 @@
     "rank": null,
     "record": "8-4",
     "conference": "ACC",
-    "score": null,
+    "score": 21,
     "abbr": "CLEM",
     "qb": "Trent Pearman"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -2.0,
     "total": 51.5,
@@ -77318,24 +77314,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/29 - 9:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Alamodome",
    "city": "San Antonio, TX",
    "tv": "ESPN",
    "note": "Valero Alamo Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": -3.5,
-   "total": 60.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Houston",
     "key": "Houston",
     "rank": 18,
     "record": "9-3",
     "conference": "Big 12",
-    "score": null,
+    "score": 16,
     "abbr": "HOU",
     "qb": "Keisean Henderson"
    },
@@ -77345,11 +77341,10 @@
     "rank": 12,
     "record": "8-4",
     "conference": "Big Ten",
-    "score": null,
+    "score": 38,
     "abbr": "ORE",
     "qb": "Dylan Raiola"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -4.0,
     "total": 55.5,
@@ -77372,8 +77367,8 @@
    "note": "TaxSlayer Gator Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -11.0,
-   "total": 50.0,
+   "spread": -14.5,
+   "total": 49.5,
    "away": {
     "name": "Louisville",
     "key": "Louisville",
@@ -77417,8 +77412,8 @@
    "note": "Liberty Mutual Music City Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -4.5,
-   "total": 45.0,
+   "spread": -1.5,
+   "total": 43.5,
    "away": {
     "name": "Penn State",
     "key": "Penn State",
@@ -77462,8 +77457,8 @@
    "note": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": 1.0,
-   "total": 60.5,
+   "spread": 0.0,
+   "total": 63.5,
    "away": {
     "name": "Miami",
     "key": "Miami",
@@ -77596,8 +77591,8 @@
    "note": "Las Vegas Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": -1.0,
-   "total": 66.0,
+   "spread": -3.5,
+   "total": 67.0,
    "away": {
     "name": "USC",
     "key": "USC",
@@ -77730,7 +77725,7 @@
    "note": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
    "round": "Quarterfinal",
    "indoor": true,
-   "spread": -17.0,
+   "spread": -17.5,
    "total": 50.0,
    "away": {
     "name": "BYU",
@@ -77774,8 +77769,8 @@
    "note": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
    "round": "Quarterfinal",
    "indoor": false,
-   "spread": 3.0,
-   "total": 45.0,
+   "spread": 3.5,
+   "total": 44.0,
    "away": {
     "name": "Texas",
     "key": "Texas",
@@ -77818,8 +77813,8 @@
    "note": "Ethos Citrus Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 3.0,
-   "total": 37.5,
+   "spread": 2.5,
+   "total": 38.5,
    "away": {
     "name": "Oklahoma",
     "key": "Oklahoma",
@@ -77863,7 +77858,7 @@
    "note": "SERVPRO First Responder Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 9.5,
+   "spread": 10.0,
    "total": 56.0,
    "away": {
     "name": "Memphis",
@@ -78025,7 +78020,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-29"
+    "at": "2026-12-30"
    }
   },
   {
@@ -78071,7 +78066,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-29"
+    "at": "2026-12-30"
    }
   },
   {
@@ -78117,7 +78112,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-29"
+    "at": "2026-12-30"
    }
   }
  ],
@@ -80069,7 +80064,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 15 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 10 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 38 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
