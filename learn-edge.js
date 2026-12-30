@@ -34,10 +34,10 @@ function lsSteps(g) {
       ["More detail", "Last-3-game shares and snap counts are in Full team stats, under More on this game.", null],
     ], "usage"],
     ["+EDGE prices", "What the value board's chances are worth at every line", [
-      ["True prob", "The value board's chance for that side: to win, to cover, or for the total to go over or under.", ".wgb-kv b"],
+      ["Model chance", "The value board's chance for that side: to win, to cover, or for the total to go over or under.", ".wgb-kv b"],
       ["Fair odds", "That chance as a price with no margin. When the market pays more than this, the bet has positive EV at the board's number.", ".wgb-kv b:nth-of-type(2)"],
       ["Market and EV per $1", "The posted price, and what each $1 bet returns on average at the board's chance. Green is positive.", ".wgb-kv b:nth-of-type(4)"],
-      ["Step through the lines", "Tap another spread or total: True prob and Fair odds follow. Market and EV per $1 show only at the posted line.", ".eg-ladder"],
+      ["Step through the lines", "Tap another spread or total: Model chance and Fair odds follow. Market and EV per $1 show only at the posted line.", ".eg-ladder"],
       ["The verdict", "Whether the value board's bet sheet has a bet on this game, with a link to it on the board.", ".eg-verdict"],
     ], "prices"],
     ["More on this game", "Head to head, pace and trends, team cards", [

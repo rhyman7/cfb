@@ -489,7 +489,7 @@ function egUsage(away, home) {
   draw();
 }
 
-/* ---- +EDGE prices: True prob, Fair odds and EV per $1, with lines you can step through ---- */
+/* ---- +EDGE prices: Model chance, Fair odds and EV per $1, with lines you can step through ---- */
 // From the value board's game: its probability for each side at the posted line (the same number
 // as its bet list), the price the market posts there and EV per $1 at that price; at other lines,
 // its probability from the board's alternate-line table (the market-adjusted projection column,
@@ -507,7 +507,7 @@ function egPrices(g, away, home) {
   const sideCard = (chip, label, p, b, posted) => `<div class="wgb-price">
       <div class="wgb-price-who">${chip}<span>${label}</span></div>
       <div class="wgb-prob" aria-hidden="true"><i style="--p:${(p * 100).toFixed(1)}%"></i></div>
-      <div class="wgb-kv"><span>True prob</span><b>${egPct(p)}</b><span>Fair odds</span><b>${egFair(p)}</b>
+      <div class="wgb-kv"><span>Model chance</span><b>${egPct(p)}</b><span>Fair odds</span><b>${egFair(p)}</b>
         ${posted && b ? `<span>Market</span><b>${egOdds(b.odds)}</b><span>EV per $1</span><b class="${b.ev >= 0 ? "wgb-good" : "wgb-bad"}">${b.ev >= 0 ? "+" : MINUS}${Math.abs(b.ev * 100).toFixed(1)}%</b>` : `<span>Market</span><b class="eg-dim">not posted</b>`}</div></div>`;
   const ouChip = t => `<span class="wgb-chip sm eg-ou">${t}</span>`;
   const draw = () => {
@@ -533,7 +533,7 @@ function egPrices(g, away, home) {
       : `<b>No bet on this game.</b> The value board's bet sheet has none of these sides.`;
     box.innerHTML = `<h2 class="wgb-panel-h">+EDGE prices <small>Model vs market</small></h2>${html}
       <div class="eg-verdict">${verdict} <a href="${EG_LG.boardUrl(g)}">Open on the value board</a></div>
-      <p class="eg-note">Step through the lines: True prob and Fair odds follow. Market and EV per $1 show at the posted line, where there is a price. Not betting advice.</p>`;
+      <p class="eg-note">Step through the lines: Model chance and Fair odds follow. Market and EV per $1 show at the posted line, where there is a price. Not betting advice.</p>`;
     box.querySelectorAll(".eg-ladder").forEach(l => { const on = l.querySelector('[aria-pressed="true"]'); if (on) l.scrollLeft = on.offsetLeft - l.clientWidth / 2 + on.clientWidth / 2; });
   };
   box.addEventListener("click", e => {

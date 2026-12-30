@@ -799,6 +799,7 @@ of each page stays in it, and print is pixel-identical to before (checked agains
   "The full walkthrough". `how-to-read.js` calls `lsDraw(g)` after it draws a game. The Game breakdown
   notes section's id is now `learn-breakdown`. If a matchup section is added, renamed or changes its
   classes, update the steps and pin selectors in `lsSteps()`.
+- **"Model chance", not "True prob" (second review F48, Dec 29, 2026).** The +EDGE price cards and their "How to read" notes (`edge.js`, `learn-edge.js`) label the value board's chance "Model chance", the boards' word since B16. Same change in rhyman7/nfl.
 - **EPA explained** gets jump chips (the page's own contents list, plus One play and This week), the
   worked play drawn on a field (from the numbers in the page), the Why list as cards, "Where every
   team sits this week" from `data/epa.json` (offenses or defenses), and folds for "adjusted", Reading a
