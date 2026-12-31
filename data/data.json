@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T14:49:39.163359+00:00",
+ "generatedAt": "2026-12-31T14:37:08.947703+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-30"
+    "at": "2026-12-31"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-30"
+    "at": "2026-12-31"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-30"
+    "at": "2026-12-31"
    }
   },
   {
@@ -77358,26 +77358,26 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/30 - 11:30 AM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "EverBank Stadium",
    "city": "Jacksonville, FL",
    "tv": "ESPN",
    "note": "TaxSlayer Gator Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -14.5,
-   "total": 49.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Louisville",
     "key": "Louisville",
     "rank": 19,
     "record": "8-4",
     "conference": "ACC",
-    "score": null,
+    "score": 17,
     "abbr": "LOU",
-    "qb": "Davin Wydner"
+    "qb": "Lincoln Kienholz"
    },
    "home": {
     "name": "Auburn",
@@ -77385,11 +77385,10 @@
     "rank": null,
     "record": "8-4",
     "conference": "SEC",
-    "score": null,
+    "score": 61,
     "abbr": "AUB",
     "qb": "Byrum Brown"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -7.0,
     "total": 50.0,
@@ -77403,24 +77402,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/30 - 3:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Nissan Stadium",
    "city": "Nashville, TN",
    "tv": "ESPN",
    "note": "Liberty Mutual Music City Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -1.5,
-   "total": 43.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Penn State",
     "key": "Penn State",
     "rank": null,
     "record": "7-5",
     "conference": "Big Ten",
-    "score": null,
+    "score": 27,
     "abbr": "PSU",
     "qb": "Rocco Becht"
    },
@@ -77430,11 +77429,10 @@
     "rank": null,
     "record": "8-4",
     "conference": "SEC",
-    "score": null,
+    "score": 20,
     "abbr": "UK",
     "qb": "Kenny Minchey"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -3.0,
     "total": 46.5,
@@ -77448,9 +77446,9 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/30 - 7:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "State Farm Stadium",
    "city": "Glendale, AZ",
    "tv": "TNT",
@@ -77458,14 +77456,14 @@
    "round": "Quarterfinal",
    "indoor": true,
    "spread": 0.0,
-   "total": 63.5,
+   "total": 61.0,
    "away": {
     "name": "Miami",
     "key": "Miami",
     "rank": 6,
     "record": "11-2",
     "conference": "ACC",
-    "score": null,
+    "score": 18,
     "abbr": "MIA",
     "qb": "Darian Mensah"
    },
@@ -77475,7 +77473,7 @@
     "rank": 2,
     "record": "13-0",
     "conference": "Big 12",
-    "score": null,
+    "score": 35,
     "abbr": "UTAH",
     "qb": "Devon Dampier"
    },
@@ -77546,7 +77544,7 @@
    "note": "Old El Paso Sun Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -7.5,
+   "spread": -10.0,
    "total": 49.0,
    "away": {
     "name": "SMU",
@@ -77588,11 +77586,11 @@
    "venue": "Allegiant Stadium",
    "city": "Las Vegas, NV",
    "tv": "ESPN",
-   "note": "Las Vegas Bowl",
+   "note": "Las Vegas Bowl Presented by AWM",
    "round": "Bowl",
    "indoor": true,
    "spread": -3.5,
-   "total": 67.0,
+   "total": 68.5,
    "away": {
     "name": "USC",
     "key": "USC",
@@ -78020,7 +78018,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-30"
+    "at": "2026-12-31"
    }
   },
   {
@@ -78053,20 +78051,19 @@
     "tbd": true
    },
    "home": {
-    "name": "TBD",
-    "key": null,
-    "rank": null,
-    "record": "",
-    "conference": "",
+    "name": "Utah",
+    "key": "Utah",
+    "rank": 2,
+    "record": "13-0",
+    "conference": "Big 12",
     "score": null,
-    "abbr": "TBD",
-    "qb": null,
-    "tbd": true
+    "abbr": "UTAH",
+    "qb": "Devon Dampier"
    },
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-30"
+    "at": "2026-12-31"
    }
   },
   {
@@ -78112,7 +78109,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-30"
+    "at": "2026-12-31"
    }
   }
  ],
@@ -80064,7 +80061,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 10 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 8 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 38 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
