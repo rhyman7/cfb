@@ -3,8 +3,8 @@
  "week": 20,
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
- "dataGeneratedAt": "2026-12-30T14:49:39.163359+00:00",
- "generatedAt": "2026-12-31T07:59:37Z",
+ "dataGeneratedAt": "2026-12-31T14:37:08.947703+00:00",
+ "generatedAt": "2026-12-31T14:39:23Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,27 +19,27 @@
  ],
  "slate": {
   "best": [
+   10,
+   11,
    12,
-   13,
-   14,
-   15
+   13
   ],
   "td": [
+   14,
+   15,
    16,
-   17,
-   18,
-   19
+   17
   ],
   "floors": [
-   20,
-   21
+   18,
+   19
   ]
  },
  "games": [
   {
-   "id": "401874427",
-   "label": "LOU vs AUB",
-   "file": "CFB_Bowls_LOU-AUB_packet",
+   "id": "401874429",
+   "label": "FLA vs NEB",
+   "file": "CFB_Bowls_FLA-NEB_packet",
    "set": "bowls",
    "pages": {
     "report": [
@@ -50,76 +50,10 @@
      1
     ],
     "epa": [
-     30
-    ],
-    "value": [
-     0
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874428",
-   "label": "PSU vs UK",
-   "file": "CFB_Bowls_PSU-UK_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     31
-    ],
-    "value": [
-     1
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874299",
-   "label": "MIA vs UTAH",
-   "file": "CFB_Playoff_MIA-UTAH_packet",
-   "set": "playoff",
-   "pages": {
-    "report": [
-     2
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
-     32
-    ],
-    "value": [
-     2
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874429",
-   "label": "FLA vs NEB",
-   "file": "CFB_Bowls_FLA-NEB_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     4
-    ],
-    "matchup": [
-     6,
-     7
-    ],
-    "epa": [
      33
     ],
     "value": [
-     3
+     0
     ]
    },
    "missing": []
@@ -131,17 +65,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     5
+     3
     ],
     "matchup": [
-     8,
-     9
+     2,
+     3
     ],
     "epa": [
      34
     ],
     "value": [
-     4
+     1
     ]
    },
    "missing": []
@@ -153,17 +87,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     6
+     4
     ],
     "matchup": [
-     10,
-     11
+     4,
+     5
     ],
     "epa": [
      35
     ],
     "value": [
-     5
+     2
     ]
    },
    "missing": []
@@ -175,17 +109,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     7
+     5
     ],
     "matchup": [
-     12,
-     13
+     6,
+     7
     ],
     "epa": [
      36
     ],
     "value": [
-     6
+     3
     ]
    },
    "missing": []
@@ -197,17 +131,17 @@
    "set": "playoff",
    "pages": {
     "report": [
-     3
+     2
     ],
     "matchup": [
-     14,
-     15
+     8,
+     9
     ],
     "epa": [
      37
     ],
     "value": [
-     7
+     4
     ]
    },
    "missing": []
@@ -219,17 +153,17 @@
    "set": "playoff",
    "pages": {
     "report": [
-     4
+     3
     ],
     "matchup": [
-     16,
-     17
+     10,
+     11
     ],
     "epa": [
      38
     ],
     "value": [
-     8
+     5
     ]
    },
    "missing": []
@@ -241,17 +175,17 @@
    "set": "playoff",
    "pages": {
     "report": [
-     5
+     4
     ],
     "matchup": [
-     18,
-     19
+     12,
+     13
     ],
     "epa": [
      39
     ],
     "value": [
-     9
+     6
     ]
    },
    "missing": []
@@ -263,17 +197,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     8
+     6
     ],
     "matchup": [
-     20,
-     21
+     14,
+     15
     ],
     "epa": [
      40
     ],
     "value": [
-     10
+     7
     ]
    },
    "missing": []
@@ -285,17 +219,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     9
+     7
     ],
     "matchup": [
-     22,
-     23
+     16,
+     17
     ],
     "epa": [
      41
     ],
     "value": [
-     11
+     8
     ]
    },
    "missing": []
@@ -307,17 +241,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     10
+     8
     ],
     "matchup": [
-     24,
-     25
+     18,
+     19
     ],
     "epa": [
      42
     ],
     "value": [
-     12
+     9
     ]
    },
    "missing": []
@@ -329,17 +263,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     11
+     9
     ],
     "matchup": [
-     26,
-     27
+     20,
+     21
     ],
     "epa": [
      43
     ],
     "value": [
-     13
+     10
     ]
    },
    "missing": []
@@ -352,20 +286,20 @@
    "report": "report.pdf",
    "slate": {
     "best": [
+     10,
+     11,
      12,
-     13,
-     14,
-     15
+     13
     ],
     "td": [
+     14,
+     15,
      16,
-     17,
-     18,
-     19
+     17
     ],
     "floors": [
-     20,
-     21
+     18,
+     19
     ]
    }
   },
@@ -375,16 +309,15 @@
    "report": "report-playoff.pdf",
    "slate": {
     "best": [
+     5
+    ],
+    "td": [
      6,
      7
     ],
-    "td": [
+    "floors": [
      8,
      9
-    ],
-    "floors": [
-     10,
-     11
     ]
    }
   }
