@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-31T01:08:00.903318+00:00",
+ "generatedAt": "2026-12-31T07:58:13.031458+00:00",
  "source": "Conference availability reports where a team has one; otherwise Covers.com team injury pages, plus news reports where noted",
  "teamsRead": [],
  "checked": {
@@ -143,62 +143,7 @@
   "Wisconsin": "2026-12-30",
   "Wyoming": "2026-12-24"
  },
- "reports": {
-  "BYU": {
-   "conf": "CFP",
-   "report": "Initial",
-   "published": "2026-12-29",
-   "posted": "19:10:00",
-   "game_date": "2027-01-01",
-   "opponent": "Georgia",
-   "listed": 7
-  },
-  "Georgia": {
-   "conf": "CFP",
-   "report": "Initial",
-   "published": "2026-12-29",
-   "posted": "19:10:00",
-   "game_date": "2027-01-01",
-   "opponent": "BYU",
-   "listed": 4
-  },
-  "Iowa": {
-   "conf": "CFP",
-   "report": "Initial",
-   "published": "2026-12-29",
-   "posted": "19:10:00",
-   "game_date": "2027-01-01",
-   "opponent": "Notre Dame",
-   "listed": 5
-  },
-  "Notre Dame": {
-   "conf": "CFP",
-   "report": "Initial",
-   "published": "2026-12-29",
-   "posted": "19:10:00",
-   "game_date": "2027-01-01",
-   "opponent": "Iowa",
-   "listed": 6
-  },
-  "Texas": {
-   "conf": "CFP",
-   "report": "Initial",
-   "published": "2026-12-29",
-   "posted": "19:10:00",
-   "game_date": "2027-01-01",
-   "opponent": "Wake Forest",
-   "listed": 6
-  },
-  "Wake Forest": {
-   "conf": "CFP",
-   "report": "Initial",
-   "published": "2026-12-29",
-   "posted": "19:10:00",
-   "game_date": "2027-01-01",
-   "opponent": "Texas",
-   "listed": 4
-  }
- },
+ "reports": {},
  "players": {
   "AFA|5223112": {
    "s": "O",
