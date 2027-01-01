@@ -4,7 +4,7 @@
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
  "dataGeneratedAt": "2027-01-01T14:42:02.816266+00:00",
- "generatedAt": "2027-01-01T16:02:34Z",
+ "generatedAt": "2027-01-01T21:20:17Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,20 +19,20 @@
  ],
  "slate": {
   "best": [
+   6,
    7,
    8,
-   9,
-   10
+   9
   ],
   "td": [
+   10,
    11,
    12,
-   13,
-   14
+   13
   ],
   "floors": [
-   15,
-   16
+   14,
+   15
   ]
  },
  "games": [
@@ -175,7 +175,7 @@
    "set": "bowls",
    "pages": {
     "report": [
-     6
+     5
     ],
     "matchup": [
      12,
@@ -198,20 +198,20 @@
    "report": "report.pdf",
    "slate": {
     "best": [
+     6,
      7,
      8,
-     9,
-     10
+     9
     ],
     "td": [
+     10,
      11,
      12,
-     13,
-     14
+     13
     ],
     "floors": [
-     15,
-     16
+     14,
+     15
     ]
    }
   },
