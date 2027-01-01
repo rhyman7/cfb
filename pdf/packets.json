@@ -3,8 +3,8 @@
  "week": 20,
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
- "dataGeneratedAt": "2026-12-31T14:49:37.591641+00:00",
- "generatedAt": "2027-01-01T08:25:07Z",
+ "dataGeneratedAt": "2027-01-01T14:36:45.022198+00:00",
+ "generatedAt": "2027-01-01T14:38:46Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -19,111 +19,23 @@
  ],
  "slate": {
   "best": [
-   10,
-   11,
-   12,
-   13
+   7,
+   8,
+   9,
+   10
   ],
   "td": [
-   14,
-   15,
-   16,
-   17
+   11,
+   12,
+   13,
+   14
   ],
   "floors": [
-   18,
-   19
+   15,
+   16
   ]
  },
  "games": [
-  {
-   "id": "401874429",
-   "label": "FLA vs NEB",
-   "file": "CFB_Bowls_FLA-NEB_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     2
-    ],
-    "matchup": [
-     0,
-     1
-    ],
-    "epa": [
-     33
-    ],
-    "value": [
-     0
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874396",
-   "label": "SMU vs UCLA",
-   "file": "CFB_Bowls_SMU-UCLA_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     34
-    ],
-    "value": [
-     1
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874430",
-   "label": "USC vs MISS",
-   "file": "CFB_Bowls_USC-MISS_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     4
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
-     35
-    ],
-    "value": [
-     2
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874431",
-   "label": "BAY vs MIZ",
-   "file": "CFB_Bowls_BAY-MIZ_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
-     5
-    ],
-    "matchup": [
-     6,
-     7
-    ],
-    "epa": [
-     36
-    ],
-    "value": [
-     3
-    ]
-   },
-   "missing": []
-  },
   {
    "id": "401874320",
    "label": "IOWA vs ND",
@@ -134,14 +46,14 @@
      2
     ],
     "matchup": [
-     8,
-     9
+     0,
+     1
     ],
     "epa": [
      37
     ],
     "value": [
-     4
+     0
     ]
    },
    "missing": []
@@ -156,14 +68,14 @@
      3
     ],
     "matchup": [
-     10,
-     11
+     2,
+     3
     ],
     "epa": [
      38
     ],
     "value": [
-     5
+     1
     ]
    },
    "missing": []
@@ -178,14 +90,14 @@
      4
     ],
     "matchup": [
-     12,
-     13
+     4,
+     5
     ],
     "epa": [
      39
     ],
     "value": [
-     6
+     2
     ]
    },
    "missing": []
@@ -197,17 +109,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     6
+     2
     ],
     "matchup": [
-     14,
-     15
+     6,
+     7
     ],
     "epa": [
      40
     ],
     "value": [
-     7
+     3
     ]
    },
    "missing": []
@@ -219,17 +131,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     7
+     3
     ],
     "matchup": [
-     16,
-     17
+     8,
+     9
     ],
     "epa": [
      41
     ],
     "value": [
-     8
+     4
     ]
    },
    "missing": []
@@ -241,17 +153,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     8
+     4
     ],
     "matchup": [
-     18,
-     19
+     10,
+     11
     ],
     "epa": [
      42
     ],
     "value": [
-     9
+     5
     ]
    },
    "missing": []
@@ -263,17 +175,17 @@
    "set": "bowls",
    "pages": {
     "report": [
-     9
+     6
     ],
     "matchup": [
-     20,
-     21
+     12,
+     13
     ],
     "epa": [
      43
     ],
     "value": [
-     10
+     6
     ]
    },
    "missing": []
@@ -286,20 +198,20 @@
    "report": "report.pdf",
    "slate": {
     "best": [
-     10,
-     11,
-     12,
-     13
+     7,
+     8,
+     9,
+     10
     ],
     "td": [
-     14,
-     15,
-     16,
-     17
+     11,
+     12,
+     13,
+     14
     ],
     "floors": [
-     18,
-     19
+     15,
+     16
     ]
    }
   },
