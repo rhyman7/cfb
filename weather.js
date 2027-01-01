@@ -5,6 +5,7 @@
 
 const WX_GEO = "https://geocoding-api.open-meteo.com/v1/search";
 const WX_API = "https://api.open-meteo.com/v1/forecast";
+const WATCH = {};                           // { [game id]: the Weather watch panel's reading }
 const WX_DAYS = 16;                         // Open-Meteo's forecast horizon
 const WX_GEO_CACHE = "cfb-wx-geo-v1";
 
@@ -96,7 +97,7 @@ function startWeather(games, rerender) {
       const params = new URLSearchParams({
         latitude: chunk.map(c => geo[c].lat).join(","),
         longitude: chunk.map(c => geo[c].lon).join(","),
-        hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m",
+        hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m" + (typeof WW_HOURLY === "string" ? "," + WW_HOURLY : ""),
         daily: "weather_code,temperature_2m_max,precipitation_probability_max,wind_speed_10m_max",
         temperature_unit: "fahrenheit",
         wind_speed_unit: "mph",
@@ -117,6 +118,7 @@ function startWeather(games, rerender) {
       const f = fc[g.city];
       if (!f) return;
       const start = new Date(g.start);
+      if (typeof wwRead === "function") WATCH[g.id] = wwRead(f, start, !!g.timeTbd);   // weather-watch.js
       if (g.timeTbd) {
         // No kickoff time yet: use the whole day (game date as shown in US Eastern time).
         const day = start.toLocaleDateString("en-CA", { timeZone: "America/New_York" });

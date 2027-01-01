@@ -390,6 +390,22 @@ explained and Ratings explained). `print.html` is not: it is only the PDFs' sour
   **Top 25 only**, left of the packet buttons. The NFL board has the same search and a
   Conferences dropdown (AFC/NFC and their divisions) in the same spot.
 
+## Weather watch (Jan 1, 2027)
+
+Ryan's call. A panel (`#weatherWatch`, `weather-watch.js`) under the controls row on This Week's Matchups listing the games with wind or
+rain in the forecast, each row opening its matchup:
+
+- **Wind:** 10+ mph at the hour nearest kickoff, as the value boards count wind, strongest first, with
+  gusts; 15+ mph in amber. The number is rounded first, so it agrees with the game's card.
+- **Rain or snow:** a 50%+ chance in any hour from kickoff through three hours later (Ryan's cutoff),
+  or 2+ mm of rain or any snow over those four hours (the value board's wet game). It shows the highest
+  hourly chance, so it can be above the card's, which is the kickoff hour's.
+- Every outdoor game on the page that hasn't started, whatever the filters. The Bowls and Playoff tabs each list their own.
+- Six rows a column, then "Show N more". No games to come: no panel. Nothing found, or no forecast: it says so.
+- **Information only:** it never feeds the model, a pick or a stake. Screen only, never printed.
+- `weather-watch.js` is the same file in rhyman7/nfl, rhyman7/cfb and rhyman7.github.io: change all
+  three together. `weather.js` asks Open-Meteo for the extra fields in the call it already makes.
+
 ## Game order: finished games last (Dec 20, 2026)
 
 - This Week's Matchups shows live games first ("Live now"), then the games still to play by

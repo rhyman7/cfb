@@ -428,8 +428,16 @@ function initWeek() {
   renderWeek(games);
   // the +EDGE cards show the value board's win chance: draw again once its file is in
   if (typeof EDGE !== "undefined" && EDGE && typeof egLoadSlate === "function") egLoadSlate().then(() => renderWeek(games));
-  if (typeof startLiveWeek === "function") startLiveWeek(games, () => renderWeek(games));
-  if (typeof startWeather === "function") startWeather(games, () => renderWeek(games));
+  // Weather watch: every game on the tab, whatever the filters; drawn once the forecast is in
+  let wxIn = false;
+  const watch = () => {
+    if (!wxIn || typeof wwDraw !== "function") return;
+    wwDraw(document.getElementById("weatherWatch"), games.filter(g => !g.completed && !["in", "post"].includes((liveFor(g) || {}).state)).map(g => ({
+      label: `${g.away.abbr || g.away.name} ${g.neutral ? "vs" : "at"} ${g.home.abbr || g.home.name}`, start: new Date(g.start), tbd: !!g.timeTbd, outdoor: g.indoor !== true,
+      href: mode === "upcoming" ? null : `matchup.html?game=${encodeURIComponent(g.id)}`, w: WATCH[g.id] || null })));
+  };
+  if (typeof startLiveWeek === "function") startLiveWeek(games, () => { renderWeek(games); watch(); });
+  if (typeof startWeather === "function") startWeather(games, () => renderWeek(games)).then(() => { wxIn = true; watch(); });
 }
 
 function renderWeek(games) {
