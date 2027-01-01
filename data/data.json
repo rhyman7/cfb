@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T14:36:45.022198+00:00",
+ "generatedAt": "2027-01-01T14:42:02.816266+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -80059,7 +80059,7 @@
  "notes": [
   "lines for 4 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
-  "starting QBs for 23 teams applied from overrides/qb_starters.json",
+  "starting QBs for 15 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
  ],
  "leagueAverage": {
