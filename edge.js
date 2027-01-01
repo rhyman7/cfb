@@ -18,7 +18,7 @@ const EG_LG = {
   final: g => !!g.completed,
   start: g => new Date(g.start),
   timeTbd: g => !!g.timeTbd,
-  where: (g, started) => [g.venue, g.tv, g.indoor === true ? "Indoors" : !started && WX[g.id] && WX[g.id].temp != null ? `${WX[g.id].temp}°${WX[g.id].wind != null ? `, ${WX[g.id].wind} mph wind` : ""}` : null, g.note],
+  where: (g, started) => [g.venue, g.tv, g.indoor === true ? "Indoors" : !started && WX[g.id] && WX[g.id].temp != null ? `${WX[g.id].temp}°${WX[g.id].pop != null ? `, ${WX[g.id].pop}% rain` : ""}${WX[g.id].wind != null ? `, ${WX[g.id].wind} mph wind` : ""}` : null, g.note],
   slateId: g => { const bg = boardGame(g); return bg ? bg.id : null; },   // the board's feed is keyed by ESPN id
   boardUrl: g => { const bg = boardGame(g); return bg ? boardGameUrl(bg) : VB_ROOT + "cfb/"; },
   games: t => (DATA.teamGames && DATA.teamGames[t.team]) || [],
