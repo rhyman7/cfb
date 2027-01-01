@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T14:49:37.591641+00:00",
+ "generatedAt": "2027-01-01T14:36:45.022198+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -76072,7 +76072,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-31"
+    "at": "2027-01-01"
    }
   },
   {
@@ -76116,7 +76116,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-31"
+    "at": "2027-01-01"
    }
   },
   {
@@ -76160,7 +76160,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-31"
+    "at": "2027-01-01"
    }
   },
   {
@@ -77490,24 +77490,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/31 - 12:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Raymond James Stadium",
    "city": "Tampa, FL",
    "tv": "ESPN",
    "note": "ReliaQuest Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 2.5,
-   "total": 47.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Florida",
     "key": "Florida",
     "rank": 20,
     "record": "8-4",
     "conference": "SEC",
-    "score": null,
+    "score": 18,
     "abbr": "FLA",
     "qb": "Aaron Philo"
    },
@@ -77517,11 +77517,10 @@
     "rank": 25,
     "record": "7-5",
     "conference": "Big Ten",
-    "score": null,
+    "score": 22,
     "abbr": "NEB",
     "qb": "Anthony Colandrea"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 2.5,
     "total": 47.0,
@@ -77535,24 +77534,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/31 - 2:00 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Sun Bowl",
    "city": "El Paso, TX",
    "tv": "CBS",
    "note": "Old El Paso Sun Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": -10.0,
-   "total": 49.0,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "SMU",
     "key": "SMU",
     "rank": null,
     "record": "7-5",
     "conference": "ACC",
-    "score": null,
+    "score": 0,
     "abbr": "SMU",
     "qb": "Kevin Jennings"
    },
@@ -77562,11 +77561,10 @@
     "rank": 14,
     "record": "10-3",
     "conference": "Big Ten",
-    "score": null,
+    "score": 30,
     "abbr": "UCLA",
     "qb": "Ty Dieffenbach"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -4.5,
     "total": 49.0,
@@ -77580,24 +77578,24 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/31 - 3:45 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Allegiant Stadium",
    "city": "Las Vegas, NV",
    "tv": "ESPN",
    "note": "Las Vegas Bowl Presented by AWM",
    "round": "Bowl",
    "indoor": true,
-   "spread": -3.5,
-   "total": 68.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "USC",
     "key": "USC",
     "rank": 15,
     "record": "9-3",
     "conference": "Big Ten",
-    "score": null,
+    "score": 24,
     "abbr": "USC",
     "qb": "Jayden Maiava"
    },
@@ -77607,11 +77605,10 @@
     "rank": 22,
     "record": "8-4",
     "conference": "SEC",
-    "score": null,
+    "score": 35,
     "abbr": "MISS",
     "qb": "Trinidad Chambliss"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": 1.0,
     "total": 61.5,
@@ -77625,26 +77622,26 @@
    "timeTbd": false,
    "neutral": true,
    "conferenceGame": false,
-   "status": "STATUS_SCHEDULED",
-   "statusDetail": "12/31 - 7:30 PM EST",
-   "completed": false,
+   "status": "STATUS_FINAL",
+   "statusDetail": "Final",
+   "completed": true,
    "venue": "Reliant Stadium",
    "city": "Houston, TX",
    "tv": "ESPN",
    "note": "Kinder's Texas Bowl",
    "round": "Bowl",
    "indoor": true,
-   "spread": -3.0,
-   "total": 42.5,
+   "spread": null,
+   "total": null,
    "away": {
     "name": "Baylor",
     "key": "Baylor",
     "rank": null,
     "record": "6-6",
     "conference": "Big 12",
-    "score": null,
+    "score": 28,
     "abbr": "BAY",
-    "qb": "Nate Bennett"
+    "qb": "DJ Lagway"
    },
    "home": {
     "name": "Missouri",
@@ -77652,11 +77649,10 @@
     "rank": 23,
     "record": "7-5",
     "conference": "SEC",
-    "score": null,
+    "score": 31,
     "abbr": "MIZ",
-    "qb": "Matt Zollers"
+    "qb": "Austin Simmons"
    },
-   "lineSource": "board",
    "lineOpen": {
     "spread": -3.0,
     "total": 42.0,
@@ -77680,7 +77676,7 @@
    "round": "Quarterfinal",
    "indoor": true,
    "spread": -10.0,
-   "total": 43.5,
+   "total": 44.0,
    "away": {
     "name": "Iowa",
     "key": "Iowa",
@@ -77724,7 +77720,7 @@
    "round": "Quarterfinal",
    "indoor": true,
    "spread": -17.5,
-   "total": 50.0,
+   "total": 49.5,
    "away": {
     "name": "BYU",
     "key": "BYU",
@@ -77856,8 +77852,8 @@
    "note": "SERVPRO First Responder Bowl",
    "round": "Bowl",
    "indoor": false,
-   "spread": 10.0,
-   "total": 56.0,
+   "spread": 10.5,
+   "total": 55.0,
    "away": {
     "name": "Memphis",
     "key": "Memphis",
@@ -77902,7 +77898,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -10.5,
-   "total": 44.5,
+   "total": 44.0,
    "away": {
     "name": "Ohio",
     "key": "Ohio",
@@ -77947,7 +77943,7 @@
    "round": "Bowl",
    "indoor": false,
    "spread": -7.0,
-   "total": 52.0,
+   "total": 52.5,
    "away": {
     "name": "Iowa State",
     "key": "Iowa State",
@@ -78018,7 +78014,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-31"
+    "at": "2027-01-01"
    }
   },
   {
@@ -78063,7 +78059,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-31"
+    "at": "2027-01-01"
    }
   },
   {
@@ -78109,7 +78105,7 @@
    "lineOpen": {
     "spread": null,
     "total": null,
-    "at": "2026-12-31"
+    "at": "2027-01-01"
    }
   }
  ],
@@ -80061,7 +80057,7 @@
  },
  "hasTargets": true,
  "notes": [
-  "lines for 8 Week 20 games from the value board's market line (cfbfastR has none for them)",
+  "lines for 4 Week 20 games from the value board's market line (cfbfastR has none for them)",
   "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
   "starting QBs for 23 teams applied from overrides/qb_starters.json",
   "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
