@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T14:36:57.705550+00:00",
+ "generatedAt": "2027-01-02T14:43:00.386970+00:00",
  "season": 2026,
  "throughWeek": 15,
  "gamesCounted": 922,
@@ -77872,7 +77872,7 @@
     "conference": "Sun Belt",
     "score": null,
     "abbr": "LT",
-    "qb": "Jackson Bradley"
+    "qb": "Brady Vodicka"
    },
    "lineSource": "board",
    "lineOpen": {
@@ -80056,9 +80056,9 @@
  "hasTargets": true,
  "notes": [
   "lines for 4 Week 20 games from the value board's market line (cfbfastR has none for them)",
-  "starting QB for Louisiana Tech: Jackson Bradley has no passing row on the site",
-  "starting QBs for 15 teams applied from overrides/qb_starters.json",
-  "lineOpen kept for 41 of 47 Week 20 games from the week's first build"
+  "starting QB for Louisiana Tech: Brady Vodicka has no passing row on the site",
+  "starting QBs for 13 teams applied from overrides/qb_starters.json",
+  "lineOpen kept for 42 of 47 Week 20 games from the week's first build"
  ],
  "leagueAverage": {
   "rushTdG": 1.7,
