@@ -1,0 +1,28 @@
+name: Records check
+
+# Outstanding tracker F34 (Jan 2, 2027): fails a pull request that rewrites or breaks the Best Overall record
+# (data/best_overall.json). Build PDFs runs the same check right before it pushes. Rules:
+# scripts/records_rules.py; how an approved correction passes: CONVENTIONS.md, "Best Overall Matchups".
+on:
+  pull_request:
+    paths:
+      - "data/best_overall.json"
+      - "data/corrections/**"
+      - "scripts/records_*.py"
+      - ".github/workflows/records-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2                 # the merge commit and main, its first parent
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/records_check.py --base HEAD^1 --head HEAD

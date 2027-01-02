@@ -77,7 +77,8 @@ jobs:
           if git diff --staged --quiet; then exit 0; fi
           git commit -m "Rebuild PDFs and game packets"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
+            # F34 (Jan 2, 2027): a commit that rewrites or breaks the Best Overall record is never pushed
+            if git pull --rebase origin main; then python scripts/records_check.py || exit 1; git push && exit 0; fi
             sleep 5
           done
           exit 1
