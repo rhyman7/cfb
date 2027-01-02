@@ -173,7 +173,7 @@ function egRadar(g, away, home) {
         { v: rows.map(r => r.d.pct), line: "var(--rd-def)", fill: "var(--rd-def-fill)", width: 1.2 },
         { v: rows.map(r => r.o.pct), line: oc.ink, fill: radarRgba(oc.bg, 0.45), width: 2 }],
         rows.map(r => r.label),
-        (k, i) => { const r = rows[i]; return k ? `${egNick(def)} defense, ${r.label}: allows ${r.fmt(r.dv)}, ranks ${r.d.rank} of ${r.d.n}, percentile ${r.d.pct}` : `${egNick(st.off)} offense, ${r.label}: ${r.fmt(r.ov)}, ranks ${r.o.rank} of ${r.o.n}, percentile ${r.o.pct}`; });
+        (k, i) => { const r = rows[i]; return k === 0 ? `${egNick(def)} defense, ${r.label}: allows ${r.fmt(r.dv)}, ranks ${r.d.rank} of ${r.d.n}, percentile ${r.d.pct}` : `${egNick(st.off)} offense, ${r.label}: ${r.fmt(r.ov)}, ranks ${r.o.rank} of ${r.o.n}, percentile ${r.o.pct}`; });
     } else {
       mb.innerHTML = `<table class="rd-table"><thead><tr><th>Stat</th><th>${radarEsc(st.off.abbr)} off</th><th>${radarEsc(def.abbr)} def</th><th>Edge</th></tr></thead><tbody>${rows.map(r => `<tr><td>${radarEsc(r.label)}${r.flip ? " *" : ""}</td><td>${r.fmt(r.ov)} <span class="rd-t ${radarTag(r.o.pct)}">#${r.o.rank}</span></td><td>${r.fmt(r.dv)} <span class="rd-t ${radarTag(r.d.pct)}">#${r.d.rank}</span></td><td class="rd-dim">${r.o.pct === r.d.pct ? "Even" : (r.o.pct > r.d.pct ? radarEsc(st.off.abbr) : radarEsc(def.abbr)) + " +" + Math.abs(r.o.pct - r.d.pct)}</td></tr>`).join("")}</tbody></table>
         ${rows.some(r => r.flip) ? `<p class="eg-note">* Lower is better for the offense.</p>` : ""}<p class="eg-note">Edge is the gap in percentile points.</p>`;

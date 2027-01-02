@@ -36,9 +36,9 @@ function lsSteps(g) {
     ["+EDGE prices", "What the value board's chances are worth at every line", [
       ["Model chance", "The value board's chance for that side: to win, to cover, or for the total to go over or under.", ".wgb-kv b"],
       ["Fair odds", "That chance as a price with no margin. When the market pays more than this, the bet has positive EV at the board's number.", ".wgb-kv b:nth-of-type(2)"],
-      ["Market and EV per $1", "The posted price, and what each $1 bet returns on average at the board's chance. Green is positive.", ".wgb-kv b:nth-of-type(4)"],
+      ["Market and EV per $1", "The posted price, and what each $1 bet returns on average, record-adjusted: it counts only the share of the model's edge that has shown up in graded bets. Green is positive. Model claims is the model's own number, before that.", ".wgb-kv b:nth-of-type(4)"],
       ["Step through the lines", "Tap another spread or total: Model chance and Fair odds follow. Market and EV per $1 show only at the posted line.", ".eg-ladder"],
-      ["The verdict", "Whether the value board's bet sheet has a bet on this game, with a link to it on the board.", ".eg-verdict"],
+      ["The verdict", "Whether the value board has a stake on this game. A side it only tracks says so, with no stake. The link opens the board.", ".eg-verdict"],
     ], "prices"],
     ["More on this game", "Head to head, pace and trends, team cards", [
       ["Head to head", "Every stat for both sides, with pace and betting trends: the full tables, folded under a header.", ".eg-fold:nth-child(1)"],
