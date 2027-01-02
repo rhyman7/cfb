@@ -384,7 +384,7 @@ function bkBoardPanel(c) {
   const chip = (label, val) => `<div><span class="lbl">${label}</span><b>${val}</b></div>`;
   const outs = t => { const o = bkOut(t); return o.length ? escapeHtml(o.slice(0, 4).join(", ")) + (o.length > 4 ? ` +${o.length - 4} more` : "") : "nobody in the stat tables"; };
   const q = (t, x) => (x.starter ? chip(`${escapeHtml(t.abbr)} quarterback`, `${escapeHtml(x.starter)}${x.changed ? " " + bkFlag(`${escapeHtml(x.lead)}${x.inj ? " " + escapeHtml(bkInjLabel(x.inj).split(",")[0]) : " not starting"}`, "neg") : ""}`) : "");
-  const bets = bg && Array.isArray(bg.bets) ? (bg.bets.length ? bg.bets.map(b => escapeHtml(boardBetText(b))).join("; ") : "Not on the bet sheet") : null;
+  const bets = bg && Array.isArray(bg.bets) ? (bg.bets.length ? bg.bets.map(b => b.stake > 0 ? escapeHtml(boardBetText(b)) : `<span class="bk-small">${escapeHtml(boardBetWord(b))}: ${escapeHtml(boardBetText(b))}</span>`).join("; ") : "Not on the bet sheet") : null;
   const chips = [
     bg && bg.margin != null ? chip("Model line", escapeHtml(bkFav(bg.margin, a, h))) : "",
     bg && bg.total != null ? chip("Model total", bg.total.toFixed(1)) : "",

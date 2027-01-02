@@ -495,6 +495,10 @@ function egUsage(away, home) {
 // its probability from the board's alternate-line table (the market-adjusted projection column,
 // which equals the bet list's probability at the posted line). Fair odds are that probability with
 // no margin. The verdict under the cards is the board's bet sheet (its feed), as in the header.
+// EV per $1 is the board's record-adjusted one (`ev_rec`), the number the board itself leads with; the model's own claim
+// sits under it in grey, as there (Outstanding tracker L21).
+const egEv = b => (b.ev_rec != null ? b.ev_rec : b.ev);
+const egEvTxt = v => `${v >= 0 ? "+" : MINUS}${Math.abs(v * 100).toFixed(1)}%`;
 function egPrices(g, away, home) {
   const box = document.getElementById("eg-prices");
   const sg = egSlateGame(g);
@@ -508,7 +512,7 @@ function egPrices(g, away, home) {
       <div class="wgb-price-who">${chip}<span>${label}</span></div>
       <div class="wgb-prob" aria-hidden="true"><i style="--p:${(p * 100).toFixed(1)}%"></i></div>
       <div class="wgb-kv"><span>Model chance</span><b>${egPct(p)}</b><span>Fair odds</span><b>${egFair(p)}</b>
-        ${posted && b ? `<span>Market</span><b>${egOdds(b.odds)}</b><span>EV per $1</span><b class="${b.ev >= 0 ? "wgb-good" : "wgb-bad"}">${b.ev >= 0 ? "+" : MINUS}${Math.abs(b.ev * 100).toFixed(1)}%</b>` : `<span>Market</span><b class="eg-dim">not posted</b>`}</div></div>`;
+        ${posted && b ? `<span>Market</span><b>${egOdds(b.odds)}</b><span>EV per $1</span><b class="${egEv(b) >= 0 ? "wgb-good" : "wgb-bad"}">${egEvTxt(egEv(b))}</b>${b.ev_rec != null ? `<span>Model claims</span><b class="eg-dim">${egEvTxt(b.ev)}</b>` : ""}` : `<span>Market</span><b class="eg-dim">not posted</b>`}</div></div>`;
   const ouChip = t => `<span class="wgb-chip sm eg-ou">${t}</span>`;
   const draw = () => {
     let html = "";
@@ -528,12 +532,13 @@ function egPrices(g, away, home) {
     }
     // the bet sheet is the value board's feed (the same list as the header's "Bet sheet"), so the two always agree
     const bg = boardGame(g), flagged = bg && bg.bets ? bg.bets : [];
-    const verdict = flagged.length
-      ? `<b>On the bet sheet: ${flagged.map(b => escapeHtml(boardBetText(b))).join(", ")}.</b>`
-      : `<b>No bet on this game.</b> The value board's bet sheet has none of these sides.`;
+    const on = flagged.filter(b => b.stake > 0), off = flagged.filter(b => !(b.stake > 0));
+    const verdict = (on.length ? `<b>On the bet sheet: ${on.map(b => escapeHtml(boardBetText(b))).join(", ")}.</b>`
+      : off.length ? `<b>No bet on this game.</b>` : `<b>No bet on this game.</b> The value board's bet sheet has none of these sides.`)
+      + off.map(b => ` ${escapeHtml(boardBetWord(b))}: ${escapeHtml(boardBetText(b))}.`).join("");
     box.innerHTML = `<h2 class="wgb-panel-h">+EDGE prices <small>Model vs market</small></h2>${html}
       <div class="eg-verdict">${verdict} <a href="${EG_LG.boardUrl(g)}">Open on the value board</a></div>
-      <p class="eg-note">Step through the lines: Model chance and Fair odds follow. Market and EV per $1 show at the posted line, where there is a price. Not betting advice.</p>`;
+      <p class="eg-note">Step through the lines: Model chance and Fair odds follow. Market and EV per $1 show at the posted line, where there is a price. EV per $1 is record-adjusted, the number the value board leads with: it counts only the share of the model's edge that has shown up in graded bets. Not betting advice.</p>`;
     box.querySelectorAll(".eg-ladder").forEach(l => { const on = l.querySelector('[aria-pressed="true"]'); if (on) l.scrollLeft = on.offsetLeft - l.clientWidth / 2 + on.clientWidth / 2; });
   };
   box.addEventListener("click", e => {
