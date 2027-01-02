@@ -510,7 +510,12 @@ rain in the forecast, each row opening its matchup:
   graded week's list and the season; the bar it quotes (other regulars beat their own average
   about 41% of the time) is `BEST_BAR`, from the Project doc
   `claude/best-overall-matchups-analysis-2026-11-14.md`. The **Build PDFs** Action commits the file
-  with `pdf/`; don't hand-edit it. Weeks before Nov 14, 2026 were read back from the printed
+  with `pdf/`; don't hand-edit it. **The records check (Outstanding tracker F34, Jan 2, 2027):** Build PDFs runs
+  `scripts/records_check.py` right before it pushes, and the **Records check** Action on pull requests: a graded pick
+  may not change or go, and its grade must fit the yards and average saved with it. If it stops, nothing is pushed
+  and the run ends red. An approved correction (Ryan's dated decision) adds `data/corrections/<name>.json` in the same
+  commit, with `files`, `decision` and `date`. Rules: `scripts/records_rules.py`; `records_check.py` is the same file
+  in rhyman7/fb-value-board, bb-value-board, prop-ladder, nfl and cfb: change all five. Weeks before Nov 14, 2026 were read back from the printed
   reports, then on Nov 14, 2026 **rebuilt with the rules as they stand after the running-back fix**
   (`"source": "rebuilt"`): today's `build_report.py` run on `data/` and the value board's
   projections as they stood before each kickoff (the board's last same-week projections for a late
