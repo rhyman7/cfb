@@ -3,8 +3,8 @@
  "week": 20,
  "league": "cfb",
  "title": "CFB Bowls Matchup Report",
- "dataGeneratedAt": "2027-01-01T14:42:02.816266+00:00",
- "generatedAt": "2027-01-02T07:47:25Z",
+ "dataGeneratedAt": "2027-01-02T14:36:57.705550+00:00",
+ "generatedAt": "2027-01-02T14:39:06Z",
  "files": {
   "report": "report.pdf",
   "matchup": "matchups.pdf",
@@ -37,10 +37,10 @@
  },
  "games": [
   {
-   "id": "401874320",
-   "label": "IOWA vs ND",
-   "file": "CFB_Playoff_IOWA-ND_packet",
-   "set": "playoff",
+   "id": "401874432",
+   "label": "OU vs WIS",
+   "file": "CFB_Bowls_OU-WIS_packet",
+   "set": "bowls",
    "pages": {
     "report": [
      2
@@ -50,32 +50,10 @@
      1
     ],
     "epa": [
-     37
+     39
     ],
     "value": [
-     0
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874342",
-   "label": "BYU vs UGA",
-   "file": "CFB_Playoff_BYU-UGA_packet",
-   "set": "playoff",
-   "pages": {
-    "report": [
      3
-    ],
-    "matchup": [
-     2,
-     3
-    ],
-    "epa": [
-     38
-    ],
-    "value": [
-     1
     ]
    },
    "missing": []
@@ -87,39 +65,17 @@
    "set": "playoff",
    "pages": {
     "report": [
-     4
-    ],
-    "matchup": [
-     4,
-     5
-    ],
-    "epa": [
-     39
-    ],
-    "value": [
-     2
-    ]
-   },
-   "missing": []
-  },
-  {
-   "id": "401874432",
-   "label": "OU vs WIS",
-   "file": "CFB_Bowls_OU-WIS_packet",
-   "set": "bowls",
-   "pages": {
-    "report": [
      2
     ],
     "matchup": [
-     6,
-     7
+     2,
+     3
     ],
     "epa": [
      40
     ],
     "value": [
-     3
+     2
     ]
    },
    "missing": []
@@ -134,8 +90,8 @@
      3
     ],
     "matchup": [
-     8,
-     9
+     4,
+     5
     ],
     "epa": [
      41
@@ -156,8 +112,8 @@
      4
     ],
     "matchup": [
-     10,
-     11
+     6,
+     7
     ],
     "epa": [
      42
@@ -178,8 +134,8 @@
      5
     ],
     "matchup": [
-     12,
-     13
+     8,
+     9
     ],
     "epa": [
      43
@@ -189,6 +145,27 @@
     ]
    },
    "missing": []
+  },
+  {
+   "id": "401874301",
+   "label": "ND vs UTAH",
+   "file": "CFB_Playoff_ND-UTAH_packet",
+   "set": "playoff",
+   "pages": {
+    "report": [
+     3
+    ],
+    "matchup": [
+     10,
+     11
+    ],
+    "epa": [
+     44
+    ]
+   },
+   "missing": [
+    "Value board"
+   ]
   }
  ],
  "sets": {
@@ -221,15 +198,14 @@
    "report": "report-playoff.pdf",
    "slate": {
     "best": [
-     5
+     4
     ],
     "td": [
-     6,
-     7
+     5
     ],
     "floors": [
-     8,
-     9
+     6,
+     7
     ]
    }
   }
